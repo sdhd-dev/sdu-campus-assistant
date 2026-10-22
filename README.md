@@ -285,3 +285,18 @@ See [update policy, API and validation](docs/campus-details.md).
 ## Library and auditoriums
 
 Library, Red Hall and Mini Red Hall are available in search and the interactive map, with shared photo cards and approximate area explanations. Run `python backend/manage.py migrate` then `python backend/manage.py seed_campus_places`. See [facility data, photos and remaining unknowns](docs/campus-facilities.md).
+
+## Conversational Campus Search
+
+Signed-in users can open **Ask the campus assistant** on Home or navigate to
+`#chat`. Ask common room and service questions in Russian or English, then ask
+follow-ups such as “What floor?” or “А какой вход?”. Ambiguous matches offer a
+choice; unknown places and missing service details are reported explicitly.
+
+Run `python backend/manage.py migrate`, `python backend/manage.py seed_campus`
+and `python backend/manage.py seed_services` before trying the chat. The service
+seed adds four unverified demonstration categories without invented locations,
+hours or contacts. Confirm and complete these records before using them as
+official university information. No external AI API key is required.
+
+See [setup, API, data requirements and acceptance checks](docs/conversational-campus-search.md).

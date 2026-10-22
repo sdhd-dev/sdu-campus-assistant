@@ -2,6 +2,12 @@
 
 .home-email { margin-bottom: 14px; }
 
+.home-assistant { display: flex; align-items: center; gap: 12px; padding: 16px; margin: 0 0 16px; border: 1px solid var(--teal-600); border-radius: 14px; background: var(--teal-50); text-decoration: none; }
+.home-assistant > span:nth-child(2) { flex: 1; }
+.home-assistant strong { display: block; font-size: .94rem; }
+.home-assistant strong + span { display: block; color: var(--ink-soft); font-size: .8rem; }
+.home-assistant-mark { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--teal-600); color: white; }
+
 /* Search sits above the cards because finding a place is the main job here. */
 .home-search {
   display: grid;

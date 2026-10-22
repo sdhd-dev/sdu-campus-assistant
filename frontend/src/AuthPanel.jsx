@@ -3,13 +3,14 @@ import HomePanel, { SECTIONS, SectionPlaceholder } from './HomePanel.jsx';
 import SearchPanel from './SearchPanel.jsx';
 import ServicesPanel from './ServicesPanel.jsx';
 import MapPanel from './MapPanel.jsx';
+import ChatPanel from './ChatPanel.jsx';
 import LoginForm from './LoginForm.jsx';
 import ProfilePanel from './ProfilePanel.jsx';
 import RegistrationForm from './RegistrationForm.jsx';
 import { authRequest, isSession } from './auth.js';
 
 // Pages that only a signed-in person may see. Anyone else is sent to the login page.
-const PROTECTED = ['home', 'profile', ...SECTIONS.map((section) => section.hash)];
+const PROTECTED = ['home', 'profile', 'chat', ...SECTIONS.map((section) => section.hash)];
 
 function nameFromHash(hash) {
   return hash.replace(/^#\/?/, '').split('?')[0];
@@ -83,11 +84,13 @@ export default function AuthPanel({ onView }) {
       content = <MapPanel hash={hash} onSignedOut={signedOut} />;
     } else if (route === 'services') {
       content = <ServicesPanel hash={hash} onSignedOut={signedOut} />;
+    } else if (route === 'chat') {
+      content = <ChatPanel csrfToken={state.session.csrf_token} onSignedOut={signedOut} />;
     } else {
       const section = SECTIONS.find((item) => item.hash === route);
       content = <SectionPlaceholder title={section.title} />;
     }
-    content = <><nav className="campus-navigation" aria-label="Main navigation">{[['home', 'Home'], ['directory', 'Staff Directory'], ['map', 'Campus Map'], ['services', 'Services'], ['profile', 'Profile']].map(([key, label]) => <a key={key} href={`#${key}`} aria-current={route === key ? 'page' : undefined}>{label}</a>)}</nav>{content}</>;
+    content = <><nav className="campus-navigation" aria-label="Main navigation">{[['home', 'Home'], ['directory', 'Staff Directory'], ['map', 'Campus Map'], ['services', 'Services'], ['chat', 'Chatbot'], ['profile', 'Profile']].map(([key, label]) => <a key={key} href={`#${key}`} aria-current={route === key ? 'page' : undefined}>{label}</a>)}</nav>{content}</>;
   } else if (state.status === 'anonymous') {
     view = page;
     content = page === 'login'

@@ -110,6 +110,7 @@ export default function SearchPanel({ hash, onSignedOut }) {
         </nav>}
       </>}
     </div>
-    <div className="panel-footer home-footer"><a className="home-profile-link" href="#home">← Back to home</a></div>
+    <div className="panel-footer home-footer"><a className="home-profile-link" href="#home">← Back to home</a>
+      <a href="#chat">Ask the campus assistant →</a></div>
   </section>;
 }
