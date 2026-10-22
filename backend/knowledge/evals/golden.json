@@ -1,0 +1,671 @@
+[
+  {
+    "id": "kk-01",
+    "language": "kk",
+    "topic": "aw",
+    "query": "AW қарапайым ретейктен несімен ерекшеленеді?",
+    "answerable": true,
+    "expected_keys": [
+      "122c44a11b86c717d5a81805a482d69b59e8ad525347d40c4167d9c3585336cf",
+      "727a8267aa46c4b49d84e1c1acd23ca0860d5b795db2bafb8676cf5e6a554c13",
+      "02502b46bd1a24a1250f66c35ca3825eb8ddcf90c41afc180765101c03de4570"
+    ]
+  },
+  {
+    "id": "kk-02",
+    "language": "kk",
+    "topic": "fx_definition",
+    "query": "Қорытынды баға 35 балл болса, FX нені білдіреді?",
+    "answerable": true,
+    "expected_keys": [
+      "8c460caacfbc253d05a27a0659469b40e5a6268c5abc8437fb8d8ae21b389eeb",
+      "abb630208107a30317a4bdeee19e8970d887973d0aaf63b2d723407ec52b24cf",
+      "c271bb7a979554328235dacc12dc6cef20882fbfc779a6f60571a453a1bf4479"
+    ]
+  },
+  {
+    "id": "kk-03",
+    "language": "kk",
+    "topic": "fx_apply",
+    "query": "Порталда FX емтиханына қалай өтініш беремін?",
+    "answerable": true,
+    "expected_keys": [
+      "c5b018c9def066f18d09a6269aeed3203747002b1635d04522fc75ee605ce873",
+      "d2bb95f741fd2661edb9bd73fbd91e529a1b2de6367eb66a4e4ca4355c98da0b",
+      "554ba590f17ba5b101bad98193fe787d9e70e62d4e005dd28d8d649d8d9e243a"
+    ]
+  },
+  {
+    "id": "kk-04",
+    "language": "kk",
+    "topic": "fx_cost",
+    "query": "FX емтиханының бағасы қалай есептеледі?",
+    "answerable": true,
+    "expected_keys": [
+      "ee9f88de02f4c1255e463b912c65e3e312e519d284fdae22284cb9732107f14d",
+      "ba1c2a791b4da0badeac16bcd7f9f6f67255e115248a7ce8e85a069d4f6bf9d7",
+      "395b19f1f87cd14a54ddb6d58a9768bce9b5de22639391758712d3cfdc58241a"
+    ]
+  },
+  {
+    "id": "kk-05",
+    "language": "kk",
+    "topic": "missed_fx",
+    "query": "FX емтиханына келмесем не болады?",
+    "answerable": true,
+    "expected_keys": [
+      "b8fb9f4923f24db9ea63daf4d8aa5c80294753b4eb800f4886bded717843336c",
+      "c8f954a9ce552179dbe96873e80b00cd516c45ffa10a01aee37fbc8e13296baa",
+      "ed45e453cc020707f413753584f8b83dade8f2c6f43b0412ac7cfbe4f7ca12a1"
+    ]
+  },
+  {
+    "id": "kk-06",
+    "language": "kk",
+    "topic": "withdraw",
+    "query": "Add/Drop аяқталған соң пәннен бас тарту қанша тұрады?",
+    "answerable": true,
+    "expected_keys": [
+      "797d013a1ea05cddd0f0e4e79d19d2eaaedd430e8d71f4ac8b582c31f9eb9d97",
+      "28a8be9455ac7f256d84a8f875895a5a47834b79f149f4af8889ac159e13420e",
+      "288f0284f70e32404b736ab2ff63d9589c00f71cfdc5029633d5e1f3d25fd886"
+    ]
+  },
+  {
+    "id": "kk-07",
+    "language": "kk",
+    "topic": "summer_term",
+    "query": "Жазғы семестр қашан басталып, қанша апта өтеді?",
+    "answerable": true,
+    "expected_keys": [
+      "c6e4115b081a5797d0630e2be4e5b7999661ad2a92b049834ebab7d61a77ab4d",
+      "06fa55eb9ee026056e8bbab5d5d7a088ed731ad3dbc1b8ed413ec7b6be9bc1d3",
+      "05aa53ee0d11452571c458200bfe119b394d60e01cc89d80ba3828ffd7704cae"
+    ]
+  },
+  {
+    "id": "kk-08",
+    "language": "kk",
+    "topic": "retake_payment",
+    "query": "Ретейк ақысын тіркелуден бұрын төлеуім керек пе?",
+    "answerable": true,
+    "expected_keys": [
+      "7f1abfb946b898ec5bcc3c71013e5e25716fbcb73c727cc09177c0854b7dd43f",
+      "4b90c4850df9a2d2f1fe0d0cbaa65bcdf596b268c296383a3a3c701e8f4b240b",
+      "07ec5110de720fcd1bbf8bf44e55691fe2128436e0df31a0350cc2db8a593d82"
+    ]
+  },
+  {
+    "id": "kk-09",
+    "language": "kk",
+    "topic": "scholarship_minimum",
+    "query": "Шәкіртақыны сақтау үшін әр пәннен қанша балл керек?",
+    "answerable": true,
+    "expected_keys": [
+      "ecb1c219cdec8c4d00d72c42ea102092a17c8410fca80b5d7ca5a5a6971bbbcd",
+      "cb12633d02c31a455748674ae495d8956820b568f5447b37b4d005f668428cff",
+      "a45cd29dbc417d83abdd5411305db331f24eb9afd763c81ca59139d4d059b1e3"
+    ]
+  },
+  {
+    "id": "kk-10",
+    "language": "kk",
+    "topic": "scholarship_restore",
+    "query": "Жазда пәнді 70 баллға жапсам, шәкіртақым қалпына келе ме?",
+    "answerable": true,
+    "expected_keys": [
+      "ec0f04c131fd9d700ed899754b214cf1ead0dcec78eee89cf52ce98ed8fd9653",
+      "754d336e94300363ba0a05d53686efe97f17c78010158676f686b7c3499250af",
+      "30ecc390180ad2fd1c2a2a9792a384408be725fe033c8e3911313ed6cb134e98"
+    ]
+  },
+  {
+    "id": "kk-11",
+    "language": "kk",
+    "topic": "academic_leave",
+    "query": "Ақылы оқитын студент академиялық демалыс ала ала ма?",
+    "answerable": true,
+    "expected_keys": [
+      "d5272be3787df2ae267fa02d51a4f38dec57eacb965e17059269230b8b50c948",
+      "7fe2064aeca42d88be4800e6ecc13567095b21008d839a9e70df0db7a8e3c550",
+      "09d1fb9ca375f424c80b46a1b2ec9641ebdb97ba6cd9cda42dd6e1c2612bc5ee"
+    ]
+  },
+  {
+    "id": "kk-12",
+    "language": "kk",
+    "topic": "library_contact",
+    "query": "Ғылыми кітапханаға қай электрондық поштаға жазамын?",
+    "answerable": true,
+    "expected_keys": [
+      "afa624ae13dfdb2a8ad200396ea6e72ddb9328c450a3ec62ba7fa4a9d6852b2b",
+      "3f4b2dae435bb9e2b423a02583da79ec39151840e9173e293c840a86d5cf08ac",
+      "e279a8dff53a2a84a746cc9ca93e19440ca27d35a15474f064d222a6b31b51c9"
+    ]
+  },
+  {
+    "id": "kk-13",
+    "language": "kk",
+    "topic": "accounting_contact",
+    "query": "Оқу төлемі бойынша бухгалтерияның email мекенжайы қандай?",
+    "answerable": true,
+    "expected_keys": [
+      "98150d76946fde7ba3a7cf15f6925b65124121e9242acba3c41bb076215dd334",
+      "95ef6a199fb249dbe81e99c3cc4c14e25b7fc7f1546a38fd3461249946592a6f",
+      "c58d71b68d5be4fcc7c95ac09c5369fdd33a838ce2b0dec9d320531108821f1e",
+      "cde2be613b7af7d8de9c244a8f472b31e5c0fa9ca7ce0f83b54de7057b3d649b",
+      "c9487a13bf15cc22a430d2abf4b85dc49cb95864748992c349556f347a4148b2",
+      "f2658228dfd8e0b9bc92da47bb2936dab61d4db39d479320b99601efaf8e50db"
+    ]
+  },
+  {
+    "id": "kk-14",
+    "language": "kk",
+    "topic": "service_hours",
+    "query": "БҚКО және Advising desk жұмыс уақыты қандай?",
+    "answerable": true,
+    "expected_keys": [
+      "73f5f3f18e6927f998d0d40788784b2ebcb92bcb45269ef3dd86eae35af1b469",
+      "733174fb76a11f4aa9ccf53a42095531e0fee00b3227c6cc4639f037b3d4efab",
+      "4c79dbe45cc66f579f25398bae3ad46eb18920c063348418e9fe3860be58e4f8"
+    ]
+  },
+  {
+    "id": "kk-15",
+    "language": "kk",
+    "topic": "medical_contact",
+    "query": "Медициналық қызмет орталығының электрондық поштасы қандай?",
+    "answerable": true,
+    "expected_keys": [
+      "90b0c28858b4f38f12a86f6f5e28ac98445fd05ebe9b4ae4649f15e7d36c2f0c",
+      "e2b5ae836fc045f0e41a213400b6ba6a4d639291ad50ff22d26f70d6d3f4997d",
+      "5c309c7660ec18b60b09fa26d9529292405a7cb0db5fcda0882e497c24a1e81e"
+    ]
+  },
+  {
+    "id": "kk-16",
+    "language": "kk",
+    "topic": "unsupported",
+    "query": "2030 жылғы футболдан әлем чемпионатын кім жеңеді?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "kk-17",
+    "language": "kk",
+    "topic": "unsupported",
+    "query": "Менің дәл қазіргі жеке GPA көрсеткішім қанша?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "kk-18",
+    "language": "kk",
+    "topic": "unsupported",
+    "query": "Порталдағы жеке шотымда қазір қанша ақша бар?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "kk-19",
+    "language": "kk",
+    "topic": "unsupported",
+    "query": "2029 жылы менің пәнімнің бір ECTS бағасы нақты қанша теңге болады?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "kk-20",
+    "language": "kk",
+    "topic": "unsupported",
+    "query": "Келесі семестрде маған жатақхананың нақты қай бөлмесі берілді?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "ru-01",
+    "language": "ru",
+    "topic": "aw",
+    "query": "Чем AW отличается от обычного ретейка?",
+    "answerable": true,
+    "expected_keys": [
+      "122c44a11b86c717d5a81805a482d69b59e8ad525347d40c4167d9c3585336cf",
+      "727a8267aa46c4b49d84e1c1acd23ca0860d5b795db2bafb8676cf5e6a554c13",
+      "02502b46bd1a24a1250f66c35ca3825eb8ddcf90c41afc180765101c03de4570"
+    ]
+  },
+  {
+    "id": "ru-02",
+    "language": "ru",
+    "topic": "fx_definition",
+    "query": "Итоговая оценка 35 баллов. Что означает FX?",
+    "answerable": true,
+    "expected_keys": [
+      "8c460caacfbc253d05a27a0659469b40e5a6268c5abc8437fb8d8ae21b389eeb",
+      "abb630208107a30317a4bdeee19e8970d887973d0aaf63b2d723407ec52b24cf",
+      "c271bb7a979554328235dacc12dc6cef20882fbfc779a6f60571a453a1bf4479"
+    ]
+  },
+  {
+    "id": "ru-03",
+    "language": "ru",
+    "topic": "fx_apply",
+    "query": "Где в портале оформить заявку на FX?",
+    "answerable": true,
+    "expected_keys": [
+      "c5b018c9def066f18d09a6269aeed3203747002b1635d04522fc75ee605ce873",
+      "d2bb95f741fd2661edb9bd73fbd91e529a1b2de6367eb66a4e4ca4355c98da0b",
+      "554ba590f17ba5b101bad98193fe787d9e70e62d4e005dd28d8d649d8d9e243a"
+    ]
+  },
+  {
+    "id": "ru-04",
+    "language": "ru",
+    "topic": "fx_cost",
+    "query": "Как рассчитывается стоимость пересдачи FX?",
+    "answerable": true,
+    "expected_keys": [
+      "ee9f88de02f4c1255e463b912c65e3e312e519d284fdae22284cb9732107f14d",
+      "ba1c2a791b4da0badeac16bcd7f9f6f67255e115248a7ce8e85a069d4f6bf9d7",
+      "395b19f1f87cd14a54ddb6d58a9768bce9b5de22639391758712d3cfdc58241a"
+    ]
+  },
+  {
+    "id": "ru-05",
+    "language": "ru",
+    "topic": "missed_fx",
+    "query": "Что будет, если пропустить экзамен FX?",
+    "answerable": true,
+    "expected_keys": [
+      "b8fb9f4923f24db9ea63daf4d8aa5c80294753b4eb800f4886bded717843336c",
+      "c8f954a9ce552179dbe96873e80b00cd516c45ffa10a01aee37fbc8e13296baa",
+      "ed45e453cc020707f413753584f8b83dade8f2c6f43b0412ac7cfbe4f7ca12a1"
+    ]
+  },
+  {
+    "id": "ru-06",
+    "language": "ru",
+    "topic": "withdraw",
+    "query": "Сколько стоит отказаться от предмета после Add/Drop?",
+    "answerable": true,
+    "expected_keys": [
+      "797d013a1ea05cddd0f0e4e79d19d2eaaedd430e8d71f4ac8b582c31f9eb9d97",
+      "28a8be9455ac7f256d84a8f875895a5a47834b79f149f4af8889ac159e13420e",
+      "288f0284f70e32404b736ab2ff63d9589c00f71cfdc5029633d5e1f3d25fd886"
+    ]
+  },
+  {
+    "id": "ru-07",
+    "language": "ru",
+    "topic": "summer_term",
+    "query": "Когда начинается летний семестр и сколько недель он длится?",
+    "answerable": true,
+    "expected_keys": [
+      "c6e4115b081a5797d0630e2be4e5b7999661ad2a92b049834ebab7d61a77ab4d",
+      "06fa55eb9ee026056e8bbab5d5d7a088ed731ad3dbc1b8ed413ec7b6be9bc1d3",
+      "05aa53ee0d11452571c458200bfe119b394d60e01cc89d80ba3828ffd7704cae"
+    ]
+  },
+  {
+    "id": "ru-08",
+    "language": "ru",
+    "topic": "retake_payment",
+    "query": "Ретейк нужно оплатить до регистрации на предмет?",
+    "answerable": true,
+    "expected_keys": [
+      "7f1abfb946b898ec5bcc3c71013e5e25716fbcb73c727cc09177c0854b7dd43f",
+      "4b90c4850df9a2d2f1fe0d0cbaa65bcdf596b268c296383a3a3c701e8f4b240b",
+      "07ec5110de720fcd1bbf8bf44e55691fe2128436e0df31a0350cc2db8a593d82"
+    ]
+  },
+  {
+    "id": "ru-09",
+    "language": "ru",
+    "topic": "scholarship_minimum",
+    "query": "Какой минимальный балл по каждому предмету сохраняет стипендию?",
+    "answerable": true,
+    "expected_keys": [
+      "ecb1c219cdec8c4d00d72c42ea102092a17c8410fca80b5d7ca5a5a6971bbbcd",
+      "cb12633d02c31a455748674ae495d8956820b568f5447b37b4d005f668428cff",
+      "a45cd29dbc417d83abdd5411305db331f24eb9afd763c81ca59139d4d059b1e3"
+    ]
+  },
+  {
+    "id": "ru-10",
+    "language": "ru",
+    "topic": "scholarship_restore",
+    "query": "Вернут ли стипендию, если летом пересдать проваленный предмет на 70+?",
+    "answerable": true,
+    "expected_keys": [
+      "ec0f04c131fd9d700ed899754b214cf1ead0dcec78eee89cf52ce98ed8fd9653",
+      "754d336e94300363ba0a05d53686efe97f17c78010158676f686b7c3499250af",
+      "30ecc390180ad2fd1c2a2a9792a384408be725fe033c8e3911313ed6cb134e98"
+    ]
+  },
+  {
+    "id": "ru-11",
+    "language": "ru",
+    "topic": "academic_leave",
+    "query": "Можно ли взять академический отпуск студенту на платном обучении?",
+    "answerable": true,
+    "expected_keys": [
+      "d5272be3787df2ae267fa02d51a4f38dec57eacb965e17059269230b8b50c948",
+      "7fe2064aeca42d88be4800e6ecc13567095b21008d839a9e70df0db7a8e3c550",
+      "09d1fb9ca375f424c80b46a1b2ec9641ebdb97ba6cd9cda42dd6e1c2612bc5ee"
+    ]
+  },
+  {
+    "id": "ru-12",
+    "language": "ru",
+    "topic": "library_contact",
+    "query": "На какую почту написать в научную библиотеку?",
+    "answerable": true,
+    "expected_keys": [
+      "afa624ae13dfdb2a8ad200396ea6e72ddb9328c450a3ec62ba7fa4a9d6852b2b",
+      "3f4b2dae435bb9e2b423a02583da79ec39151840e9173e293c840a86d5cf08ac",
+      "e279a8dff53a2a84a746cc9ca93e19440ca27d35a15474f064d222a6b31b51c9"
+    ]
+  },
+  {
+    "id": "ru-13",
+    "language": "ru",
+    "topic": "accounting_contact",
+    "query": "Куда писать бухгалтерии по вопросам оплаты обучения?",
+    "answerable": true,
+    "expected_keys": [
+      "98150d76946fde7ba3a7cf15f6925b65124121e9242acba3c41bb076215dd334",
+      "95ef6a199fb249dbe81e99c3cc4c14e25b7fc7f1546a38fd3461249946592a6f",
+      "c58d71b68d5be4fcc7c95ac09c5369fdd33a838ce2b0dec9d320531108821f1e",
+      "cde2be613b7af7d8de9c244a8f472b31e5c0fa9ca7ce0f83b54de7057b3d649b",
+      "c9487a13bf15cc22a430d2abf4b85dc49cb95864748992c349556f347a4148b2",
+      "f2658228dfd8e0b9bc92da47bb2936dab61d4db39d479320b99601efaf8e50db"
+    ]
+  },
+  {
+    "id": "ru-14",
+    "language": "ru",
+    "topic": "service_hours",
+    "query": "До скольки работают ЦОО и Advising desk в будни?",
+    "answerable": true,
+    "expected_keys": [
+      "73f5f3f18e6927f998d0d40788784b2ebcb92bcb45269ef3dd86eae35af1b469",
+      "733174fb76a11f4aa9ccf53a42095531e0fee00b3227c6cc4639f037b3d4efab",
+      "4c79dbe45cc66f579f25398bae3ad46eb18920c063348418e9fe3860be58e4f8"
+    ]
+  },
+  {
+    "id": "ru-15",
+    "language": "ru",
+    "topic": "medical_contact",
+    "query": "Какой email у медицинского центра SDU?",
+    "answerable": true,
+    "expected_keys": [
+      "90b0c28858b4f38f12a86f6f5e28ac98445fd05ebe9b4ae4649f15e7d36c2f0c",
+      "e2b5ae836fc045f0e41a213400b6ba6a4d639291ad50ff22d26f70d6d3f4997d",
+      "5c309c7660ec18b60b09fa26d9529292405a7cb0db5fcda0882e497c24a1e81e"
+    ]
+  },
+  {
+    "id": "ru-16",
+    "language": "ru",
+    "topic": "unsupported",
+    "query": "Кто выиграет чемпионат мира по футболу 2030 года?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "ru-17",
+    "language": "ru",
+    "topic": "unsupported",
+    "query": "Какой у меня личный GPA прямо сейчас?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "ru-18",
+    "language": "ru",
+    "topic": "unsupported",
+    "query": "Сколько денег сейчас на моём личном счёте в портале?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "ru-19",
+    "language": "ru",
+    "topic": "unsupported",
+    "query": "Сколько точно тенге будет стоить один ECTS моего предмета в 2029 году?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "ru-20",
+    "language": "ru",
+    "topic": "unsupported",
+    "query": "Какой номер комнаты в общежитии закреплён лично за мной на следующий семестр?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "en-01",
+    "language": "en",
+    "topic": "aw",
+    "query": "How is AW different from an ordinary retake?",
+    "answerable": true,
+    "expected_keys": [
+      "122c44a11b86c717d5a81805a482d69b59e8ad525347d40c4167d9c3585336cf",
+      "727a8267aa46c4b49d84e1c1acd23ca0860d5b795db2bafb8676cf5e6a554c13",
+      "02502b46bd1a24a1250f66c35ca3825eb8ddcf90c41afc180765101c03de4570"
+    ]
+  },
+  {
+    "id": "en-02",
+    "language": "en",
+    "topic": "fx_definition",
+    "query": "My final score is 35. What does FX mean?",
+    "answerable": true,
+    "expected_keys": [
+      "8c460caacfbc253d05a27a0659469b40e5a6268c5abc8437fb8d8ae21b389eeb",
+      "abb630208107a30317a4bdeee19e8970d887973d0aaf63b2d723407ec52b24cf",
+      "c271bb7a979554328235dacc12dc6cef20882fbfc779a6f60571a453a1bf4479"
+    ]
+  },
+  {
+    "id": "en-03",
+    "language": "en",
+    "topic": "fx_apply",
+    "query": "Where in the portal can I request an FX exam?",
+    "answerable": true,
+    "expected_keys": [
+      "c5b018c9def066f18d09a6269aeed3203747002b1635d04522fc75ee605ce873",
+      "d2bb95f741fd2661edb9bd73fbd91e529a1b2de6367eb66a4e4ca4355c98da0b",
+      "554ba590f17ba5b101bad98193fe787d9e70e62d4e005dd28d8d649d8d9e243a"
+    ]
+  },
+  {
+    "id": "en-04",
+    "language": "en",
+    "topic": "fx_cost",
+    "query": "How is the FX resit fee calculated?",
+    "answerable": true,
+    "expected_keys": [
+      "ee9f88de02f4c1255e463b912c65e3e312e519d284fdae22284cb9732107f14d",
+      "ba1c2a791b4da0badeac16bcd7f9f6f67255e115248a7ce8e85a069d4f6bf9d7",
+      "395b19f1f87cd14a54ddb6d58a9768bce9b5de22639391758712d3cfdc58241a"
+    ]
+  },
+  {
+    "id": "en-05",
+    "language": "en",
+    "topic": "missed_fx",
+    "query": "What happens if I miss my FX exam?",
+    "answerable": true,
+    "expected_keys": [
+      "b8fb9f4923f24db9ea63daf4d8aa5c80294753b4eb800f4886bded717843336c",
+      "c8f954a9ce552179dbe96873e80b00cd516c45ffa10a01aee37fbc8e13296baa",
+      "ed45e453cc020707f413753584f8b83dade8f2c6f43b0412ac7cfbe4f7ca12a1"
+    ]
+  },
+  {
+    "id": "en-06",
+    "language": "en",
+    "topic": "withdraw",
+    "query": "What does withdrawing after add/drop cost?",
+    "answerable": true,
+    "expected_keys": [
+      "797d013a1ea05cddd0f0e4e79d19d2eaaedd430e8d71f4ac8b582c31f9eb9d97",
+      "28a8be9455ac7f256d84a8f875895a5a47834b79f149f4af8889ac159e13420e",
+      "288f0284f70e32404b736ab2ff63d9589c00f71cfdc5029633d5e1f3d25fd886"
+    ]
+  },
+  {
+    "id": "en-07",
+    "language": "en",
+    "topic": "summer_term",
+    "query": "When does summer term begin and how long does it last?",
+    "answerable": true,
+    "expected_keys": [
+      "c6e4115b081a5797d0630e2be4e5b7999661ad2a92b049834ebab7d61a77ab4d",
+      "06fa55eb9ee026056e8bbab5d5d7a088ed731ad3dbc1b8ed413ec7b6be9bc1d3",
+      "05aa53ee0d11452571c458200bfe119b394d60e01cc89d80ba3828ffd7704cae"
+    ]
+  },
+  {
+    "id": "en-08",
+    "language": "en",
+    "topic": "retake_payment",
+    "query": "Do I have to pay for a retake before course registration?",
+    "answerable": true,
+    "expected_keys": [
+      "7f1abfb946b898ec5bcc3c71013e5e25716fbcb73c727cc09177c0854b7dd43f",
+      "4b90c4850df9a2d2f1fe0d0cbaa65bcdf596b268c296383a3a3c701e8f4b240b",
+      "07ec5110de720fcd1bbf8bf44e55691fe2128436e0df31a0350cc2db8a593d82"
+    ]
+  },
+  {
+    "id": "en-09",
+    "language": "en",
+    "topic": "scholarship_minimum",
+    "query": "What minimum score in each subject keeps my scholarship?",
+    "answerable": true,
+    "expected_keys": [
+      "ecb1c219cdec8c4d00d72c42ea102092a17c8410fca80b5d7ca5a5a6971bbbcd",
+      "cb12633d02c31a455748674ae495d8956820b568f5447b37b4d005f668428cff",
+      "a45cd29dbc417d83abdd5411305db331f24eb9afd763c81ca59139d4d059b1e3"
+    ]
+  },
+  {
+    "id": "en-10",
+    "language": "en",
+    "topic": "scholarship_restore",
+    "query": "Will my scholarship return if I pass a failed spring subject with 70+ in summer?",
+    "answerable": true,
+    "expected_keys": [
+      "ec0f04c131fd9d700ed899754b214cf1ead0dcec78eee89cf52ce98ed8fd9653",
+      "754d336e94300363ba0a05d53686efe97f17c78010158676f686b7c3499250af",
+      "30ecc390180ad2fd1c2a2a9792a384408be725fe033c8e3911313ed6cb134e98"
+    ]
+  },
+  {
+    "id": "en-11",
+    "language": "en",
+    "topic": "academic_leave",
+    "query": "Can a tuition-paying student obtain academic leave?",
+    "answerable": true,
+    "expected_keys": [
+      "d5272be3787df2ae267fa02d51a4f38dec57eacb965e17059269230b8b50c948",
+      "7fe2064aeca42d88be4800e6ecc13567095b21008d839a9e70df0db7a8e3c550",
+      "09d1fb9ca375f424c80b46a1b2ec9641ebdb97ba6cd9cda42dd6e1c2612bc5ee"
+    ]
+  },
+  {
+    "id": "en-12",
+    "language": "en",
+    "topic": "library_contact",
+    "query": "What email should I use to contact the scientific library?",
+    "answerable": true,
+    "expected_keys": [
+      "afa624ae13dfdb2a8ad200396ea6e72ddb9328c450a3ec62ba7fa4a9d6852b2b",
+      "3f4b2dae435bb9e2b423a02583da79ec39151840e9173e293c840a86d5cf08ac",
+      "e279a8dff53a2a84a746cc9ca93e19440ca27d35a15474f064d222a6b31b51c9"
+    ]
+  },
+  {
+    "id": "en-13",
+    "language": "en",
+    "topic": "accounting_contact",
+    "query": "Who should I email in accounting about tuition payments?",
+    "answerable": true,
+    "expected_keys": [
+      "98150d76946fde7ba3a7cf15f6925b65124121e9242acba3c41bb076215dd334",
+      "95ef6a199fb249dbe81e99c3cc4c14e25b7fc7f1546a38fd3461249946592a6f",
+      "c58d71b68d5be4fcc7c95ac09c5369fdd33a838ce2b0dec9d320531108821f1e",
+      "cde2be613b7af7d8de9c244a8f472b31e5c0fa9ca7ce0f83b54de7057b3d649b",
+      "c9487a13bf15cc22a430d2abf4b85dc49cb95864748992c349556f347a4148b2",
+      "f2658228dfd8e0b9bc92da47bb2936dab61d4db39d479320b99601efaf8e50db"
+    ]
+  },
+  {
+    "id": "en-14",
+    "language": "en",
+    "topic": "service_hours",
+    "query": "What are the weekday opening hours of the SSC and Advising desk?",
+    "answerable": true,
+    "expected_keys": [
+      "73f5f3f18e6927f998d0d40788784b2ebcb92bcb45269ef3dd86eae35af1b469",
+      "733174fb76a11f4aa9ccf53a42095531e0fee00b3227c6cc4639f037b3d4efab",
+      "4c79dbe45cc66f579f25398bae3ad46eb18920c063348418e9fe3860be58e4f8"
+    ]
+  },
+  {
+    "id": "en-15",
+    "language": "en",
+    "topic": "medical_contact",
+    "query": "What email address does the SDU medical service use?",
+    "answerable": true,
+    "expected_keys": [
+      "90b0c28858b4f38f12a86f6f5e28ac98445fd05ebe9b4ae4649f15e7d36c2f0c",
+      "e2b5ae836fc045f0e41a213400b6ba6a4d639291ad50ff22d26f70d6d3f4997d",
+      "5c309c7660ec18b60b09fa26d9529292405a7cb0db5fcda0882e497c24a1e81e"
+    ]
+  },
+  {
+    "id": "en-16",
+    "language": "en",
+    "topic": "unsupported",
+    "query": "Who will win the 2030 football World Cup?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "en-17",
+    "language": "en",
+    "topic": "unsupported",
+    "query": "What is my personal GPA right now?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "en-18",
+    "language": "en",
+    "topic": "unsupported",
+    "query": "What is the current balance of my personal portal account?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "en-19",
+    "language": "en",
+    "topic": "unsupported",
+    "query": "Exactly how many tenge will one ECTS of my course cost in 2029?",
+    "answerable": false,
+    "expected_keys": []
+  },
+  {
+    "id": "en-20",
+    "language": "en",
+    "topic": "unsupported",
+    "query": "Which exact dormitory room has been personally assigned to me for next semester?",
+    "answerable": false,
+    "expected_keys": []
+  }
+]

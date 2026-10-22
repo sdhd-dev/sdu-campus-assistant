@@ -297,6 +297,23 @@ Run `python backend/manage.py migrate`, `python backend/manage.py seed_campus`
 and `python backend/manage.py seed_services` before trying the chat. The service
 seed adds four unverified demonstration categories without invented locations,
 hours or contacts. Confirm and complete these records before using them as
-official university information. No external AI API key is required.
+official university information. Room lookup does not require an external AI key.
 
 See [setup, API, data requirements and acceptance checks](docs/conversational-campus-search.md).
+
+## Official SDU FAQ RAG
+
+The chat now supports an official KZ/RU/EN FAQ/contact index with PostgreSQL
+pgvector, hybrid retrieval, server-side OpenAI generation and validated sources.
+Install the updated Python requirements and pgvector, apply migrations, then run
+`python backend/manage.py import_sdu_faq --parse-only` to inspect an inactive
+draft without API calls. Add `OPENAI_API_KEY` to the server `.env`, run the normal
+`import_sdu_faq` command and restart Django to activate generated FAQ answers.
+The model defaults are `text-embedding-3-small` and `gpt-6-luna`.
+
+See [RAG setup, source rules, API and 60-question evaluation](docs/rag.md).
+The prepared local instance has an active index of 578 records and has been
+checked with real embeddings and generated answers. The API key stays in the
+ignored server `.env` and is excluded from the source archive. Evaluate retrieval
+with the commands in the RAG guide before claiming the 90% recall target.
+Existing inventory search remains available without OpenAI.

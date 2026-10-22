@@ -9,6 +9,7 @@ from django.test import TestCase
 from rest_framework.test import APIClient
 
 from .models import Room, Service
+from .conversation import respond
 
 
 class ConversationTests(TestCase):
@@ -37,9 +38,10 @@ class ConversationTests(TestCase):
         return self.client.post("/api/campus/chat/", {"message": message, **kwargs}, format="json")
 
     def answer(self, message, **kwargs):
-        response = self.ask(message, **kwargs)
-        self.assertEqual(response.status_code, 200, response.data)
-        return response.data
+        # Keep deterministic-engine coverage, including legacy service matching.
+        # The HTTP endpoint now prioritizes official FAQ over provisional services;
+        # its RAG routing and source contract are tested in knowledge.tests.
+        return respond(message, **kwargs)
 
     def test_natural_room_questions_in_both_languages(self):
         for text in ("Where can I find E204?", "Как найти Е204?", "Где кабинет e 204?"):

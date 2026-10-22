@@ -15,6 +15,10 @@
 .chat-choices button:hover, .chat-suggestions button:hover { background: var(--teal-50); border-color: var(--teal-600); }
 .chat-reference { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; }
 .chat-reference:not(:empty) { margin-top: 10px; }
+.chat-sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .78rem; }
+.chat-sources strong { color: var(--ink-soft); }
+.chat-sources ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.chat-sources li span { display: block; margin-top: 3px; color: var(--ink-soft); font-size: .7rem; }
 .chat-thinking, .chat-hint { font-size: .76rem; color: var(--ink-soft); }
 .chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
 .chat-error { background: var(--error-soft); border-radius: 12px; padding: 12px; margin-block: 12px; }

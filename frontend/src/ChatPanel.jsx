@@ -3,8 +3,8 @@ import { chatRequest, SESSION_EXPIRED } from './auth.js';
 import { searchHash } from './SearchPanel.jsx';
 import './chat.css';
 
-const WELCOME = { role: 'assistant', text: 'Помогу найти кабинет, блок или службу кампуса. Задайте вопрос на русском или английском — затем можно уточнить этаж, вход или часы работы.' };
-const EXAMPLES = ['Где E204?', 'Где библиотека?', 'I need help with Wi-Fi'];
+const WELCOME = { role: 'assistant', text: 'Помогу найти кабинет и разобраться в FAQ SDU: справки, стипендия, FX, контакты. Задайте вопрос на қазақша, русском или English. В ответах по FAQ покажу источники.' };
+const EXAMPLES = ['Где E204?', 'Как получить справку?', 'Шәкіртақыны қалай қалпына келтіруге болады?'];
 const MAX_MESSAGES = 100;
 
 function resultTitle(item) {
@@ -14,7 +14,15 @@ function resultTitle(item) {
 function Message({ message, onChoose, busy }) {
   return <div className={`chat-message chat-message-${message.role}`}>
     <span className="chat-speaker">{message.role === 'user' ? 'Вы' : 'Campus Assistant'}</span>
-    <p>{message.text}</p>
+    <p lang={message.language}>{message.text}</p>
+    {message.sources?.length > 0 && <div className="chat-sources">
+      <strong>Источники SDU</strong>
+      <ul>{message.sources.map(source => <li key={source.id}>
+        <a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>
+        <span>{source.category} · {source.language === 'kk' ? 'KZ' : source.language.toUpperCase()}
+          {source.fetched_at && ` · загружено ${new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Almaty' }).format(new Date(source.fetched_at))}`}</span>
+      </li>)}</ul>
+    </div>}
     {message.results?.length > 1 && <ul className="chat-choices" aria-label="Уточните место">
       {message.results.map(item => <li key={`${item.type}-${item.id}`}>
         <button type="button" disabled={busy} onClick={() => onChoose(item)}>
@@ -63,10 +71,12 @@ export default function ChatPanel({ csrfToken, onSignedOut }) {
       setDraft('');
     }
     const active = new AbortController();
+    const history = retry ? failure.history : messages.slice(1).slice(-6)
+      .map(item => ({ role: item.role, content: item.text.slice(0, 2000) }));
     controller.current = active;
     try {
       const { response, data } = await chatRequest(message, {
-        csrfToken, context, selection, signal: active.signal,
+        csrfToken, context, selection, history, signal: active.signal,
       });
       if (active.signal.aborted) return;
       if (response.status === 401) { onSignedOut(SESSION_EXPIRED); return; }
@@ -77,9 +87,10 @@ export default function ChatPanel({ csrfToken, onSignedOut }) {
         throw new Error('Не удалось прочитать ответ помощника.');
       }
       setContext(data.context);
-      setMessages(previous => [...previous, { role: 'assistant', text: data.reply, results: data.results }]);
+      setMessages(previous => [...previous, { role: 'assistant', text: data.reply, results: data.results,
+        sources: data.sources || [], language: data.language }]);
     } catch (error) {
-      if (!active.signal.aborted) setFailure({ message, selection,
+      if (!active.signal.aborted) setFailure({ message, selection, history,
         detail: ['TypeError', 'SyntaxError', 'TimeoutError'].includes(error.name)
           ? 'Не удалось связаться с помощником. Проверьте подключение и повторите запрос.' : error.message });
     } finally {
@@ -112,7 +123,7 @@ export default function ChatPanel({ csrfToken, onSignedOut }) {
       <button className="chat-reset" type="button" onClick={reset} disabled={busy}>Новый диалог</button>
     </div>
     <h1 id="chat-title" ref={heading} tabIndex="-1">Спросите о кампусе</h1>
-    <p className="card-description chat-description">Места и службы SDU — вашими словами.</p>
+    <p className="card-description chat-description">Кабинеты, FAQ и контакты SDU — с источниками.</p>
     <div className="chat-log" role="log" aria-label="Диалог с помощником" aria-live="polite"
       aria-relevant="additions text" tabIndex="0">
       {messages.map((message, index) => <Message key={index} message={message}

@@ -1,5 +1,10 @@
 # Conversational Campus Search
 
+The official FAQ RAG now extends this first-version inventory conversation.
+See [RAG setup and current API additions](rag.md). Service keyword examples below
+describe the legacy deterministic engine; the chat prioritizes official FAQ
+evidence and requires OpenAI configuration for those questions.
+
 Implements: “As a user, I want to ask campus location and service questions in a
 conversation so that I can find information using everyday language.”
 
