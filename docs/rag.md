@@ -42,6 +42,12 @@ python backend/manage.py seed_campus
 python backend/manage.py import_sdu_faq --parse-only
 ```
 
+The chat's campus migration is `0011_conversational_service`, following the
+shared `main` schema through `0010_service_published_emails`. Upgrading that
+schema preserves the existing campus places, staff directory and room inventory.
+The earlier standalone prototype used `0002_service`; use a separate local
+database for this combined branch if that prototype migration is already applied.
+
 `--parse-only` saves an **inactive draft** without OpenAI calls. For reproducible
 imports, `--html-dir /path/to/snapshot` reads verified `kk.html`, `ru.html` and
 `en.html` copies instead of downloading. These are administrator-supplied inputs,
@@ -180,6 +186,9 @@ weighted hybrid retrieval found the expected source in the top five for all
 15 answerable questions per language (45/45 total). The accompanying live report
 also records generation and abstention contracts for all 60 questions; it reuses
 real query embeddings obtained in the same session. All 60 language/citation/
-abstention contracts and 189 automated project tests passed. This is a result on this
+abstention contracts passed during the original October 2026 evaluation. After
+integration with the shared `main`, all 243 automated project tests, the React
+build and migration consistency checks passed; these integration tests do not
+make paid OpenAI calls. This is a result on this
 evaluation set, not a guarantee for arbitrary questions. Fine-tuning, automatic
 updates and server deployment are outside this version.

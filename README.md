@@ -1,6 +1,6 @@
 # SDU Campus Assistant
 
-Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, and a schematic 2D campus map. Home highlights search, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md) and [service data, photos and schedules](docs/university-services.md).
+Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, a multilingual FAQ chatbot, and a schematic 2D campus map. Home highlights search, the chatbot, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md), [service data, photos and schedules](docs/university-services.md), and [chatbot setup](docs/rag.md).
 
 Planned: additional facilities data. Generated room existence, listed office allocations, some entrances and map annotations still require a campus survey. No routes or floor plans are provided. See [demo, database upgrades, admin, JSON import and survey checklist](docs/campus-demo.md).
 

@@ -174,7 +174,11 @@ def answer(item, requested, ru):
     if not requested or "entrance" in requested:
         entrance = place.get("entrance") if place else None
         if entrance and entrance["name"]:
-            lines.append(("Рекомендуемый вход: " if ru else "Recommended entrance: ") + entrance["name"] + ".")
+            entrance_name = entrance["name"]
+            if ru:
+                entrance_name = {"MAIN": "Главный вход", "G": "Вход со стороны блока G",
+                                 "I": "Вход со стороны блока I"}.get(entrance["code"], entrance_name)
+            lines.append(("Рекомендуемый вход: " if ru else "Recommended entrance: ") + entrance_name + ".")
             if entrance["status"] != "USER_REPORTED":
                 lines.append("Рекомендация входа требует проверки." if ru else "The entrance recommendation needs verification.")
         elif "entrance" in requested:
