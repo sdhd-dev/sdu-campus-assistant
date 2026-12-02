@@ -11,9 +11,11 @@ from accounts.views import (
 )
 from core.views import health
 from campus.views import search
+from campus.chat_views import chat
 from campus.map_views import location, map_blocks
 
 urlpatterns = [
+    path("api/campus/chat/", chat, name="campus-chat"),
     path("admin/", admin.site.urls),
     path("api/campus/catalog/", catalog, name="campus-catalog"),
     path("api/campus/services/", services, name="campus-services"),

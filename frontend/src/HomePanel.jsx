@@ -105,6 +105,13 @@ export default function HomePanel({ session, onSignedOut }) {
       </form>
 
       <div className="quick-examples" aria-label="Search examples">{['E204', 'Barrel A1', 'Block F'].map(q => <a key={q} href={`#${searchHash(q)}`}>{q}</a>)}</div>
+      <a className="home-assistant" href="#chat">
+        <span className="home-assistant-mark" aria-hidden="true">↗</span>
+        <span><strong>Ask the campus assistant</strong>
+          <span>Ask about rooms and services in your own words.</span></span>
+        <span aria-hidden="true">→</span>
+      </a>
+
       <nav aria-label="Campus sections">
         <ul className="home-grid">
           {SECTIONS.filter(section => ['search', 'map', 'services'].includes(section.hash)).map((section) => (

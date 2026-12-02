@@ -67,3 +67,11 @@ export function searchRequest(query, page, { faculty = '', type = '', ...options
 export function locationRequest(params, options) {
   return apiRequest('campus/location', { ...options, query: params });
 }
+
+export function chatRequest(message, { csrfToken, context, selection, history = [], signal } = {}) {
+  return apiRequest('campus/chat', {
+    method: 'POST', signal, timeout: 45000,
+    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+    body: JSON.stringify({ message, context, selection, history }),
+  });
+}

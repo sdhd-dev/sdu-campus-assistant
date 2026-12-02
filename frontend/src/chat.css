@@ -1,0 +1,37 @@
+.chat-panel { max-width: 620px; }
+.chat-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.chat-heading .eyebrow { margin: 0; }
+.chat-reset { border: 0; padding: 6px 0; color: var(--teal-600); background: transparent; font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }
+.chat-description { margin-bottom: 18px; }
+.chat-log { display: grid; align-content: start; gap: 14px; max-height: 440px; min-height: 160px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 2px 8px 12px 2px; }
+.chat-message { max-width: 96%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; background: var(--surface-solid); overflow-wrap: anywhere; }
+.chat-message p { margin: 5px 0 0; font-size: .9rem; line-height: 1.6; white-space: pre-line; }
+.chat-speaker { color: var(--teal-600); font-size: .7rem; font-weight: 750; letter-spacing: .03em; }
+.chat-message-user { justify-self: end; border-color: var(--teal-100); border-radius: 16px 16px 4px 16px; background: var(--teal-100); }
+.chat-message-user .chat-speaker { color: var(--ink-soft); }
+.chat-choices { display: grid; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+.chat-choices button, .chat-suggestions button { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-solid); padding: 8px 11px; color: var(--teal-600); text-align: left; font-size: .8rem; }
+.chat-choices button { width: 100%; }
+.chat-choices button:hover, .chat-suggestions button:hover { background: var(--teal-50); border-color: var(--teal-600); }
+.chat-reference { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; }
+.chat-reference:not(:empty) { margin-top: 10px; }
+.chat-sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .78rem; }
+.chat-sources strong { color: var(--ink-soft); }
+.chat-sources ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.chat-sources li span { display: block; margin-top: 3px; color: var(--ink-soft); font-size: .7rem; }
+.chat-thinking, .chat-hint { font-size: .76rem; color: var(--ink-soft); }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+.chat-error { background: var(--error-soft); border-radius: 12px; padding: 12px; margin-block: 12px; }
+.chat-error p { color: var(--error); font-size: .85rem; }
+.chat-form { margin-top: 16px; }
+.chat-form label { display: block; font-size: .8rem; font-weight: 650; margin-bottom: 6px; }
+.chat-compose { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.chat-compose .submit-button { width: auto; margin: 0; padding-inline: 16px; }
+.chat-hint { margin: 8px 0 0; }
+.chat-panel .home-footer { flex-wrap: wrap; gap: 16px; }
+@media (max-width: 480px) {
+  .chat-compose { grid-template-columns: minmax(0, 1fr); }
+  .chat-compose .submit-button { width: 100%; }
+  .chat-message { max-width: 100%; padding: 12px; }
+  .chat-log { max-height: 380px; padding-right: 3px; }
+}

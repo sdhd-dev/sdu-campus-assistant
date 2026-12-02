@@ -1,6 +1,6 @@
 # SDU Campus Assistant
 
-Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, and a schematic 2D campus map. Home highlights search, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md) and [service data, photos and schedules](docs/university-services.md).
+Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, a multilingual FAQ chatbot, and a schematic 2D campus map. Home highlights search, the chatbot, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md), [service data, photos and schedules](docs/university-services.md), and [chatbot setup](docs/rag.md).
 
 Planned: additional facilities data. Generated room existence, listed office allocations, some entrances and map annotations still require a campus survey. No routes or floor plans are provided. See [demo, database upgrades, admin, JSON import and survey checklist](docs/campus-demo.md).
 
@@ -285,3 +285,35 @@ See [update policy, API and validation](docs/campus-details.md).
 ## Library and auditoriums
 
 Library, Red Hall and Mini Red Hall are available in search and the interactive map, with shared photo cards and approximate area explanations. Run `python backend/manage.py migrate` then `python backend/manage.py seed_campus_places`. See [facility data, photos and remaining unknowns](docs/campus-facilities.md).
+
+## Conversational Campus Search
+
+Signed-in users can open **Ask the campus assistant** on Home or navigate to
+`#chat`. Ask common room and service questions in Russian or English, then ask
+follow-ups such as “What floor?” or “А какой вход?”. Ambiguous matches offer a
+choice; unknown places and missing service details are reported explicitly.
+
+Run `python backend/manage.py migrate`, `python backend/manage.py seed_campus`
+and `python backend/manage.py seed_services` before trying the chat. The service
+seed adds four unverified demonstration categories without invented locations,
+hours or contacts. Confirm and complete these records before using them as
+official university information. Room lookup does not require an external AI key.
+
+See [setup, API, data requirements and acceptance checks](docs/conversational-campus-search.md).
+
+## Official SDU FAQ RAG
+
+The chat now supports an official KZ/RU/EN FAQ/contact index with PostgreSQL
+pgvector, hybrid retrieval, server-side OpenAI generation and validated sources.
+Install the updated Python requirements and pgvector, apply migrations, then run
+`python backend/manage.py import_sdu_faq --parse-only` to inspect an inactive
+draft without API calls. Add `OPENAI_API_KEY` to the server `.env`, run the normal
+`import_sdu_faq` command and restart Django to activate generated FAQ answers.
+The model defaults are `text-embedding-3-small` and `gpt-6-luna`.
+
+See [RAG setup, source rules, API and 60-question evaluation](docs/rag.md).
+The prepared local instance has an active index of 578 records and has been
+checked with real embeddings and generated answers. The API key stays in the
+ignored server `.env` and is excluded from the source archive. Evaluate retrieval
+with the commands in the RAG guide before claiming the 90% recall target.
+Existing inventory search remains available without OpenAI.

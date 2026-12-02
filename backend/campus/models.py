@@ -263,3 +263,34 @@ class CampusPlace(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Service(models.Model):
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=120)
+    aliases = models.JSONField(default=list, blank=True)
+    keywords = models.JSONField(default=list, blank=True)
+    description = models.TextField(blank=True)
+    room = models.ForeignKey(Room, null=True, blank=True, on_delete=models.SET_NULL,
+                             related_name="services")
+    location = models.CharField(max_length=240, blank=True)
+    opening_hours = models.CharField(max_length=240, blank=True)
+    contact = models.CharField(max_length=240, blank=True)
+    source = models.URLField(blank=True)
+    verified = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["name", "pk"]
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        for field in ("aliases", "keywords"):
+            value = getattr(self, field)
+            if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+                errors[field] = "Use a list of strings."
+        if errors:
+            raise ValidationError(errors)
+
+    def __str__(self):
+        return self.name
