@@ -4,6 +4,8 @@ Audit date: 2026-12-03. Repository: `sdhd-dev/sdu-campus-assistant`.
 Inspected base: `main` at `585a1b0`; working branch: `codex/audit-navigation-mobile`.
 This report describes the inspected checkout and local verification, not a deployed campus service.
 
+Follow-up: [PR #18 re-verification](pr-18-reverification.md) confirms PR #16 is already included and identifies the complete v46 implementation as staged, uncommitted files in the local release checkout. The absence findings below apply to the Git tree, not that ZIP source. Keep PR #18 unmerged pending publication and integration of v46.
+
 ## Actual architecture
 
 - `frontend/`: React 19 + Vite, hash-based authenticated navigation in `AuthPanel.jsx`, shared fetch client in `auth.js`. No router package, 3D renderer, route graph or native application project.

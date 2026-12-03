@@ -1,5 +1,7 @@
 # SDU Campus Assistant
 
+PR #18 is pending v46 integration: [latest-main, local source and preservation findings](docs/pr-18-reverification.md). The complete local v46 source was staged but not committed/pushed; it is not part of this Git checkout.
+
 See the [2026-12-03 technical audit](docs/technical-audit.md), [prioritized story backlog](docs/remaining-work.md), and [mobile/PWA setup and checks](docs/mobile-readiness.md). Navigator uses the existing schematic 2D map; Campus Tour has a separate planned section. This checkout has no 3D model, route engine or moderated user uploads.
 
 Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, and a schematic 2D campus map. Home highlights search, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md) and [service data, photos and schedules](docs/university-services.md).
