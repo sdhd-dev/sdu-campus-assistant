@@ -16,6 +16,7 @@ test('Navigator selection and Campus Tour stay separate at phone and desktop wid
       location: 'Block A', description: 'A large auditorium in Block A.', details: [], map: { block_code: 'A', element: 'block:A' } };
     return route.fulfill({ json: data });
   });
+  await page.route('**/campus/3d/index.html?embed=1', route => route.fulfill({ contentType: 'text/html', body: '<html lang="en"><body>Viewer transport fixture</body></html>' }));
   await page.goto('/#home');
   await page.getByRole('searchbox').fill('Red Hall');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
@@ -36,6 +37,7 @@ test('Navigator selection and Campus Tour stay separate at phone and desktop wid
   await page.screenshot({ path: `.local/playwright/navigator-${page.viewportSize().width}.png`, fullPage: true });
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Campus Tour', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Campus Tour', exact: true })).toBeVisible();
-  await expect(page.getByText('This feature is planned and is not available yet.')).toBeVisible();
+  await expect(page.getByTitle('Interactive SDU campus 3D model')).toBeVisible();
+  await expect(page.getByText('This feature is planned and is not available yet.')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

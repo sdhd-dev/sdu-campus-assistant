@@ -30,7 +30,7 @@ export const SECTIONS = [
   {
     hash: 'tour',
     title: 'Campus Tour',
-    text: 'A guided campus experience is planned.',
+    text: 'Explore the interactive 3D campus.',
     icon: <path d="m9 4 12 8-12 8V4Z" />,
   },
   {

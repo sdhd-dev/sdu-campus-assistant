@@ -79,7 +79,7 @@ export default function AuthPanel({ onView }) {
       content = <HomePanel session={state.session} onSignedOut={signedOut} />;
     } else if (route === 'search' || route === 'directory') {
       content = <SearchPanel hash={hash} onSignedOut={signedOut} />;
-    } else if (route === 'map') {
+    } else if (route === 'map' || route === 'tour') {
       content = <MapPanel hash={hash} onSignedOut={signedOut} />;
     } else if (route === 'services') {
       content = <ServicesPanel hash={hash} onSignedOut={signedOut} />;
@@ -124,5 +124,5 @@ export default function AuthPanel({ onView }) {
     return <div id="authentication"><HomePanel session={{ email: 'student@sdu.edu.kz' }} /></div>;
   }
 
-  return <div id="authentication" className={state.status === 'authenticated' && routeFromHash(hash) === 'map' ? 'map-layout' : undefined} tabIndex="-1" key={view || state.status}>{content}</div>;
+  return <div id="authentication" className={state.status === 'authenticated' && ['map', 'tour'].includes(routeFromHash(hash)) ? 'map-layout' : undefined} tabIndex="-1" key={view || state.status}>{content}</div>;
 }

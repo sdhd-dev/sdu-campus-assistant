@@ -59,9 +59,13 @@ def location(request):
             return Response(result)
         if kind == "room":
             raw_id = request.query_params.get("id", "")
-            if not re.fullmatch(r"[0-9]{1,10}", raw_id) or int(raw_id) < 1:
-                return Response({"detail": "A positive room ID is required."}, status=400)
-            room = Room.objects.select_related("block", "block__recommended_entrance", "recommended_entrance").get(pk=int(raw_id))
+            queryset = Room.objects.select_related("block", "block__recommended_entrance", "recommended_entrance")
+            if re.fullmatch(r"[0-9]{1,10}", raw_id) and int(raw_id)>0:
+                room = queryset.get(pk=int(raw_id))
+            elif re.fullmatch(r"[D-I][0-4][0-9]{2}", code):
+                room = queryset.get(code=code)
+            else:
+                return Response({"detail": "A valid room ID or code is required."}, status=400)
             entrance = room.effective_entrance
             return Response(map_data(room_data(room), block=room.block.code,
                                      entrance=entrance.code if entrance else None,

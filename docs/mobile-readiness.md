@@ -1,12 +1,14 @@
 # Mobile and PWA readiness
 
+For the combined v46 branch, see the [integration report](v46-integration.md).
+
 The existing React/Vite app remains the client. Django/DRF and PostgreSQL remain
 backend services. This branch prepares the web client; it is not a native Android
 or iOS package and is not a fully offline PWA.
 
 ## Delivered behavior
 
-- Navigator retains the existing `#map` and `#/map` links and uses the backend's room/place identifiers. Campus Tour has a separate protected `#tour` section, explicitly marked planned.
+- Navigator retains the existing `#map` and `#/map` links and uses the backend's room/place identifiers. Campus Tour has a separate protected `#tour` section connected to the real v46 viewer.
 - Home/campus searches and Navigator automatically select the unique exact mapped result even when partial results also exist. People, unknown geometry and ambiguous exact matches require a choice. Red Hall and Mini Red Hall remain distinct records.
 - Pending searches/locations are aborted when replaced, so old requests cannot restore the previous highlight. API fetches retain same-origin cookies and no-store.
 - Phone navigation wraps into a three-column grid with at least 44px targets. Search inputs use 16px text, the shell respects the bottom safe area, and map/details remain reachable without horizontal document scrolling.
@@ -59,11 +61,11 @@ without evidence. D201-D204 need a survey before exact placement.
 
 ## Loading and performance
 
-No 3D model or renderer exists in the audited branch; a model download, GPU-memory
-or frame-rate measurement is therefore unavailable. When supplied, load the viewer
-on demand, preserve the 2D fallback, split by building/floor where feasible, use
-compressed geometry/textures, expose progress/error/retry states, abort replaced
-loads and release GPU resources on unmount. Test on an actual low-memory phone.
+The supplied v46 standalone viewer is preserved as the identical source Git blob (approximately 54 MB).
+It loads on demand when Tour mounts. Real rendering/focus/entry/exit tests pass in
+Chrome software WebGL at widths 360/390/1280; these do not measure physical-device
+GPU memory or slow-network behavior. Optimize this large asset in a later measured
+change, preserving geometry and providing progress, cancellation and a 2D fallback.
 
 The baseline JS bundle was 310.65kB (91.33kB gzip). Existing static service PNGs
 are larger than that bundle: student-service-center.png is 2,212,715 bytes;
@@ -95,7 +97,7 @@ npm run test:e2e
 Playwright builds the production frontend and starts a loopback preview server.
 Tests use synthetic session/search/location API fixtures, exercise exact Red Hall
 selection and highlight, separate Tour navigation, navigation target dimensions,
-and document overflow at widths 360, 390 and 1280. Screenshots are written under
+and document overflow at widths 360, 390 and 1280. Additional v46 checks cover the real viewer, changing routes and moderation forms. Screenshots are written under
 `frontend/.local/playwright/` and ignored. Vitest separately exercises stale search
 and location responses, ambiguity, unmapped results and fetch cancellation.
 Django tests validate real PostgreSQL API behavior. These checks do not substitute

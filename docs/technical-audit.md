@@ -1,5 +1,7 @@
 # Technical audit and critical fixes
 
+Historical pre-v46 audit. The [complete v46 integration report](v46-integration.md) supersedes capability and current-test statements below on the integration branch.
+
 Audit date: 2026-12-03. Repository: `sdhd-dev/sdu-campus-assistant`.
 Inspected base: `main` at `585a1b0`; working branch: `codex/audit-navigation-mobile`.
 This report describes the inspected checkout and local verification, not a deployed campus service.

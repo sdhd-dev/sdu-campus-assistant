@@ -55,7 +55,7 @@ def room_data(room):
         "entrance": entrance_data(room.effective_entrance, room.block,
                                   override=room.recommended_entrance_id is not None),
         "source": room.source,
-        "provisional": not room.source or room.source.startswith(("Сгенерировано", "Office transcription:")),
+        "provisional": not room.source or room.source.startswith(("Сгенерировано", "Office transcription:", "3D atlas:")),
         "people": room_people(room),
     }
 

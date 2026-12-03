@@ -1,5 +1,7 @@
 # PR #18: latest-main and v46 preservation verification
 
+Historical verification before v46 publication. Complete v46 was subsequently published as a234ba5; see the [integration report](v46-integration.md) for the combined branch and current checks.
+
 Verified on 2026-12-03. PR remains unmerged. This follow-up changes documentation
 only; it does not import, commit or alter either local v46 source directory.
 

@@ -1,5 +1,18 @@
 # Remaining work mapped to existing User Stories
 
+The [v46 integration](v46-integration.md) now supplies the 3D viewer, room atlas, conceptual routing and moderated photo/description APIs. The original table below records pre-integration gaps; the current release priorities are summarized here.
+
+| Priority | Existing story | Current remaining work |
+| --- | --- | --- |
+| P0 | US-02/03 and architecture | Shared login/registration/upload abuse limits, production HTTPS/private media setup, backups and CI |
+| P0 | Story 7 map | Survey room/door/stair geometry and validate pedestrian/accessibility routes; retain provisional D201-D204 labels |
+| P1 | Story 7 / mobile | Optimize and measure the 54 MB viewer on real phones; complete Safari, accessibility and PWA install/update/offline checks |
+| P1 | Story 8 / moderation | Add concurrency-safe quotas and duplicate limits, storage failure handling, and moderation audit history |
+| P1 | Story 6 / directory/services | Validate named landmarks, office data and schedules against approved campus sources |
+| P2 | Campus Tour | Translate legacy viewer labels and build an approved guided itinerary over the existing real viewer |
+
+## Historical pre-v46 backlog
+
 The repository's existing story definitions are its `docs/` guides. The GitHub
 issues API returned no issues on 2026-12-03. Story 6/7/8 are campus features;
 US-06/07/08 are distinct account stories with overlapping numbers. Proposed
