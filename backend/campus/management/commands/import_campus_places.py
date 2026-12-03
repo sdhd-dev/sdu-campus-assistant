@@ -20,7 +20,7 @@ class Command(BaseCommand):
         try:
             if Path(options["file"]).stat().st_size > 1000000:
                 raise ValueError("File exceeds 1 MB")
-            payload = json.loads(Path(options["file"]).read_text())
+            payload = json.loads(Path(options["file"]).read_text(encoding="utf-8"))
             if not isinstance(payload, dict) or set(payload) != {"version", "places"} or payload["version"] != 1 or not isinstance(payload["places"], list) or len(payload["places"]) > 500:
                 raise ValueError("Expected version 1 and at most 500 places")
             seen = set()

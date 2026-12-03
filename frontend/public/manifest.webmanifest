@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "SDU Campus Assistant",
+  "short_name": "SDU Campus",
+  "description": "Find campus rooms, services and locations.",
+  "lang": "en",
+  "start_url": "/#home",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d2b40",
+  "theme_color": "#0d2b40",
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # SDU Campus Assistant
 
+See the [2026-12-03 technical audit](docs/technical-audit.md), [prioritized story backlog](docs/remaining-work.md), and [mobile/PWA setup and checks](docs/mobile-readiness.md). Navigator uses the existing schematic 2D map; Campus Tour has a separate planned section. This checkout has no 3D model, route engine or moderated user uploads.
+
 Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, and a schematic 2D campus map. Home highlights search, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md) and [service data, photos and schedules](docs/university-services.md).
 
 Planned: additional facilities data. Generated room existence, listed office allocations, some entrances and map annotations still require a campus survey. No routes or floor plans are provided. See [demo, database upgrades, admin, JSON import and survey checklist](docs/campus-demo.md).
@@ -222,7 +224,7 @@ credentials, database names, server versions, or exception details. Registration
 GET request supplies a CSRF token and password instructions. The profile endpoint
 returns only the email, the saved affiliation, and the available options.
 
-All 175 backend tests pass (`accounts`, `core`, and `campus`). Quick manual pass:
+The earlier 175-test result is historical; see the [current audit validation](docs/technical-audit.md#validation-results) for this branch. Quick manual pass:
 register → sign in → choose an affiliation → **Save profile** → refresh →
 **Sign out** → sign in again and confirm the selection survived.
 

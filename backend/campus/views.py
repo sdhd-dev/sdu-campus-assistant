@@ -115,7 +115,7 @@ def search(request):
     room_filter = Q(block__code=block_code) if is_block else (
         Q(code__icontains=code) | Q(normalized_name__contains=query) | Q(alias_partial=True))
     rooms = rooms.filter(room_filter).annotate(
-        rank=Case(When(Q(code__iexact=code) | Q(alias_exact=True), then=Value(0)),
+        rank=Case(When(Q(code__iexact=code) | Q(normalized_name=query) | Q(alias_exact=True), then=Value(0)),
                   default=Value(1), output_field=IntegerField()),
     ).order_by("rank", "code")
     blocks = Block.objects.select_related("recommended_entrance").annotate(
@@ -148,6 +148,6 @@ def search(request):
         matches.sort(key=lambda item: item[:3])
         return Response({**empty, "count": count, "faculties": [{"code": "SSBL", "name": "SSBL"}, {"code": "SITAM", "name": "SITAM"}],
                          "next_page": page + 1 if count > end and page < MAX_PAGE else None,
-                         "results": [item[3] for item in matches[(page - 1) * size:end]]})
+                         "results": [{**item[3], "exact_match": item[0] == 0} for item in matches[(page - 1) * size:end]]})
     except DatabaseError:
         return Response({"detail": "Search is temporarily unavailable. Please retry."}, status=503)

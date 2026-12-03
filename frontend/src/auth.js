@@ -2,19 +2,28 @@ export const SESSION_EXPIRED = 'Your session has expired. Please sign in again.'
 
 // Session cookies stay in the browser; CSRF tokens live only in component state.
 export async function apiRequest(path, { signal, timeout = 15000, query, ...options } = {}) {
-  const deadline = AbortSignal.timeout(timeout);
-  const response = await fetch(`/api/${path}/${query ? `?${query}` : ''}`, {
-    ...options,
-    credentials: 'same-origin',
-    cache: 'no-store',
-    signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
-  });
-  let data = null;
-  if (response.status !== 204) {
-    try { data = await response.json(); }
-    catch { throw new Error('Service temporarily unavailable. Please try again.'); }
+  const controller = new AbortController();
+  const abort = () => controller.abort(signal.reason);
+  if (signal?.aborted) abort();
+  else signal?.addEventListener('abort', abort, { once: true });
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(`/api/${path}/${query ? `?${query}` : ''}`, {
+      ...options,
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    let data = null;
+    if (response.status !== 204) {
+      try { data = await response.json(); }
+      catch { throw new Error('Service temporarily unavailable. Please try again.'); }
+    }
+    return { response, data };
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
   }
-  return { response, data };
 }
 
 export function authRequest(path, options) {

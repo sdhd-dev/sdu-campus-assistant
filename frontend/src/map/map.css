@@ -39,7 +39,7 @@ main:has(.map-layout) > .viewpoint { display: none; }
 @media (max-width: 650px) {
   .map-panel { --map-fit-height: 65vh; }
   .map-columns { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .map-place { position: static; grid-row: 1; }
+  .map-place { position: static; }
   .map-scroll { max-height: 65vh; }
 }
 

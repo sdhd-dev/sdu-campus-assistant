@@ -5,7 +5,7 @@ from campus.models import Block, Entrance, Room
 from campus.numbering import parse_room_code
 
 
-from campus.approved_details import BARREL_DETAILS, FACULTIES, FACULTY_SOURCE, update_approved_details
+from campus.approved_details import BARREL_DETAILS, FACULTIES, FACULTY_SOURCE, FACULTY_SOURCES, update_approved_details
 
 BARRELS = [(code, alias, description) for code, alias, legacy, description in BARREL_DETAILS]
 
@@ -26,7 +26,7 @@ class Command(BaseCommand):
             blocks[code], _ = Block.objects.get_or_create(code=code, defaults={
                 "name": f"Блок {code}", "horizontal_order": order,
                 "faculty_name": FACULTIES.get(code, ""),
-                "faculty_source": FACULTY_SOURCE if code in FACULTIES else "",
+                "faculty_source": FACULTY_SOURCES.get(code, FACULTY_SOURCE) if code in FACULTIES else "",
             })
         entrances = {}
         for code, name, block in [("MAIN", "Главный вход", None),

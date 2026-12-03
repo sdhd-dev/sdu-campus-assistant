@@ -87,7 +87,7 @@ export default function AuthPanel({ onView }) {
       const section = SECTIONS.find((item) => item.hash === route);
       content = <SectionPlaceholder title={section.title} />;
     }
-    content = <><nav className="campus-navigation" aria-label="Main navigation">{[['home', 'Home'], ['directory', 'Staff Directory'], ['map', 'Campus Map'], ['services', 'Services'], ['profile', 'Profile']].map(([key, label]) => <a key={key} href={`#${key}`} aria-current={route === key ? 'page' : undefined}>{label}</a>)}</nav>{content}</>;
+    content = <><nav className="campus-navigation" aria-label="Main navigation">{[['home', 'Home'], ['directory', 'Staff Directory'], ['map', 'Navigator'], ['tour', 'Campus Tour'], ['services', 'Services'], ['profile', 'Profile']].map(([key, label]) => <a key={key} href={`#${key}`} aria-current={route === key ? 'page' : undefined}>{label}</a>)}</nav>{content}</>;
   } else if (state.status === 'anonymous') {
     view = page;
     content = page === 'login'

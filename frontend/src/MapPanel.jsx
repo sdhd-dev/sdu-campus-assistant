@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { apiRequest, locationRequest, searchRequest, SESSION_EXPIRED } from './auth.js';
 import CampusMap, { MAP_BLOCKS, MAP_ENTRANCES } from './map/CampusMap.jsx';
 import './map/map.css';
+import { automaticSelection } from './map/searchSelection.js';
 import { FacultyInfo, RoomDescription, EntranceDescription } from './campus/PlaceDetails.jsx';
 
 const entryName = code => ({ MAIN: 'Main entrance', G: 'Entrance G', I: 'Entrance I' })[code] || (code ? `Entrance ${code}` : 'Entrance not recorded');
@@ -48,6 +49,7 @@ export default function MapPanel({ hash, onSignedOut }) {
   const heading = useRef(null);
   const scroller = useRef(null);
   const searchController = useRef(null);
+  const selectionController = useRef(null);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     const controller = new AbortController();
@@ -62,6 +64,9 @@ export default function MapPanel({ hash, onSignedOut }) {
   }, [buildingAttempt, onSignedOut]);
   useEffect(() => {
     const controller = new AbortController();
+    searchController.current?.abort();
+    setResults(current => current.status === 'loading' ? { status: 'empty' } : current);
+    selectionController.current = controller;
     if (!parameterString) { setSelection({ status: 'empty' }); return () => controller.abort(); }
     setSelection({ status: 'loading' });
     locationRequest(new URLSearchParams(parameterString), { signal: controller.signal }).then(({ response, data }) => {
@@ -79,22 +84,25 @@ export default function MapPanel({ hash, onSignedOut }) {
     const controller = new AbortController();
     searchController.current = controller;
     if (!search?.trim()) { setResults({ status: 'empty' }); return () => controller.abort(); }
+    selectionController.current?.abort();
+    setSelection({ status: 'empty' });
     setResults({ status: 'loading' });
     searchRequest(search, 1, { signal: controller.signal }).then(({ response, data }) => {
       if (controller.signal.aborted) return;
       if (response.status === 401) { onSignedOut(SESSION_EXPIRED); return; }
       if (!response.ok || !Array.isArray(data.results)) throw new Error('Search unavailable');
       setResults({ status: 'ready', data });
-      // Exact, unambiguous searches can select immediately. Partial searches show choices.
-      if (data.count === 1 && data.results[0].type !== 'person' && data.results[0].map_available !== false) choose(data.results[0].type, ['room', 'place'].includes(data.results[0].type) ? data.results[0].id : data.results[0].code, true);
+      const item = automaticSelection(data);
+      if (item) choose(item.type, ['room', 'place'].includes(item.type) ? item.id : item.code, true);
     }).catch(() => { if (!controller.signal.aborted) setResults({ status: 'error' }); });
     return () => controller.abort();
   }, [search, searchAttempt, onSignedOut]);
   function choose(type, key, fromSearch = false) {
-    if (!fromSearch) { searchController.current?.abort(); setSearch(null); }
+    if (!fromSearch) { searchController.current?.abort(); setSearch(null); setResults({ status: 'empty' }); }
     if (type === 'barrel') { setBarrelChoice(key); return; }
     setBarrelChoice(null);
     window.location.hash = mapHash(type, key);
+    setAttempt(value => value + 1); // Also reload when the selected hash is unchanged.
   }
   function reset() {
     setZoom(1);
@@ -106,7 +114,7 @@ export default function MapPanel({ hash, onSignedOut }) {
   const missingEntry = mapped?.entrance_code && !MAP_ENTRANCES.includes(mapped.entrance_code);
   return <section className="panel map-panel" lang="en" aria-labelledby="map-title">
     <p className="eyebrow">Campus explorer</p>
-    <h1 id="map-title" tabIndex="-1" ref={heading}>Campus map</h1>
+    <h1 id="map-title" tabIndex="-1" ref={heading}>Navigator</h1>
     <p className="card-description">Explore campus blocks, entrances and barrel halls. Floor plans are not available.</p>
     <form className="home-search" role="search" onSubmit={event => {
       event.preventDefault(); setSearch(query.trim()); setSearchAttempt(value => value + 1);
@@ -124,7 +132,9 @@ export default function MapPanel({ hash, onSignedOut }) {
       {results.status === 'ready' && <>
         {!results.data.count && <p>No match in the campus inventory. Try E204 or Barrel D2.</p>}
         <ul className="map-search-results">{results.data.results.map(item => <li key={`${item.type}-${item.id}`}>
-          {item.type === 'person' ? <PersonCard person={item} /> : item.map_available === false ? <span>{item.name} · Map location not recorded</span> : <a href={`#${mapHash(item.type, ['room', 'place'].includes(item.type) ? item.id : item.code)}`}>
+          {item.type === 'person' ? <PersonCard person={item} /> : item.map_available === false ? <span>{item.name} · Map location not recorded</span> : <a href={`#${mapHash(item.type, ['room', 'place'].includes(item.type) ? item.id : item.code)}`} onClick={event => {
+            event.preventDefault(); choose(item.type, ['room', 'place'].includes(item.type) ? item.id : item.code);
+          }}>
             {item.type === 'block' ? `Block ${item.code}` : item.type === 'place' ? item.name : item.code} · Show on map
           </a>}
         </li>)}</ul>

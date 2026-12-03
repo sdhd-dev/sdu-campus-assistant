@@ -20,7 +20,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        rows = json.loads(DATA.read_text())
+        rows = json.loads(DATA.read_text(encoding="utf-8"))
         counts = {"people": 0, "offices": 0, "rooms": 0, "preserved": 0}
         # Preflight the complete dataset before writing anything.
         for row in rows:
