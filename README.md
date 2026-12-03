@@ -285,3 +285,40 @@ See [update policy, API and validation](docs/campus-details.md).
 ## Library and auditoriums
 
 Library, Red Hall and Mini Red Hall are available in search and the interactive map, with shared photo cards and approximate area explanations. Run `python backend/manage.py migrate` then `python backend/manage.py seed_campus_places`. See [facility data, photos and remaining unknowns](docs/campus-facilities.md).
+
+### v33: Campus photos and route preview
+
+See [docs/photos-and-routing-v33.md](docs/photos-and-routing-v33.md) for photo upload / moderation, setup, and schematic navigation limitations. Apply migration `0011_campusphoto` and install Pillow before starting Django.
+
+
+### v35 — unified search and minimal 3D controls
+- Existing authenticated search remains the single source of room selection.
+- Search for an exact room number (e.g. F301); the 2D map highlights its block or barrel (exact door coordinates are not surveyed).
+- Switching to the 3D view sends the selected room code through the existing same-origin iframe message API; where the room has 3D geometry it is focused/selected.
+- The embedded 3D controls show only the floor switcher and Enter/Exit room. Internal renderer toolbars stay hidden.
+- Photo upload workflow and schematic routes remain unchanged.
+- Tested by source verification; real 3D room entry still needs a browser/manual integration test.
+
+## v36 · Classroom overlays and room-to-room route preview
+
+The 2D map now shows 238 provisional room outlines derived from the existing 3D room polygons, with floor switching and synchronized 3D highlighting. Routes can be requested between classroom identifiers (for example `F107` to `I201`) and previewed on both maps. See [docs/room-navigation-v36.md](docs/room-navigation-v36.md) for operation and limitations. This is a **schematic prototype, not surveyed indoor navigation**.
+
+
+## v37 — единый каталог помещений, фото и подсветка 3D
+
+После миграций и стандартного `seed_campus` **один раз** запусти:
+
+```cmd
+.venv\Scripts\python.exe backend\manage.py seed_3d_rooms
+```
+
+Команда добавляет реальные идентификаторы из *предварительного 3D-атласа* в поиск Django (не подтверждает существование помещений) и не перезаписывает проверенные вручную описания. Затем перезапусти Django и Vite. При поиске `E204` 2D и 3D выделят кабинет, а под картой откроется карточка с фото и формой «Добавить фото». Изображения проходят модерацию в Django Admin. Фото сохраняются в `backend/media/`; не удаляй эту папку, в облаке понадобится постоянное файловое хранилище.
+
+Особые названия помещений и зоны без стандартного четырёхсимвольного кода остаются только в предварительном 3D-атласе, без автоматической записи в PostgreSQL. Верифицируй их перед включением в публичную базу. Маршруты всё ещё схематические, а не по подтверждённым коридорам.
+
+Также теперь можно загружать снимки блока A–I непосредственно из карточки блока. Для этого добавлена миграция `campus.0012_campusphoto_block` — запусти `migrate` перед проверкой функции. 
+
+
+### v42 — precise visual alignment to existing 2D wing geometry
+
+The room overlay is drawn as trapezoids along the sloped native wing boundaries, and rectangles along the straight corridor-side boundaries. This removes double partition grids and misaligned rectangles. The existing schematic wing SVG remains unchanged, as do labels, room IDs, 3D geometry, backend, photographs and room route logic. The master shapes are the source of truth for the *illustration*, not verified architectural measurements. The order of IDs from v41 is retained. `roomAtlas.json` and `CampusMap.jsx`/`map.css` must be updated together.

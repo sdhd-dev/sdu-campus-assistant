@@ -109,3 +109,7 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
     "loggers": {"accounts": {"handlers": ["console"], "level": "INFO", "propagate": False}},
 }
+
+# Production must serve private storage through an appropriate media server.
+MEDIA_URL = "/media/"
+MEDIA_ROOT = Path(os.environ.get("CAMPUS_MEDIA_ROOT", str(BASE_DIR / "media")))

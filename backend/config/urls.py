@@ -2,6 +2,8 @@ from django.urls import path
 from django.contrib import admin
 from campus.catalog_views import catalog
 from campus.service_views import services
+from campus.photo_views import photos
+from campus.description_views import room_descriptions
 
 from accounts.views import (
     current_user, google_link, google_sign_in, login, logout, profile, register, security,
@@ -15,6 +17,8 @@ from campus.map_views import location, map_blocks
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/campus/photos/", photos, name="campus-photos"),
+    path("api/campus/room-descriptions/", room_descriptions, name="room-descriptions"),
     path("api/campus/catalog/", catalog, name="campus-catalog"),
     path("api/campus/services/", services, name="campus-services"),
     path("api/campus/blocks/", map_blocks, name="campus-blocks"),
@@ -41,3 +45,8 @@ urlpatterns = [
     path("api/profile/verification/confirm/", verification_confirm, name="verification-confirm"),
     path("api/profile/verification/cancel/", verification_cancel, name="verification-cancel"),
 ]
+
+from django.conf import settings
+from django.conf.urls.static import static
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

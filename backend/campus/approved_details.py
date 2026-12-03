@@ -9,6 +9,7 @@ FACULTIES = {
     'E': 'Faculty of Education & Humanities',
     'F': 'SITAM (School of IT and Applied Mathematics)',
     'G': 'SDU Business School',
+    'H': 'MDE Faculty',
     'I': 'SITAM (School of IT and Applied Mathematics)',
 }
 # Legacy values are an explicit allowlist, not a heuristic for overwriting edits.

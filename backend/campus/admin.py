@@ -40,3 +40,43 @@ class RoomAdmin(admin.ModelAdmin):
 
 
 admin.site.register(DirectoryFaculty)
+
+from .models import CampusPhoto
+
+@admin.register(CampusPhoto)
+class CampusPhotoAdmin(admin.ModelAdmin):
+    list_display = ('id', 'room', 'place', 'submitted_by', 'approved', 'created_at')
+    list_filter = ('approved', 'created_at')
+    list_editable = ('approved',)
+    readonly_fields = ('submitted_by', 'created_at')
+    actions = ['approve_photos']
+
+    @admin.action(description='Approve selected photographs')
+    def approve_photos(self, request, queryset):
+        queryset.update(approved=True)
+
+
+from django.db import transaction
+from .models import RoomDescriptionSuggestion
+
+@admin.register(RoomDescriptionSuggestion)
+class RoomDescriptionSuggestionAdmin(admin.ModelAdmin):
+    list_display = ('room','submitted_by','reviewed','approved','created_at')
+    list_filter = ('reviewed','approved','created_at')
+    search_fields = ('room__code','description','submitted_by__email')
+    readonly_fields = ('room','submitted_by','description','created_at')
+    actions = ('approve_selected','reject_selected')
+
+    @admin.action(description='Approve and publish selected descriptions')
+    def approve_selected(self, request, queryset):
+        with transaction.atomic():
+            for item in queryset.select_related('room').select_for_update():
+                if not item.reviewed:
+                    Room.objects.filter(pk=item.room_id).update(description=item.description)
+                    item.reviewed = True
+                    item.approved = True
+                    item.save(update_fields=('reviewed','approved'))
+
+    @admin.action(description='Reject selected descriptions')
+    def reject_selected(self, request, queryset):
+        queryset.filter(reviewed=False).update(reviewed=True, approved=False)
