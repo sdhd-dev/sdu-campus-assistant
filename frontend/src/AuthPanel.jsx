@@ -6,7 +6,7 @@ import MapPanel from './MapPanel.jsx';
 import LoginForm from './LoginForm.jsx';
 import ProfilePanel from './ProfilePanel.jsx';
 import RegistrationForm from './RegistrationForm.jsx';
-import { authRequest, isSession } from './auth.js';
+import { ApiError, authRequest, isSession } from './auth.js';
 
 // Pages that only a signed-in person may see. Anyone else is sent to the login page.
 const PROTECTED = ['home', 'profile', ...SECTIONS.map((section) => section.hash)];
@@ -61,10 +61,10 @@ export default function AuthPanel({ onView }) {
           window.location.hash = 'login';
         }
       } else {
-        if (!response.ok || !isSession(data)) throw new Error('Session unavailable');
+        if (!response.ok || !isSession(data)) throw new ApiError('protocol', response.status);
         setState({ status: 'authenticated', session: data });
       }
-    }).catch(() => { if (!controller.signal.aborted) setState({ status: 'error' }); });
+    }).catch(error => { if (!controller.signal.aborted) setState({ status: 'error', message: error.message || 'The campus service is unavailable. Please try again shortly.' }); });
     return () => controller.abort();
   }, [attempt]);
 
@@ -106,7 +106,7 @@ export default function AuthPanel({ onView }) {
           </p>
         ) : (
           <>
-            <p role="alert">We couldn’t check your session. Check your connection and try again.</p>
+            <p role="alert">{state.message || 'The campus service is unavailable. Please try again shortly.'}</p>
             <button className="secondary-button" onClick={() => setAttempt((value) => value + 1)}>
               Try again
             </button>
@@ -120,9 +120,6 @@ export default function AuthPanel({ onView }) {
   // whichever viewpoint is already framed rather than adding a camera move.
   useEffect(() => { if (view) onView(view); }, [onView, view]);
 
-  if (import.meta.env.DEV && hash === '#preview-home') {
-    return <div id="authentication"><HomePanel session={{ email: 'student@sdu.edu.kz' }} /></div>;
-  }
 
   return <div id="authentication" className={state.status === 'authenticated' && ['map', 'tour'].includes(routeFromHash(hash)) ? 'map-layout' : undefined} tabIndex="-1" key={view || state.status}>{content}</div>;
 }
