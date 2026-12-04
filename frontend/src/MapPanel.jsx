@@ -70,6 +70,7 @@ export default function MapPanel({ hash, onSignedOut }) {
   const threeFrame = useRef(null);
   const [threeReady, setThreeReady] = useState(false);
   const [threeFloor, setThreeFloor] = useState('1');
+  const [threeVisibilityFloor, setThreeVisibilityFloor] = useState('all');
   const [threeRoom, setThreeRoom] = useState(null);
   const [threeInside, setThreeInside] = useState(false);
   const [threeNotice, setThreeNotice] = useState('');
@@ -86,6 +87,9 @@ export default function MapPanel({ hash, onSignedOut }) {
       const data = event.data;
       if (data?.source !== 'sdu-3d-viewer') return;
       if (data.type === 'catalog') setThreeReady(true);
+      if (data.type === 'visibility-changed' && ['all', '0', '1', '2', '3A', '3B', '4'].includes(data.floor)) {
+        setThreeVisibilityFloor(data.floor);
+      }
       if (data.type === 'room-focused') setThreeNotice(data.hasGeometry ? '' : 'This room is in the catalog, but its exact 3D position has not been verified.');
       if (data.type === 'selected') {
         setThreeRoom(data.location || null);
@@ -205,7 +209,8 @@ export default function MapPanel({ hash, onSignedOut }) {
     if (code && roomByCode(code)) {
       const room=roomByCode(code);
       if (room.provisional) { setThreeRoom(null); setThreeNotice(`Room ${room.id} is placed provisionally in 2D; no verified 3D geometry is available.`); sendThree('room-route',{clear:true}); return; }
-      setThreeRoom({id:room.id,label:room.id,walkable:true});
+      setThreeRoom({id:room.id,label:room.id,floor:room.floor,walkable:true});
+      setThreeVisibilityFloor(room.floor);
       sendThree('floor', {floor:room.floor});
       sendThree('focus', {room:room.id});
     } else if (specialFocus) {
@@ -231,8 +236,10 @@ export default function MapPanel({ hash, onSignedOut }) {
   const route = routeEnabled && selection.status !== 'loading' && results.status !== 'loading' ? (routeChoice === 'room'
     ? roomDestination && roomOrigin ? findRoomToRoomRoute(roomOrigin.id,roomDestination.id) : null
     : routeEnd ? findSchematicRoute(routeStart,routeEnd) : null) : null;
+  const currentModelRoom = mapMode === 'tour' && threeRoom?.walkable ? threeRoom.id : '';
+  const photoRoomCode = currentModelRoom || route?.toRoom?.id || atlasSelected || (place?.type === 'room' ? place.code : '');
   useEffect(() => {
-    const roomCode = route?.toRoom?.id || atlasSelected || (place?.type === 'room' ? place.code : '');
+    const roomCode = photoRoomCode;
     if (!roomCode || !roomByCode(roomCode)) {setRouteRoomRecord(null);return;}
     const controller=new AbortController();
     setRouteRoomRecord(null);
@@ -240,8 +247,10 @@ export default function MapPanel({ hash, onSignedOut }) {
       .then(({response,data})=>{if(!controller.signal.aborted)setRouteRoomRecord(response.ok&&data?.id?data:null)})
       .catch(()=>{if(!controller.signal.aborted)setRouteRoomRecord(null)});
     return ()=>controller.abort();
-  }, [route?.toRoom?.id, atlasSelected, place?.code, place?.type]);
-  const selectedPhotoRoom = routeEnabled && route?.toRoom ? routeRoomRecord : (place?.type==='room' ? place : routeRoomRecord);
+  }, [photoRoomCode]);
+  const selectedPhotoRoom = currentModelRoom
+    ? (routeRoomRecord?.code === currentModelRoom ? routeRoomRecord : null)
+    : routeEnabled && route?.toRoom ? routeRoomRecord : (place?.type==='room' ? place : routeRoomRecord);
 
   useEffect(() => {
     if(mapMode !== 'tour' || !threeReady) return;
@@ -253,7 +262,7 @@ export default function MapPanel({ hash, onSignedOut }) {
     }
   }, [mapMode, threeReady, route?.fromRoom?.id, route?.toRoom?.id, routeEnabled]);
   // Routes may be entered directly, even if no backend search has been performed.
-  const highlightedRoom = routeEnabled && route?.toRoom ? route.toRoom.id : (place?.type==='room' ? place.code : atlasSelected);
+  const highlightedRoom = currentModelRoom || (routeEnabled && route?.toRoom ? route.toRoom.id : (place?.type==='room' ? place.code : atlasSelected));
   const highlightedBlock = routeEnabled && route?.toRoom ? route.toRoom.block : mapped?.block_code || roomByCode(atlasSelected)?.block;
   useEffect(() => {
     if(routeEnabled && mapMode==='navigator' && route?.toRoom?.floor) setThreeFloor(route.toRoom.floor);
@@ -344,12 +353,14 @@ export default function MapPanel({ hash, onSignedOut }) {
     </section>}
     {mapMode === 'tour' ? <>
       <div className="sdu-minimal-3d-controls" aria-label="3D classroom controls">
-        <label htmlFor="sdu-floor-select">Floor
-          <select id="sdu-floor-select" value={threeFloor} onChange={event => {
+        <label htmlFor="sdu-floor-select">3D floor
+          <select id="sdu-floor-select" value={threeVisibilityFloor} disabled={!threeReady} onChange={event => {
             const floor = event.target.value;
-            setThreeFloor(floor);
+            setThreeVisibilityFloor(floor);
+            if (floor !== 'all') setThreeFloor(floor);
             sendThree('floor', {floor});
           }}>
+            <option value="all">Show All Floors</option>
             <option value="0">0 · basement</option>
             <option value="1">1 floor</option>
             <option value="2">2 floor</option>
@@ -358,22 +369,24 @@ export default function MapPanel({ hash, onSignedOut }) {
             <option value="4">4 floor</option>
           </select>
         </label>
-        <button type="button" className="submit-button" onClick={() => {
+        <button type="button" className="secondary-button" disabled={!threeReady} onClick={() => sendThree('show-all-floors')}>Show All Floors</button>
+        <button type="button" className="secondary-button" disabled={!threeReady} onClick={() => { setThreeNotice(''); sendThree('reset'); }}>Reset View</button>
+        <button type="button" className="submit-button" disabled={!threeReady || (!threeInside && (!threeRoom?.walkable || (threeVisibilityFloor !== 'all' && threeRoom.floor !== threeVisibilityFloor && !(threeRoom.floor === '3' && ['3A', '3B'].includes(threeVisibilityFloor)))))} onClick={() => {
           if (threeInside) { sendThree('exit'); return; }
-          const code = route?.toRoom?.id || (place?.type === 'room' ? place.code : threeRoom?.walkable ? threeRoom.id : null);
+          const code = threeRoom?.walkable ? threeRoom.id : null;
           if (!code) {setThreeNotice('Search for a room first.'); return;}
           setThreeNotice('Opening room…');
           sendThree('focus', {room:code, walk:true});
         }}>{threeInside ? '← Exit room' : 'Enter room →'}</button>
       </div>
       {route?.toRoom && <p className="sdu-selected-room" role="status">Route: <strong>{route.fromRoom.id} → {route.toRoom.id}</strong> · destination floor {route.toRoom.floor}</p>}
-      {place?.type === 'room' && <p className="sdu-selected-room" role="status">Selected room <strong>{place.code}</strong> · block {mapped?.block_code || 'unknown'} · floor {place.floor ?? 'unknown'}. 3D position is approximate.</p>}
+      {currentModelRoom && <p className="sdu-selected-room" role="status">Selected room <strong>{currentModelRoom}</strong> · block {roomByCode(currentModelRoom)?.block || 'unknown'} · floor {threeRoom.floor || 'unknown'}. 3D position is approximate.</p>}
       {threeNotice && <p className="map-disclaimer" role="status">{threeNotice}</p>}
       <iframe ref={threeFrame} className="sdu-3d-frame" title="Interactive SDU campus 3D model" src="/campus/3d/index.html?embed=1" loading="eager" allowFullScreen onLoad={() => {
         setThreeReady(false);
         queueMicrotask(()=>setThreeReady(true));
         setThreeInside(false);
-        sendThree('floor', {floor:threeFloor});
+        sendThree('floor', {floor:threeVisibilityFloor});
       }} />
       <p className="map-disclaimer">3D room highlighting is available where geometry exists. Click inside the model and use WASD to move.</p>
     </> : <>

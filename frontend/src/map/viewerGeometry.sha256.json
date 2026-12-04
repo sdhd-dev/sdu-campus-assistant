@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "4a6fa773ec3e7db43e7f3aee553bbcd1601d9ac1",
+  "declarations": {
+    "const DATA=": "39ff096c3540b84ffa0970714c2774f5d2c7473fa3a36ad3631a3d47b7a1ac7e",
+    "const SURFACE_FILES=": "ae0f39064357f7c6c3cb50700d920ab304392d36108993b32e13c8b3545b9d1e",
+    "const ROOM_FLOORS=": "6d0f76e8ce51f8faf81e58b552b2fe01f6b9a6c8ac42f3e5107acb6a8bcb7499"
+  }
+}

@@ -1,5 +1,7 @@
 # SDU Campus Assistant
 
+For Campus Tour floor controls, full-model recovery and validation, see the [3D floor visibility report](docs/3d-floor-visibility.md).
+
 For Windows local startup and the session-error fix, use the [PowerShell setup and verification guide](docs/windows-startup.md) and [technical report](docs/startup-fix-report.md). Deployment and mobile packaging are tracked as [separate follow-up PR scopes](docs/release-followups.md).
 
 This integration branch combines complete campus v46 (`a234ba5`) with the verified PR #18 fixes. See the [integration report and test results](docs/v46-integration.md), [remaining story work](docs/remaining-work.md), and [mobile/PWA guide](docs/mobile-readiness.md).
