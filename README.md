@@ -1,5 +1,7 @@
 # SDU Campus Assistant
 
+For Windows local startup and the session-error fix, use the [PowerShell setup and verification guide](docs/windows-startup.md) and [technical report](docs/startup-fix-report.md). Deployment and mobile packaging are tracked as [separate follow-up PR scopes](docs/release-followups.md).
+
 This integration branch combines complete campus v46 (`a234ba5`) with the verified PR #18 fixes. See the [integration report and test results](docs/v46-integration.md), [remaining story work](docs/remaining-work.md), and [mobile/PWA guide](docs/mobile-readiness.md).
 
 Ready for review: accounts and profiles, campus/staff/service search, the interactive 2D room atlas and schematic route planner, a separate real 3D Campus Tour, and Django photo/room-description moderation. Search selection and route endpoints stay synchronized across Navigator and Tour. Model coordinates remain the supplied provisional reconstruction; routes are not surveyed pedestrian directions.
