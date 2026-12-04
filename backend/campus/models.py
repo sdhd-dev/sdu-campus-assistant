@@ -294,3 +294,38 @@ class Service(models.Model):
 
     def __str__(self):
         return self.name
+
+class CampusPhoto(models.Model):
+    """A photo belongs to exactly one room, place or block; staff review before publication."""
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, blank=True, related_name='submitted_photos')
+    place = models.ForeignKey(CampusPlace, on_delete=models.CASCADE, null=True, blank=True, related_name='submitted_photos')
+    block_code = models.CharField(max_length=1, blank=True, default='', help_text='Block A–I for context-block photos')
+    image = models.ImageField(upload_to='campus/photos/%Y/%m/')
+    caption = models.CharField(max_length=160, blank=True)
+    submitted_by = models.ForeignKey('accounts.User', on_delete=models.CASCADE)
+    approved = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.CheckConstraint(
+            condition=(models.Q(room__isnull=False, place__isnull=True, block_code='') | models.Q(room__isnull=True, place__isnull=False, block_code='') | models.Q(room__isnull=True, place__isnull=True, block_code__in=list('ABCDEFGHI'))),
+            name='campus_photo_one_target')]
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Photo {self.pk} ({"approved" if self.approved else "pending"})'
+
+
+class RoomDescriptionSuggestion(models.Model):
+    room = models.ForeignKey(Room, related_name='description_suggestions', on_delete=models.CASCADE)
+    submitted_by = models.ForeignKey('accounts.User', on_delete=models.CASCADE, related_name='room_description_suggestions')
+    description = models.TextField()
+    approved = models.BooleanField(default=False)
+    reviewed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.room.code}: suggestion #{self.pk}'

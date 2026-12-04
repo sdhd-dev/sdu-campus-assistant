@@ -106,3 +106,11 @@
 .barrel-chooser { margin:16px 0; padding:12px; border:1px solid var(--line); border-radius:12px; }
 .barrel-chooser h2 { font-size:1rem; }
 .barrel-chooser button { margin:4px; }
+
+@media (max-width: 650px) {
+  .campus-navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .campus-navigation a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 8px 4px; font-size: .82rem; }
+  .home-search input { min-width: 0; font-size: 16px; }
+  .home-search button { min-height: 44px; }
+}
+.page-shell { padding-bottom: max(24px, env(safe-area-inset-bottom)); }

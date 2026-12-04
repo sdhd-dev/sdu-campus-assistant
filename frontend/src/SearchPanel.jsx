@@ -3,6 +3,7 @@ import PersonCard, { RoomPeople } from './campus/PersonCard.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { searchRequest, SESSION_EXPIRED } from './auth.js';
 import './search.css';
+import { automaticSelection } from './map/searchSelection.js';
 import { FacultyInfo, RoomDescription, EntranceDescription } from './campus/PlaceDetails.jsx';
 
 export function searchHash(query, page = 1, faculty = '', route = 'search') {
@@ -70,6 +71,12 @@ export default function SearchPanel({ hash, onSignedOut }) {
       if (!response.ok) throw new Error('Please check your query and try again.');
       if (!Array.isArray(data.results)) throw new Error('Invalid server response.');
       setState({ status: 'ready', data });
+      const item = !staffOnly && Number(page) === 1 && automaticSelection(data);
+      if (item) {
+        const params = new URLSearchParams(['room', 'place'].includes(item.type)
+          ? { type: item.type, id: String(item.id) } : { type: item.type, code: item.code });
+        window.location.hash = `/map?${params}`;
+      }
     }).catch((error) => {
       if (!controller.signal.aborted) setState({ status: 'error', message: error.message });
     });

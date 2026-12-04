@@ -1,20 +1,46 @@
 export const SESSION_EXPIRED = 'Your session has expired. Please sign in again.';
 
+export class ApiError extends Error {
+  constructor(kind, status = null) {
+    const messages = {
+      unavailable: 'The campus service is unavailable. Please try again shortly.',
+      timeout: 'The campus service took too long to respond. Please try again.',
+      protocol: 'The campus service returned an unexpected response. Please try again.',
+    };
+    super(messages[kind] || messages.unavailable);
+    this.name = 'ApiError'; this.kind = kind; this.status = status;
+  }
+}
+
 // Session cookies stay in the browser; CSRF tokens live only in component state.
 export async function apiRequest(path, { signal, timeout = 15000, query, ...options } = {}) {
-  const deadline = AbortSignal.timeout(timeout);
-  const response = await fetch(`/api/${path}/${query ? `?${query}` : ''}`, {
-    ...options,
-    credentials: 'same-origin',
-    cache: 'no-store',
-    signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
-  });
-  let data = null;
-  if (response.status !== 204) {
-    try { data = await response.json(); }
-    catch { throw new Error('Service temporarily unavailable. Please try again.'); }
+  const controller = new AbortController();
+  const abort = () => controller.abort(signal.reason);
+  if (signal?.aborted) abort();
+  else signal?.addEventListener('abort', abort, { once: true });
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeout);
+  try {
+    const response = await fetch(`/api/${path}/${query ? `?${query}` : ''}`, {
+      ...options,
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (response.status >= 500) throw new ApiError('unavailable', response.status);
+    let data = null;
+    if (response.status !== 204) {
+      try { data = await response.json(); }
+      catch { throw new ApiError('protocol', response.status); }
+    }
+    return { response, data };
+  } catch (error) {
+    if (signal?.aborted || error instanceof ApiError) throw error;
+    throw new ApiError(timedOut ? 'timeout' : 'unavailable');
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
   }
-  return { response, data };
 }
 
 export function authRequest(path, options) {

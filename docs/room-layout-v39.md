@@ -1,0 +1,1 @@
+SDU 2D layout v39: schematic left/right rows swapped for room outlines in blocks D–I, on all floors. F102 and F107 are aligned across the corridor. 3D geometry and 3D room navigation unchanged. Exact real-world door positions require field verification.

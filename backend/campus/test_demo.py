@@ -107,9 +107,11 @@ class DemoTests(TestCase):
         return dict(slug='import-test',name='Verified test place',category='OTHER',source='Test survey',verification_status='VERIFIED',verified_at='2026-10-07',**values)
 
     def run_import(self, rows, **options):
-        with tempfile.NamedTemporaryFile('w',suffix='.json') as f:
-            json.dump({'version':1,'places':rows},f);f.flush()
-            call_command('import_campus_places',f.name,stdout=StringIO(),**options)
+        with tempfile.TemporaryDirectory() as directory:
+            from pathlib import Path
+            path = Path(directory) / 'places.json'
+            path.write_text(json.dumps({'version': 1, 'places': rows}, ensure_ascii=False), encoding='utf-8')
+            call_command('import_campus_places', str(path), stdout=StringIO(), **options)
 
     def test_import_dry_run_repeat_invalid_and_conflict_atomic(self):
         self.run_import([self.row()],dry_run=True)
@@ -137,3 +139,7 @@ class DemoTests(TestCase):
         with self.assertNumQueries(8):
             response=self.client.get('/api/campus/search/', {'q':'Survey place'})
         self.assertEqual(response.json()['count'],4)
+
+    def test_import_accepts_utf8_content(self):
+        self.run_import([self.row(description='Campus source: кітапхана')])
+        self.assertEqual(CampusPlace.objects.get(slug='import-test').description, 'Campus source: кітапхана')

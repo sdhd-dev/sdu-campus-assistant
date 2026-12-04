@@ -9,8 +9,11 @@ FACULTIES = {
     'E': 'Faculty of Education & Humanities',
     'F': 'SITAM (School of IT and Applied Mathematics)',
     'G': 'SDU Business School',
+    'H': 'MDE Faculty',
     'I': 'SITAM (School of IT and Applied Mathematics)',
 }
+FACULTY_SOURCES = {'H': 'Project requirement: Block H is MDE Faculty; campus survey pending'}
+
 # Legacy values are an explicit allowlist, not a heuristic for overwriting edits.
 BARREL_DETAILS = [
     ('D117', 'A1', '1-й этаж, первая от главного входа',
@@ -65,17 +68,18 @@ def update_approved_details(stdout, stderr):
         if block is None:
             stderr.write(f'Missing block {code}; no record created.')
             continue
+        source = FACULTY_SOURCES.get(code, FACULTY_SOURCE)
         if block.faculty_name not in ('', faculty):
             warn(f'Block {code}.faculty_name has a manual correction')
             continue
-        if block.faculty_source not in ('', FACULTY_SOURCE):
+        if block.faculty_source not in ('', source):
             warn(f'Block {code}.faculty_source has manual provenance')
             continue
         changes = {}
         if block.faculty_name != faculty:
             changes['faculty_name'] = faculty
-        if block.faculty_source != FACULTY_SOURCE:
-            changes['faculty_source'] = FACULTY_SOURCE
+        if block.faculty_source != source:
+            changes['faculty_source'] = source
         if changes:
             Block.objects.filter(pk=block.pk).update(**changes)
             updated_blocks += 1

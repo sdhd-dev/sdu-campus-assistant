@@ -23,7 +23,10 @@ npm --prefix frontend run dev
 ```
 
 Open http://127.0.0.1:5173, sign in, enter E204 on Home and press Enter or Search.
-The URL becomes `#search?q=E204&page=1`. Refresh retains the query and results.
+A unique mapped result now opens Navigator at `#/map?type=room&id=<stored-id>`.
+Ambiguous/partial searches retain `#search?q=<query>&page=1`; refresh retains that query.
+Each result includes `exact_match`; a unique exact mapped result wins over partial
+matches. Staff directory searches and later result pages keep their results view.
 Search also accepts `e204`, `E2`, `E`, `Блок E`, `Бочка A1`, `A1` and room names.
 No record is inferred or created from a number. `I02` is valid basement numbering
 but will return no result unless that room has been entered into the inventory.

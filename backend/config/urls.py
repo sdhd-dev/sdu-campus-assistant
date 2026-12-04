@@ -2,6 +2,8 @@ from django.urls import path
 from django.contrib import admin
 from campus.catalog_views import catalog
 from campus.service_views import services
+from campus.photo_views import photos, photo_image
+from campus.description_views import room_descriptions
 
 from accounts.views import (
     current_user, google_link, google_sign_in, login, logout, profile, register, security,
@@ -17,6 +19,9 @@ from campus.map_views import location, map_blocks
 urlpatterns = [
     path("api/campus/chat/", chat, name="campus-chat"),
     path("admin/", admin.site.urls),
+    path("api/campus/photos/", photos, name="campus-photos"),
+    path("api/campus/photos/<int:pk>/image/", photo_image, name="campus-photo-image"),
+    path("api/campus/room-descriptions/", room_descriptions, name="room-descriptions"),
     path("api/campus/catalog/", catalog, name="campus-catalog"),
     path("api/campus/services/", services, name="campus-services"),
     path("api/campus/blocks/", map_blocks, name="campus-blocks"),

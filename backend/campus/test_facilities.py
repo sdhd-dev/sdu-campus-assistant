@@ -65,3 +65,8 @@ class FacilityTests(TestCase):
         p.photo='/campus/places/library.webp';p.photo_alt=''
         with self.assertRaises(ValidationError): p.full_clean()
         p.photo_alt='Library entrance';p.full_clean()
+
+    def test_exact_match_metadata_distinguishes_red_hall_from_mini_red_hall(self):
+        results = self.client.get('/api/campus/search/', {'q': 'Red Hall'}).json()['results']
+        self.assertEqual([(item['code'], item['exact_match']) for item in results],
+                         [('red-hall', True), ('mini-red-hall', False)])
