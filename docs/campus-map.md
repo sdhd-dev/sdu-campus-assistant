@@ -24,10 +24,10 @@ python backend/manage.py runserver 127.0.0.1:8000
 npm --prefix frontend run dev
 ```
 
-Sign in at http://127.0.0.1:5173, search for E204 on Home, and choose **Show on map**.
+Sign in at http://127.0.0.1:5173 and search for E204 on Home. A unique mapped match opens Navigator automatically; ambiguous results offer **Show on map**.
 The selection card reads `E204 · Block E · Floor 2 · Main entrance`, with block E
-and MAIN highlighted. Campus Map on Home opens an unselected overview.
-The map's search uses the Story 6 API. One unambiguous result opens automatically;
+and MAIN highlighted. Navigator on Home opens an unselected overview.
+The map's search uses the Story 6 API. A unique exact mapped match (or a single mapped result) opens automatically, even with partial matches;
 partial searches offer result links and a link to the full paginated search.
 Controls and captions are English. Stored inventory descriptions remain source data.
 

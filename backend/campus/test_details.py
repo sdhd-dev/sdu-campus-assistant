@@ -5,7 +5,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from .approved_details import BARREL_DETAILS, FACULTIES, FACULTY_SOURCE
+from .approved_details import BARREL_DETAILS, FACULTIES, FACULTY_SOURCE, FACULTY_SOURCES
 from .models import Block, Room
 
 
@@ -32,9 +32,7 @@ class ApprovedDetailsTests(TestCase):
         for code, name in FACULTIES.items():
             block = Block.objects.get(code=code)
             self.assertEqual(block.faculty_name, name)
-            self.assertEqual(block.faculty_source, FACULTY_SOURCE)
-        for code in 'H':
-            self.assertEqual(Block.objects.get(code=code).faculty_name, '')
+            self.assertEqual(block.faculty_source, FACULTY_SOURCES.get(code, FACULTY_SOURCE))
         self.assertEqual(Room.objects.count(), 128)
 
     def test_existing_seed_and_empty_fields_upgraded_idempotently(self):
@@ -45,7 +43,7 @@ class ApprovedDetailsTests(TestCase):
         structural = lambda: list(Room.objects.order_by('id').values('id','code','block_id','floor','aliases','recommended_entrance_id','source'))
         before = structural()
         out, err = self.update()
-        self.assertIn('8 rooms, 5 blocks; 0 conflicts', out)
+        self.assertIn('8 rooms, 6 blocks; 0 conflicts', out)
         self.assertEqual(err, '')
         self.assertEqual(structural(), before)
         self.test_fresh_seed_has_approved_english_and_only_known_faculties()
@@ -127,7 +125,7 @@ class ApprovedDetailsTests(TestCase):
         blocks = {item['code']:item for item in response.data['blocks']}
         self.assertEqual(set(blocks), set('DEFGHI'))
         self.assertEqual(blocks['E']['faculty_name'], FACULTIES['E'])
-        self.assertEqual(blocks['H']['faculty_name'], '')
+        self.assertEqual(blocks['H']['faculty_name'], 'MDE Faculty')
         self.assertIn('no-store', response['Cache-Control'])
         self.client.force_authenticate(user=None)
         self.client.logout()

@@ -26,7 +26,7 @@ python backend/manage.py update_campus_details
 
 The schema migration adds only `Block.faculty_name` and `Block.faculty_source`.
 The separate update command changes only the eight known rooms' name/description
-and the four known blocks' faculty fields. It never creates rooms or blocks, and
+and the six known blocks' faculty fields. It never creates rooms or blocks, and
 never changes IDs, codes, blocks, floors, aliases, room sources or entrance choices.
 Missing records are reported; `seed_campus` can create the prepared inventory if
 it is absent. Never run these commands against production or an unrelated database.
@@ -40,8 +40,8 @@ Conflict: D117.description differs from the old seed and approved text. Existing
 ```
 
 Faculty name/source are treated as a pair: an existing manual name or provenance
-is retained and reported rather than relabelled as team information. Unknown H/I
-faculties are not filled. Review reported conflicts and make an explicit correction
+is retained and reported rather than relabelled as team information. Block H now uses MDE Faculty with project-requirement provenance;
+F/I use the existing SITAM metadata. Review reported conflicts and make an explicit correction
 through the models/admin workflow; the updater has no force-overwrite option.
 A preserved manual room field does not stop other safe, independent fields being
 updated. Successful runs report updated room/block counts and conflict count.
@@ -59,15 +59,17 @@ Barrels A→B→C→D are described in order from the main entrance. Their first
 floor labels and room aliases remain unchanged. Barrel D2 is E221 in block E;
 Barrel A1 is D117 in block D. No turns, distances or corridor routes are inferred.
 
-| Block | Faculty from the team-provided diagram |
+| Block | Current approved faculty metadata |
 | --- | --- |
 | D | Faculty of Law & Social Sciences |
 | E | Faculty of Education & Humanities |
-| F | Faculty of Engineering and Natural Sciences |
+| F | SITAM (School of IT and Applied Mathematics) |
 | G | SDU Business School |
-| H, I | Not confirmed |
+| H | MDE Faculty (project requirement; survey pending) |
+| I | SITAM (School of IT and Applied Mathematics) |
 
-`faculty_source` is `Team-provided campus diagram; not independently verified`.
+`faculty_source` is `Team-provided campus diagram; not independently verified`
+for D/E/F/G/I. H records `Project requirement: Block H is MDE Faculty; campus survey pending`.
 The information is not presented as an independently verified current university
 structure. Red Canteen in the descriptions is not equated with the entire approved
 Canteen shape. It has no separately confirmed marker on this schematic.
@@ -90,7 +92,7 @@ The SVG wraps faculty captions into the existing left label column. Geometry,
 entrance markers, corridors, Canteen, barrels and context blocks are unchanged.
 On screens up to 650 px the faculty captions are hidden to keep short block labels;
 the complete faculty name stays visible in the selection card. Descriptions are
-full, wrapping text, never tooltip-only. Unknown H/I faculties are explicit.
+full, wrapping text, never tooltip-only. Missing faculty data remains explicit.
 
 ## Verified locally on 2026-10-07
 

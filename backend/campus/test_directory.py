@@ -31,8 +31,8 @@ class DirectoryTests(TestCase):
 
     def test_complete_dataset_includes_review_notes_without_claiming_verification(self):
         root = Path(__file__).parent / "data"
-        included = json.loads((root / "teachers.json").read_text())
-        held = json.loads((root / "teachers-review.json").read_text())
+        included = json.loads((root / "teachers.json").read_text(encoding="utf-8"))
+        held = json.loads((root / "teachers-review.json").read_text(encoding="utf-8"))
         self.assertEqual(Person.objects.count(), len(included))
         self.assertEqual(OfficeAssignment.objects.count(), len(included))
         self.assertEqual(len(included), 205)

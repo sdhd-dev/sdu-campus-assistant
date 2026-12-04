@@ -31,7 +31,7 @@ UNCERTAIN = {
 
 def build():
     rows, review = [], []
-    text = (ROOT / "teachers-source.md").read_text()
+    text = (ROOT / "teachers-source.md").read_text(encoding="utf-8")
     # The prose and embedded implementation prompt are not person records.
     for line in text.split("## Готовый промпт")[0].splitlines():
         if not re.match(r"\| [DGFI]-\d", line):
@@ -62,8 +62,8 @@ def build():
             rows.append(row)
     assert len({r["key"] for r in rows}) == len(rows)
     assert all("⚠" not in r["source_name"] for r in rows)
-    (ROOT / "teachers.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
-    (ROOT / "teachers-review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
+    (ROOT / "teachers.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "teachers-review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Importable: {len(rows)}; included with unresolved transcription notes: {len(review)}")
 
 if __name__ == "__main__":

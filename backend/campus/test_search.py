@@ -134,3 +134,21 @@ class SearchTests(TestCase):
         result = self.first(' учебный  зал ')
         self.assertEqual(result['code'], 'E204')
         self.assertTrue(result['provisional'])
+
+    def test_exact_room_name_metadata_and_partial_matches(self):
+        room = Room.objects.get(code='E204')
+        room.name = 'Physics laboratory'
+        room.save()
+        result = self.first('Physics laboratory')
+        self.assertTrue(result['exact_match'])
+        self.assertFalse(self.first('Physics')['exact_match'])
+
+    def test_reviewed_block_d_rooms_keep_their_identity_without_fake_geometry(self):
+        for code in ['D201', 'D202', 'D203', 'D204']:
+            result = self.first(code)
+            selected = self.client.get('/api/campus/location/', {'type': 'room', 'id': result['id']}).data
+            self.assertEqual((selected['id'], selected['code'], selected['floor']), (result['id'], code, 2))
+            self.assertTrue(result['exact_match'])
+            self.assertTrue(selected['provisional'])
+            self.assertEqual(selected['map']['block_code'], 'D')
+            self.assertNotIn('coordinates', selected['map'])

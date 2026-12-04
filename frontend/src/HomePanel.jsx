@@ -18,7 +18,7 @@ export const SECTIONS = [
   },
   {
     hash: 'map',
-    title: 'Explore campus map',
+    title: 'Navigator',
     text: 'Explore campus blocks, entrances and lecture halls.',
     icon: (
       <>
@@ -26,6 +26,12 @@ export const SECTIONS = [
         <path d="M9 4v14M15 6v14" />
       </>
     ),
+  },
+  {
+    hash: 'tour',
+    title: 'Campus Tour',
+    text: 'Explore the interactive 3D campus.',
+    icon: <path d="m9 4 12 8-12 8V4Z" />,
   },
   {
     hash: 'services',
@@ -107,12 +113,12 @@ export default function HomePanel({ session, onSignedOut }) {
       <div className="quick-examples" aria-label="Search examples">{['E204', 'Barrel A1', 'Block F'].map(q => <a key={q} href={`#${searchHash(q)}`}>{q}</a>)}</div>
       <nav aria-label="Campus sections">
         <ul className="home-grid">
-          {SECTIONS.filter(section => ['search', 'map', 'services'].includes(section.hash)).map((section) => (
+          {SECTIONS.filter(section => ['search', 'map', 'tour', 'services'].includes(section.hash)).map((section) => (
             <li key={section.hash}>
               <a className="home-card" href={`#${section.hash}`}>
                 <Icon>{section.icon}</Icon>
                 <span className="home-card-title">{section.title}</span>
-                <span className="home-card-text">{section.hash === 'search' ? 'Search rooms, blocks and barrel halls.' : 'Explore campus blocks, entrances and lecture halls.'}</span>
+                <span className="home-card-text">{section.text}</span>
               </a>
             </li>
           ))}
