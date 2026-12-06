@@ -19,6 +19,16 @@
       {% elif original.approved %}Approved and published
       {% else %}Rejected{% endif %}
     </p>
+    {% if moderation_kind == 'photo' %}
+      {% url 'campus-photo-image' original.pk as photo_review_url %}
+      <div data-photo-review style="margin: 20px 0;">
+        <a href="{{ photo_review_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open submitted photo at full size">
+          <img src="{{ photo_review_url }}" alt="Submitted campus photo" style="display: block; max-width: 100%; width: auto; height: auto; max-height: 70vh;">
+        </a>
+        <p><a href="{{ photo_review_url }}" target="_blank" rel="noopener noreferrer">Open photo at full size</a></p>
+        <p class="help">Check the image and its location before approving. If the photo does not load, do not approve it.</p>
+      </div>
+    {% endif %}
     {% include "admin/campus/moderation_actions.html" %}
   {% endif %}
 {% endblock %}

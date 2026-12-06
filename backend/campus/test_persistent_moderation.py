@@ -86,6 +86,34 @@ class PersistentModerationTests(TestCase):
         self.assertTrue(StoredPhotoFile.objects.filter(name=photo.image.name).exists())
         self.assertEqual(self.viewer.get(f'/api/campus/photos/{photo.pk}/image/').status_code,404)
 
+    def test_pending_photo_can_be_seen_from_queue_and_before_approval_buttons(self):
+        buffer = BytesIO()
+        Image.new('RGB', (128, 96), '#347e91').save(buffer, 'PNG')
+        upload = self.uploader.post('/api/campus/photos/', {
+            'type': 'room', 'id': self.room.pk,
+            'image': SimpleUploadedFile('fixture.png', buffer.getvalue(), content_type='image/png'),
+        }, HTTP_X_CSRFTOKEN=self.csrf)
+        self.assertEqual(upload.status_code, 201)
+        photo = CampusPhoto.objects.get()
+        image_url = f'/api/campus/photos/{photo.pk}/image/'
+        detail_url = f'/admin/campus/campusphoto/{photo.pk}/change/'
+        queue = self.moderator.get('/admin/campus/campusphoto/?approved__exact=0')
+        self.assertContains(queue, f'src="{image_url}"')
+        self.assertContains(queue, 'alt="Review submitted campus photo"')
+        self.assertContains(queue, f'href="{detail_url}?')
+        detail = self.moderator.get(detail_url)
+        self.assertContains(detail, 'Open photo at full size')
+        self.assertContains(detail, f'src="{image_url}"')
+        self.assertLess(detail.content.index(b'data-photo-review'), detail.content.index(b'name="_approve"'))
+        image = self.moderator.get(image_url)
+        self.assertEqual(image.status_code, 200)
+        decoded = Image.open(BytesIO(b''.join(image.streaming_content)))
+        self.assertEqual(decoded.format, 'WEBP')
+        self.assertEqual(self.viewer.get(image_url).status_code, 404)
+        self.assertEqual(Client().get(image_url).status_code, 401)
+        photo.refresh_from_db()
+        self.assertFalse(photo.approved)
+
     def test_moderation_requires_change_permission_and_csrf(self):
         from django.contrib.auth.models import Permission
         view_admin=get_user_model().objects.create_user(email='view-admin@example.invalid',password='Fixture-7291!',is_staff=True)

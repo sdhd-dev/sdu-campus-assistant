@@ -51,10 +51,11 @@ from .models import CampusPhoto
 @admin.register(CampusPhoto)
 class CampusPhotoAdmin(admin.ModelAdmin):
     change_form_template = 'admin/campus/moderation_change_form.html'
-    list_display = ('id', 'target', 'caption', 'submitted_by', 'approved', 'created_at')
+    list_display = ('id', 'thumbnail', 'target', 'caption', 'submitted_by', 'approved', 'created_at')
+    list_display_links = ('id', 'thumbnail', 'target')
     list_filter = ('approved', 'created_at')
     search_fields = ('caption', 'room__code', 'place__name', 'submitted_by__email')
-    readonly_fields = ('target', 'caption', 'submitted_by', 'created_at', 'approved', 'preview')
+    readonly_fields = ('target', 'caption', 'submitted_by', 'created_at', 'approved')
     fields = readonly_fields
     actions = ['approve_photos', 'unpublish_photos']
     list_select_related = ('room', 'place', 'entrance', 'submitted_by')
@@ -90,11 +91,13 @@ class CampusPhotoAdmin(admin.ModelAdmin):
                 changed += 1
         self.message_user(request, f'{changed} photograph(s) ' + ('approved and published.' if approved else 'returned to pending review.'), messages.SUCCESS, fail_silently=True)
 
-    @admin.display(description='Photo preview')
-    def preview(self, obj):
-        if not obj.pk:
-            return 'No photo yet.'
-        return format_html('<img src="{}" alt="Submitted campus photo" style="max-width:480px;max-height:360px">', reverse('campus-photo-image', args=[obj.pk]))
+    @admin.display(description='Photo')
+    def thumbnail(self, obj):
+        return format_html(
+            '<img src="{}" alt="Review submitted campus photo" loading="lazy" '
+            'style="width:120px;height:90px;object-fit:contain">',
+            reverse('campus-photo-image', args=[obj.pk]),
+        )
 
     @admin.action(description='Approve selected photographs', permissions=['change'])
     def approve_photos(self, request, queryset):
