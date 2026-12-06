@@ -80,7 +80,7 @@ class SecondStepTests(TestCase):
 
     def test_password_login_without_2fa_is_unchanged(self):
         response = self.password_login()
-        self.assertEqual(set(response.json()), {"email", "csrf_token"})
+        self.assertEqual(set(response.json()), {"email", "csrf_token", "profile_type", "directions_preference", "can_view_directory", "suggested_role", "verification_available"})
 
     def test_password_login_with_2fa_holds_session_until_code(self):
         self.enable()
@@ -96,7 +96,7 @@ class SecondStepTests(TestCase):
 
         verified = self.verify("email", self.last_code())
         self.assertEqual(verified.status_code, 200)
-        self.assertEqual(set(verified.json()), {"email", "csrf_token"})
+        self.assertEqual(set(verified.json()), {"email", "csrf_token", "profile_type", "directions_preference", "can_view_directory", "suggested_role", "verification_available"})
         self.assertEqual(self.client.session["_auth_user_id"], str(self.user.pk))
         self.assertEqual(self.client.get(reverse("current-user")).status_code, 200)
 
@@ -170,7 +170,7 @@ class SecondStepTests(TestCase):
         self.assertEqual(set(body), {
             "google_available", "google_linked", "has_password", "two_factor_enabled",
             "email_two_factor_enabled", "recovery_codes_remaining", "email",
-            "email_code_pending", "email_resend_in", "csrf_token",
+            "email_code_pending", "email_resend_in", "csrf_token", "email_two_factor_available",
         })
         self.assertTrue(body["has_password"])
 

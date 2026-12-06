@@ -2,6 +2,13 @@ from django.db import DatabaseError, connection
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from django.shortcuts import render
+from django.views.decorators.cache import never_cache
+
+
+@never_cache
+def application_index(request):
+    return render(request, 'index.html')
 
 
 @api_view(["GET"])

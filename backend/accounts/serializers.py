@@ -9,7 +9,7 @@ from rest_framework import serializers
 
 User = get_user_model()
 DUPLICATE_EMAIL = "An account with this email already exists."
-PROFILE_ONLY_FIELD = "Only profile_type is accepted."
+PROFILE_ONLY_FIELD = "Only profile_type and directions_preference are accepted."
 INVALID_PROFILE_TYPE = "Choose Student, Staff, or Visitor."
 UNVERIFIED_ROLE = "Verify your SDU email to choose {label}."
 
@@ -27,7 +27,7 @@ class LoginSerializer(serializers.Serializer):
 
 
 class ProfileSerializer(serializers.Serializer):
-    """Accepts profile_type alone. Affiliation is descriptive and grants no permissions.
+    """Accepts safe profile preferences. Affiliation grants no administrative permissions.
 
     Student and Staff are accepted only when they match the session user's verified
     status; Visitor is always accepted. The database enforces the same rule.
@@ -35,17 +35,19 @@ class ProfileSerializer(serializers.Serializer):
 
     profile_type = serializers.ChoiceField(
         choices=User.ProfileType.choices,
+        required=False,
         # The default message quotes the submitted value back to the client.
         error_messages={"invalid_choice": INVALID_PROFILE_TYPE},
     )
+    directions_preference = serializers.ChoiceField(choices=User.DirectionsPreference.choices, required=False)
 
     def to_internal_value(self, data):
         if not isinstance(data, Mapping):
             raise serializers.ValidationError({"non_field_errors": [PROFILE_ONLY_FIELD]})
-        if set(data) != set(self.fields):
+        if not data or set(data) - set(self.fields):
             raise serializers.ValidationError({"non_field_errors": [PROFILE_ONLY_FIELD]})
         # ChoiceField otherwise matches non-string values against the choice keys.
-        if not isinstance(data["profile_type"], str):
+        if "profile_type" in data and not isinstance(data["profile_type"], str):
             raise serializers.ValidationError({"profile_type": [INVALID_PROFILE_TYPE]})
         return super().to_internal_value(data)
 
@@ -58,8 +60,9 @@ class ProfileSerializer(serializers.Serializer):
 
     def update(self, instance, validated_data):
         # update_fields keeps the UPDATE to this one column; no privilege field is written.
-        instance.profile_type = validated_data["profile_type"]
-        instance.save(update_fields=["profile_type"])
+        for field, value in validated_data.items():
+            setattr(instance, field, value)
+        instance.save(update_fields=list(validated_data))
         return instance
 
 

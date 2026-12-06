@@ -82,12 +82,12 @@ export default function CampusMap({ block, entrance, barrel, element, places = [
  <path className="partition" d="M316 907V920H332V933H316V946H332V959H316"/>
  <g data-block="B" role="button" tabIndex={0} aria-label="Block B" aria-pressed={block === 'B'}
     onClick={() => onSelect('block', 'B')} onKeyDown={event => activate(event, 'block', 'B')}>
-    <path className={`wing${block === 'B' ? ' selected' : ''}`} d="M222 1023H286V1010H308V1043H335V1063H222Z"/><text x="235" y="1046">Block B</text>{!places.some(p => p.map_element === 'library-area') && <text x="219" y="1087">Library area *</text>}</g>
+    <path className={`wing${block === 'B' ? ' selected' : ''}`} d="M222 1023H286V1010H308V1043H335V1063H222Z"/><text x="235" y="1046">Block B</text>{!places.some(p => p.map_element === 'library-area') && <text x="219" y="1087">Library area</text>}</g>
  <circle className="wing" cx="375" cy="1007" r="23"/>
  <path className="partition" d="M175 932H210M175 947H210M175 962H210M175 977H210M333 998L353 1018M338 993L358 1013"/>
  <g data-entry="I" role="button" tabIndex={0} aria-label="Entrance I" aria-pressed={entrance === 'I'}
     onClick={() => onSelect('entrance', 'I')} onKeyDown={event => activate(event, 'entrance', 'I')}>
-    <circle className={`entry${entrance === 'I' ? ' selected' : ''}`} cx="390" cy="43" r="9"/><text x="412" y="49">Entrance I *</text></g>
+    <circle className={`entry${entrance === 'I' ? ' selected' : ''}`} cx="390" cy="43" r="9"/><text x="412" y="49">Entrance I</text></g>
  <g data-entry="G" role="button" tabIndex={0} aria-label="Entrance G" aria-pressed={entrance === 'G'}
     onClick={() => onSelect('entrance', 'G')} onKeyDown={event => activate(event, 'entrance', 'G')}>
     <circle className={`entry${entrance === 'G' ? ' selected' : ''}`} cx="390" cy="280" r="9"/><text x="412" y="286">Entrance G</text></g>
@@ -104,7 +104,7 @@ export default function CampusMap({ block, entrance, barrel, element, places = [
         onClick={()=>onRoomSelect?.(r.id)} onKeyDown={e=>{
           if(e.key==='Enter'||e.key===' '){e.preventDefault();onRoomSelect?.(r.id)}
         }}>
-        <title>{r.id} — Block {r.block}, floor {r.floor} ({r.provisional ? "unverified illustrative position" : "approximate"})</title>
+        <title>{r.id} — Block {r.block}, floor {r.floor}</title>
         {r.svgPolygon
           ? <polygon points={r.svgPolygon.map(point=>point.join(',')).join(' ')} />
           : <rect x={x} y={y} width={w} height={h} rx="1.5" />}

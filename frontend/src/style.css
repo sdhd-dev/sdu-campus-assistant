@@ -714,6 +714,8 @@ input[readonly] { background: var(--teal-50); color: var(--ink-soft); }
 .profile-option:has(input:disabled):hover { border-color: var(--line); background: var(--surface-solid); transform: none; box-shadow: none; }
 
 .verified-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 0.76rem; line-height: 1.6; }
+.profile-directions { display: grid; gap: 8px; margin-top: 20px; }
+.profile-directions select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface-solid); color: var(--ink); font: inherit; font-size: 1rem; }
 .verified-note strong { color: var(--ink); overflow-wrap: anywhere; }
 
 .role-dialog {

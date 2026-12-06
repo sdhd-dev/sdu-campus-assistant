@@ -1,9 +1,11 @@
 from django.urls import path
 from django.contrib import admin
 from campus.catalog_views import catalog
+from campus.navigation_views import navigation_inventory
 from campus.service_views import services
 from campus.photo_views import photos, photo_image
 from campus.description_views import room_descriptions
+from sdu_portal import views as sdu_views
 
 from accounts.views import (
     current_user, google_link, google_sign_in, login, logout, profile, register, security,
@@ -11,11 +13,22 @@ from accounts.views import (
     two_factor_verify, verification,
     verification_cancel, verification_confirm, verification_start,
 )
-from core.views import health
+from core.views import health, application_index
 from campus.views import search
+from campus.chat_views import chat
 from campus.map_views import location, map_blocks
 
 urlpatterns = [
+    path('', application_index, name='application-index'),
+    path("api/sdu/status/", sdu_views.status, name="sdu-status"),
+    path("api/sdu/connect/", sdu_views.connect, name="sdu-connect"),
+    path("api/sdu/callback/", sdu_views.callback, name="sdu-callback"),
+    path("api/sdu/disconnect/", sdu_views.disconnect, name="sdu-disconnect"),
+    path("api/sdu/profile/", sdu_views.data, {"kind": "profile"}, name="sdu-profile"),
+    path("api/sdu/schedule/", sdu_views.data, {"kind": "schedule"}, name="sdu-schedule"),
+    path("api/sdu/transcript/", sdu_views.data, {"kind": "transcript"}, name="sdu-transcript"),
+    path("api/campus/navigation/", navigation_inventory, name="campus-navigation"),
+    path("api/campus/chat/", chat, name="campus-chat"),
     path("admin/", admin.site.urls),
     path("api/campus/photos/", photos, name="campus-photos"),
     path("api/campus/photos/<int:pk>/image/", photo_image, name="campus-photo-image"),

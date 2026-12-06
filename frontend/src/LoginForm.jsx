@@ -49,11 +49,21 @@ export default function LoginForm({ onLogin, notice }) {
     const controller = new AbortController();
     submission.current = controller;
     try {
-      const { response, data } = await authRequest(path, {
+      const post = csrf => authRequest(path, {
         method: 'POST', signal: controller.signal,
-        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': token },
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
         body: JSON.stringify(body),
       });
+      let { response, data } = await post(token);
+      // A concurrent initial page request can rotate the CSRF cookie. A 403 was
+      // rejected before authentication, so refreshing and retrying once is safe.
+      if (response.status === 403) {
+        const fresh = await authRequest('login', { signal: controller.signal });
+        if (fresh.response.ok && typeof fresh.data.csrf_token === 'string') {
+          setToken(fresh.data.csrf_token);
+          ({ response, data } = await post(fresh.data.csrf_token));
+        }
+      }
       if (response.status === 403) {
         setToken('');
         setAttempt((value) => value + 1);

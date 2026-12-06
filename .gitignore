@@ -17,3 +17,7 @@ backend/staticfiles/
 .vscode/
 
 backend/media/
+backend/templates/index.html
+.vercel/
+.vercel
+.env*

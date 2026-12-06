@@ -1,5 +1,108 @@
 # Staff directory and listed offices
 
+The current directory is maintained from the owner-selected **PM DB.xlsx**
+snapshot. See [the current import and reconciliation notes](pm-db-import.md).
+Published personal contacts can be recorded as label/value/source entries in
+Person.contacts through administration. Every entry requires a source; source
+refresh preserves these contacts. The workbook itself supplies no personal contacts. On 2026-12-05, the owner
+authorized matching the directory against university Google Contacts search:
+the initial strict pass added 210 unique complete-name matches with observed
+SDU email addresses, Google resource identifiers and the check date. The
+subsequent owner-approved rules below brought the current total to 274 email
+addresses across 272 records. Cards with no recorded contact
+still show “Contact details unavailable.”
+The photo-list workflow and verification results below describe the earlier
+205-entry dataset. Do not run the old photo importer after the PM import.
+
+## Public interface copy
+
+At the owner's request, public cards show contact values and office details
+without Google resource identifiers, spreadsheet ranges, import dates, internal
+`BLOCK_*` group codes or raw source strings. These fields remain unchanged in
+PostgreSQL, the API, administration and local mapping evidence. Generated 3D-atlas
+room-description boilerplate is omitted while manually supplied descriptions are
+preserved. Map controls and the 3D viewer keep their behavior; repeated prototype
+and survey notes are removed, with concise contextual messages retained when a
+room/route location is unavailable. Official FAQ citations remain available via
+the chat's collapsed source section.
+
+Staff cards use initials, a name heading, separate office sections and a contact
+section. Every published address remains visible; valid emails and phone numbers
+are actionable links. Each mapped office offers Show on map and Directions to
+that office. The directory uses two columns on desktop and one on phones;
+long names and addresses wrap. Staff-group changes apply immediately and reset
+pagination while preserving the name query. Clear search resets both filters.
+
+## Owner-approved contact rules — follow-up
+
+After reviewing the first group, the owner approved extra name parts and word
+order differences, confirmed the Madina Kenzhegaranova / Madina Kenzhegara and
+Kuanyshev Erbolat / Yerbolat Kuanyshev correspondences, excluded numeric account
+addresses, and requested all corresponding name-based email addresses rather
+than choosing just one. The reviewed policy also handles normal transliteration
+and optional middle initials while requiring at least two complete identifying
+name tokens. A shared surname or first name alone is insufficient. Different
+surnames and duplicate local person records remain unresolved unless confirmed.
+
+The follow-up appended **64 addresses to 62 records**. The working database now
+contains **274 emails across 272 directory records**. Zhasdauren Duisebekov and
+Almas Sabitov each retain both observed name-based addresses. No numeric addresses
+were imported; existing contacts and sources were preserved. All other campus
+fields and account preferences matched the new pre-apply snapshot. The full
+304-test backend suite passed, including multi-email idempotence and chat output.
+
+Current evidence, owner policy and reports are in the ignored directory
+`.local/teacher-email-mapping-20261205/owner-policy-2/`; the earlier parent-directory
+report is the historical strict pass. Current categories: 272 matched records,
+40 requiring review, 13 with only excluded addresses, and 89 not found. The review
+session pointer in the parent directory identifies the latest report and displayed
+groups. Replaying the reviewed import adds no duplicate contacts:
+
+```sh
+python backend/manage.py map_teacher_emails --directory .local/teacher-email-mapping-20261205/owner-policy-2 --checked-date 2026-12-05 --owner-policy .local/teacher-email-mapping-20261205/owner-policy-2/owner-policy.json --apply
+```
+
+## Email mapping — 2026-12-05
+
+All 414 visible staff-directory records were checked (409 distinct full-name
+queries, plus 135 fallback searches). The archived REVIEW record was excluded.
+Searches used the already connected university Google Contacts account. No email
+message bodies, credentials or external language model calls were used. After
+Google rate limits, lookups resumed sequentially with pauses; rate-limit errors
+were retained as evidence and retried rather than counted as not found.
+
+`campus.contact_mapping` only approves unique complete name matches, allowing
+word order, case, accents, apostrophe variants and explicit leading titles.
+Transliteration differences, partial names, multiple addresses, repeated local
+names, numeric account addresses and saturated search results require review.
+An additional homonym observed in another query also prevents automatic import.
+No address is derived from a naming pattern. Original identity/office verification
+statuses are unchanged; an observed email is not proof of a person's position.
+
+The ignored local evidence and report live at
+`.local/teacher-email-mapping-20261205/`: `teachers-before.json`, query results,
+`mapping.json`, `review.html`, `first-import-result.json`, `import-history.jsonl`,
+`db-before-apply.json`, and `verification.json`. Contact data is not copied into
+versioned seed files. The HTML report lists every disputed/unmatched record,
+its stored office, and observed candidates. Its review decisions are not applied.
+
+Rebuild a review plan from cached connector results:
+
+```sh
+python backend/manage.py map_teacher_emails --directory .local/teacher-email-mapping-20261205 --checked-date 2026-12-05
+```
+
+Add `--apply` to append the approved contacts. Applying requires the saved
+identities to remain current and preserves pre-existing contacts. A changed
+contact or collision aborts the transaction. Repeating the completed import
+added zero entries and recognized all 210 as already present. Import history
+preserves each applied run. A separate verification compared all campus fields
+and account preferences before/after and confirmed only the intended contacts
+changed. All 294 backend tests passed; the final 14 mapping/import tests also
+cover replay history and the source-backed chat answer.
+
+The following sections describe the historical photo-list implementation.
+
 ## Scope and source quality
 
 The directory extends the existing session-protected campus search and 2D map.

@@ -36,3 +36,64 @@
   .facility-selection .map-scroll { grid-row:2; max-height:50vh; }
   .facility-selection .map-place { grid-row:3; }
 }
+
+/* Service overview and visit details. */
+.service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:18px; }
+.service-grid .service-summary { padding:22px; border-color:#dbe5e7; border-radius:16px; box-shadow:0 3px 12px rgb(14 43 55 / 3%); }
+.service-summary > article { height:100%; display:flex; flex-direction:column; min-width:0; }
+.service-summary-header, .service-detail-card .facility-card-header { display:flex; align-items:start; gap:14px; }
+.service-summary-header > div, .facility-card-header > div { min-width:0; }
+.service-card-icon { display:grid; place-items:center; flex:0 0 44px; height:44px; border:1px solid #d1e1e5; border-radius:13px; background:#ecf5f6; color:#27667b; }
+.service-card-icon .app-icon { width:22px; height:22px; }
+.service-summary-header h2 { margin:0; line-height:1.45; }
+.service-summary-header h2 a { color:var(--ink); text-decoration:none; }
+.service-summary-header h2 a:hover { color:#175970; text-decoration:underline; text-underline-offset:3px; }
+.service-summary-header .directory-label { margin:0 0 5px; }
+.service-summary .service-summary-location { display:flex; align-items:center; gap:8px; margin:18px 0; font-size:.8rem; color:var(--ink-soft); }
+.service-summary-location .app-icon { width:18px; height:18px; flex:none; color:#557582; }
+.service-summary-hours { display:grid; gap:12px; padding:16px; margin:0 0 16px; border:1px solid #e2eaec; border-radius:12px; background:#f7fafa; }
+.service-summary-hours > div { display:flex; justify-content:space-between; align-items:start; gap:12px; }
+.service-summary-hours dt { display:flex; align-items:center; gap:6px; font-size:.72rem; color:var(--ink-soft); }
+.service-summary-hours dt .app-icon { width:15px; height:15px; }
+.service-summary-hours dd { margin:0; text-align:right; font-size:.78rem; font-weight:650; line-height:1.5; }
+.service-summary .directory-actions { margin-top:auto; padding-top:18px; }
+.service-summary .directory-action { flex:1; }
+.service-summary .contact-list { margin-bottom:10px; }
+.service-detail-card > .facility-card-header { margin-bottom:20px; }
+.service-detail-card .facility-card-header h2 { font-size:1.4rem; margin-bottom:8px; line-height:1.35; }
+.service-detail-card .facility-location { margin:0; font-weight:500; color:var(--ink-soft); font-size:.84rem; line-height:1.6; }
+.service-detail-card .facility-description { font-size:.86rem; line-height:1.75; }
+.service-detail-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; margin:24px 0; }
+.service-info-section { min-width:0; padding:20px; border:1px solid #dce6e9; border-radius:14px; background:#fff; }
+.service-info-section h3 { display:flex; align-items:center; gap:9px; font-size:.94rem; margin:0 0 18px; }
+.service-info-section h3 .app-icon { width:19px; height:19px; color:#457786; }
+.service-info-section .service-facts { display:grid; gap:14px; margin:0; }
+.service-facts > div { display:flex; align-items:start; justify-content:space-between; gap:16px; }
+.service-info-section .service-facts dt { margin:0; font-size:.78rem; font-weight:400; color:var(--ink-soft); }
+.service-info-section .service-facts dd { margin:0; font-size:.81rem; font-weight:600; text-align:right; line-height:1.5; }
+.service-weekly { margin-top:20px; padding-top:6px; border-top:1px solid var(--line); }
+.service-weekly summary, .service-photos > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; cursor:pointer; list-style:none; font-size:.8rem; font-weight:600; color:#225c70; }
+.service-weekly summary::-webkit-details-marker, .service-photos > summary::-webkit-details-marker { display:none; }
+.service-weekly summary .app-icon, .service-photos > summary .app-icon { width:17px; height:17px; }
+.service-weekly[open] summary .app-icon, .service-photos[open] > summary .app-icon { transform:rotate(180deg); }
+.service-weekly .service-facts { padding-top:14px; }
+.service-schedule-note { margin:18px 0 0; padding:12px; border:1px solid #e7debf; border-radius:9px; background:#fcf9ee; font-size:.75rem; line-height:1.6; color:#6b5b31; }
+.service-team { margin-top:18px; padding-top:18px; border-top:1px solid var(--line); }
+.service-team h4 { margin:0 0 14px; font-size:.76rem; }
+.service-team ul { display:grid; gap:14px; padding:0; margin:0; list-style:none; }
+.service-team li { display:grid; gap:3px; font-size:.8rem; }
+.service-team li strong { font-weight:600; }
+.service-team li span { color:var(--ink-soft); font-size:.72rem; line-height:1.5; }
+.service-photos { margin-top:24px; padding-top:8px; border-top:1px solid var(--line); }
+.service-photos .facility-gallery { padding:12px 0; }
+@media(max-width:760px) { .service-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:480px) {
+  .service-grid .service-summary { padding:18px; }
+  .service-summary-header { gap:12px; }
+  .service-summary .directory-actions { flex-direction:column; }
+  .service-summary-hours { padding:13px; }
+  .service-info-section { padding:16px; }
+  .service-detail-card .facility-card-header { gap:10px; }
+  .service-detail-card .facility-card-header h2 { font-size:1.15rem; }
+  .service-summary-hours > div, .service-facts > div { flex-wrap:wrap; gap:4px 12px; }
+}

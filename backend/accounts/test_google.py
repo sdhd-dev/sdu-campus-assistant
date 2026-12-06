@@ -64,7 +64,7 @@ class GoogleSignInTests(TestCase):
     def test_first_google_sign_in_creates_passwordless_account(self):
         response = self.google()
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(set(response.json()), {"email", "csrf_token"})
+        self.assertEqual(set(response.json()), {"email", "csrf_token", "profile_type", "directions_preference", "can_view_directory", "suggested_role", "verification_available"})
         user = User.objects.get(google_subject="google-123")
         self.assertEqual(user.email, "new.person@gmail.com")
         self.assertFalse(user.has_usable_password())

@@ -20,6 +20,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if Person.objects.filter(source__startswith="PM DB.xlsx;").exists():
+            raise CommandError("The photo list was superseded by PM DB.xlsx. Use import_pm_db instead.")
         rows = json.loads(DATA.read_text(encoding="utf-8"))
         counts = {"people": 0, "offices": 0, "rooms": 0, "preserved": 0}
         # Preflight the complete dataset before writing anything.

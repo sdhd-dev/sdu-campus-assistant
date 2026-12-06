@@ -272,11 +272,13 @@ export default function SecurityPanel({ onSignedOut }) {
         <p className="security-text">
           {security.email_two_factor_enabled
             ? <>Each sign-in asks for a code sent to <strong>{security.email}</strong>.</>
-            : 'Optional. Get a 6-digit code by email every time you sign in, with Google too.'}
+            : security.email_two_factor_available === false
+              ? 'Email verification will be available after the site administrator configures email delivery.'
+              : 'Optional. Get a 6-digit code by email every time you sign in, with Google too.'}
         </p>
         {codeForm}
         {mode === 'idle' && !codes && (
-          <button type="button" className="ghost-button" disabled={pending}
+          <button type="button" className="ghost-button" disabled={pending || (!security.email_two_factor_enabled && security.email_two_factor_available === false)}
             onClick={security.email_two_factor_enabled ? startOff : startEmail}>
             {security.email_two_factor_enabled ? 'Turn off…' : 'Turn on'}
           </button>

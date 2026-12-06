@@ -37,10 +37,10 @@ main:has(.map-layout) > .viewpoint { display: none; }
 .map-search-results a, .map-result-link { display: inline-block; padding: 10px 12px; color: var(--teal-600); border: 1px solid var(--line); border-radius: 9px; text-decoration: none; font-weight: 650; }
 .map-result-link { margin-top: 8px; }
 @media (max-width: 650px) {
-  .map-panel { --map-fit-height: 65vh; }
+  .map-panel { --map-fit-height: 44vh; }
   .map-columns { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .map-place { position: static; }
-  .map-scroll { max-height: 65vh; }
+  .map-scroll { max-height: 44vh; }
 }
 
 .map-toolbar .secondary-button, .map-block-choices .secondary-button, .map-entry-choices .secondary-button {
@@ -113,6 +113,22 @@ main:has(.map-layout) > .viewpoint { display: none; }
 .sdu-feature-tab small{font-size:12px;font-weight:400;color:#506b77}
 .sdu-tab-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;background:#e0f1f5;border-radius:12px;color:#09546d;font-size:24px}
 .sdu-route-planner{background:#fff;border:1px solid #d4e0e5;box-shadow:0 2px 14px #1636470b}
+.sdu-route-planner { padding:0; scroll-margin-top:24px; }
+.sdu-route-planner > summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; cursor:pointer; list-style:none; min-height:44px; }
+.sdu-route-planner > summary::-webkit-details-marker { display:none; }
+.sdu-route-planner > summary > span:first-child { display:grid; gap:4px; }
+.sdu-route-planner > summary small { color:var(--ink-soft); font-size:.8rem; }
+.route-disclosure-icon { font-size:1.5rem; line-height:1; }
+.sdu-route-planner[open] .route-disclosure-icon { transform:rotate(45deg); }
+.sdu-route-body { padding:20px; border-top:1px solid var(--sdu-line); }
+.sdu-route-body > h2 { font-size:1.1rem; }
+.sdu-floor-toolbar { justify-content:space-between; }
+.map-panel .map-directions-button { display:flex; align-items:center; justify-content:center; gap:14px; min-height:44px; width:auto; margin:0; box-shadow:none; }
+.map-selection-caption { font-size:.82rem; color:var(--ink-soft); line-height:1.5; margin:8px 0 12px; }
+.map-panel .sdu-feature-tabs { display:flex; gap:6px; margin:16px 0 12px; padding:4px; width:fit-content; max-width:100%; border:1px solid var(--sdu-line); border-radius:12px; background:#edf2f4; }
+.map-panel .sdu-feature-tab { min-height:44px; padding:10px 16px; border:1px solid transparent; border-radius:9px; background:transparent; gap:8px; font-size:.86rem; }
+.map-panel .sdu-feature-tab[aria-selected=true] { border:1px solid #c2d5dc; background:white; box-shadow:0 2px 5px #173d4b0c; }
+.map-panel .sdu-feature-tab small, .map-panel .sdu-tab-icon { display:none; }
 .sdu-route-controls input,.sdu-route-controls select{box-sizing:border-box;width:100%;min-height:44px}
 .sdu-route-controls label{flex:1 1 180px;min-width:140px}
 .sdu-route-controls .submit-button{min-height:44px}
@@ -120,8 +136,77 @@ main:has(.map-layout) > .viewpoint { display: none; }
 @media(max-width:620px){.sdu-feature-tabs{grid-template-columns:1fr}.sdu-route-controls{display:grid;grid-template-columns:1fr}.sdu-route-controls label{min-width:0}}
 
 @media(max-width:650px) {
+  .map-block-choices { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; }
+  .map-block-choices button { flex:none; }
   .sdu-route-controls input, .sdu-route-controls select, .sdu-floor-toolbar select { font-size:16px; }
   .sdu-photo-upload input[type=file], .sdu-room-description-editor textarea { max-width:100%; width:100%; box-sizing:border-box; }
   .sdu-photo-upload label { min-width:0; }
   .sdu-route-planner, .sdu-photo-upload, .sdu-room-detail-panel { min-width:0; overflow-wrap:anywhere; }
+}
+
+/* Place the model first; controls share one compact, touch-friendly toolbar. */
+.map-page-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+.map-page-heading > div:first-child { min-width:0; }
+.map-page-heading h1 { margin:0; }
+.map-panel .map-page-heading .sdu-feature-tabs { flex:none; margin:0; }
+.map-panel .map-quick-search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin:14px 0; }
+.map-quick-search input { min-width:0; min-height:46px; }
+.map-panel .map-quick-search .submit-button { display:flex; gap:8px; width:auto; min-width:46px; min-height:46px; margin:0; padding:10px 14px; box-shadow:none; }
+.map-quick-search .app-icon { width:18px; height:18px; }
+.map-floor-field { display:grid; gap:6px; min-width:0; flex:1; max-width:190px; }
+.map-floor-field > label { color:#597580; font-size:.72rem; font-weight:600; }
+.map-panel .map-floor-field > select { box-sizing:border-box; width:100%; min-height:52px; padding:12px 16px; border:1px solid #b9cfd8; border-radius:11px; background:#fff; color:#183f51; font:inherit; font-size:16px; font-weight:650; cursor:pointer; }
+.map-floor-field > select:focus-visible { outline:3px solid #15738f35; outline-offset:2px; border-color:#287a91; }
+.tour-panel .map-page-heading { margin-bottom:12px; }
+.campus-app .tour-panel h1 { font-size:1.5rem; }
+.tour-controls { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:12px 0 16px; }
+.map-panel .tour-enter-button { width:auto; flex:none; margin:0; min-height:52px; padding:12px 18px; border-radius:11px; font-size:.82rem; box-shadow:none; }
+.tour-viewer { position:relative; overflow:hidden; border:1px solid #cbdbe2; border-radius:16px; background:#0b1119; }
+.tour-panel .sdu-3d-frame { height:clamp(420px,66vh,760px); min-height:0; border:0; border-radius:0; }
+.tour-reset-view { position:absolute; top:14px; right:14px; display:grid; place-items:center; width:44px; height:44px; padding:11px; border:1px solid #476175; border-radius:11px; background:#152633ed; color:#e0eff5; cursor:pointer; }
+.tour-reset-view:hover { background:#254456; }
+.tour-zoom-controls { position:absolute; right:14px; bottom:14px; display:flex; gap:6px; }
+.tour-zoom-controls button { width:44px; height:44px; border:1px solid #476175; border-radius:11px; background:#152633ed; color:#e0eff5; font-size:24px; cursor:pointer; touch-action:manipulation; }
+.tour-zoom-controls button:disabled { opacity:.5; cursor:default; }
+.tour-zoom-controls button:focus-visible { outline:3px solid #16a7ff; outline-offset:3px; }
+.tour-reset-view .app-icon { width:20px; height:20px; }
+.tour-context-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin:12px 0; color:#355d6e; }
+.tour-context-bar p { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0; font-size:.8rem; font-weight:600; }
+.tour-context-bar p .app-icon { width:17px; height:17px; }
+.tour-context-bar p > span { font-weight:400; color:var(--ink-soft); }
+.tour-help, .tour-room-hint { font-size:.72rem; color:var(--ink-soft); line-height:1.6; }
+.tour-room-hint { margin:0 0 12px; }
+.tour-notice { margin:12px 0; padding:12px 14px; border:1px solid #d6e5e8; border-radius:11px; background:#eef6f7; color:#3d6371; font-size:.8rem; line-height:1.6; }
+.map-drawing { min-width:0; scroll-margin-top:18px; }
+.map-drawing:focus { outline:none; }
+.map-drawing:focus-visible { outline:2px solid #32829a; outline-offset:6px; border-radius:12px; }
+.map-active-route { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:12px 0; padding:12px 14px; border:1px solid #c5dfe2; border-radius:12px; background:#eaf5f4; }
+.map-active-route > div { display:grid; gap:4px; min-width:0; }
+.map-active-route > div > span { font-size:.65rem; color:#567880; }
+.map-active-route strong { font-size:.9rem; color:#1e5366; overflow-wrap:anywhere; }
+.map-active-route button { display:flex; align-items:center; justify-content:center; flex:none; gap:7px; min-height:44px; padding:8px 10px; border:1px solid #c2d8df; border-radius:9px; background:white; color:#245c70; font-size:.74rem; }
+.map-active-route button .app-icon { width:16px; height:16px; }
+@media(max-width:650px) {
+  .map-page-heading { flex-wrap:wrap; gap:12px; }
+  .map-panel .map-page-heading .sdu-feature-tabs { padding:3px; gap:3px; }
+  .map-panel .map-page-heading .sdu-feature-tab { min-height:44px; padding:8px 12px; font-size:.78rem; }
+  .tour-panel .map-page-heading { align-items:center; }
+  .campus-app .tour-panel h1 { font-size:1.3rem; }
+  .map-panel .map-quick-search .submit-button { padding:10px 12px; }
+  .map-quick-search .submit-button > span { display:none; }
+  .map-quick-search input { font-size:16px; }
+  .tour-controls { gap:10px; margin:10px 0 14px; }
+  .tour-controls .map-floor-field { max-width:none; }
+  .map-panel .tour-enter-button { padding-inline:14px; font-size:.78rem; }
+  .tour-panel .sdu-3d-frame { height:clamp(340px,56svh,600px); }
+  .tour-reset-view { top:10px; right:10px; }
+  .tour-context-bar { align-items:start; }
+  .tour-context-bar p { font-size:.76rem; }
+  .tour-help { font-size:.68rem; }
+  .tour-desktop-help { display:none; }
+}
+@media(max-width:650px) {
+  /* Keep a real map section so service routes have a scroll and focus target. */
+  .map-panel .map-columns.facility-selection .map-drawing { display:block; }
+  .map-panel .facility-selection .map-place { grid-row:auto; }
 }

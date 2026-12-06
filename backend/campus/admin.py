@@ -47,7 +47,7 @@ from .models import CampusPhoto
 
 @admin.register(CampusPhoto)
 class CampusPhotoAdmin(admin.ModelAdmin):
-    list_display = ('id', 'room', 'place', 'submitted_by', 'approved', 'created_at')
+    list_display = ('id', 'room', 'place', 'entrance', 'submitted_by', 'approved', 'created_at')
     list_filter = ('approved', 'created_at')
     list_editable = ('approved',)
     readonly_fields = ('submitted_by', 'created_at', 'preview')

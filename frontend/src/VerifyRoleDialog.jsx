@@ -5,10 +5,10 @@ const LABELS = { STUDENT: 'Student', STAFF: 'Staff' };
 
 // "Verify your role": SDU email → code → the server sets the role. Closing it leaves
 // the current role as it was. The server checks the domain against the role again.
-export default function VerifyRoleDialog({ role, onClose, onVerified, onSignedOut }) {
+export default function VerifyRoleDialog({ role, initialEmail = '', onClose, onVerified, onSignedOut }) {
   const [state, setState] = useState(null);
   const [status, setStatus] = useState('loading');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(initialEmail);
   const [code, setCode] = useState('');
   const [wait, setWait] = useState(0);
   const [pending, setPending] = useState(false);
@@ -150,8 +150,8 @@ export default function VerifyRoleDialog({ role, onClose, onVerified, onSignedOu
           onClick={() => dialog.current.close()}>×</button>
       </div>
       <p id="role-dialog-description" className="security-text">
-        To choose <strong>{label}</strong>, confirm your SDU email. Your role changes only after
-        the code is verified.
+        Confirm your SDU email to continue as <strong>{label}</strong> and access teacher details and offices.
+        A student ID address gives Student; a named staff address gives Staff. Your role changes only after the code is verified.
       </p>
 
       {status === 'error' && (

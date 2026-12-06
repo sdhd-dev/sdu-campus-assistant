@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
+import { openProfile, openSection } from '../e2e/navigation-helpers.js';
 // Real requests to the local Vite -> Django -> isolated development PostgreSQL stack.
 // Creates a new synthetic user; never touches an existing account or deletes data.
 test('real signed-out registration, cookie login, campus APIs and logout work through Vite', async ({ page }) => {
+  const health = await page.request.get('/api/health/'); expect(health.status()).toBe(200);
+  expect((await health.json()).status).toBe('ok');
   const initial = await page.request.get('/api/auth/me/'); expect(initial.status()).toBe(401);
   await page.goto('/#register');
   await expect(page.getByRole('heading', { name: 'Create your account', exact: true })).toBeVisible();
@@ -12,9 +15,8 @@ test('real signed-out registration, cookie login, campus APIs and logout work th
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password', { exact: true }).fill(password);
   await page.locator('form button[type=submit]').click();
-  await expect(page.getByRole('heading', { name: 'Your account is ready' })).toBeVisible();
+  await expect(page).toHaveURL(/#login$/);
   expect((await page.request.get('/api/auth/me/')).status()).toBe(401);
-  await page.getByRole('link', { name: 'Sign in to your account' }).click();
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
@@ -30,8 +32,44 @@ test('real signed-out registration, cookie login, campus APIs and logout work th
   expect((await page.request.get('/api/campus/search/?q=Aleksei&type=person')).status()).toBe(200);
   const services = await page.request.get('/api/campus/services/'); expect((await services.json()).services.length).toBeGreaterThan(0);
   expect((await page.request.patch('/api/profile/', { headers: { 'X-CSRFToken': csrf }, data: { profile_type: 'VISITOR' } })).status()).toBe(200);
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Profile', exact: true }).click();
-  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await openProfile(page);
+  await page.getByLabel('Navigation instructions').selectOption('DETAILED');
+  await page.getByRole('button', { name: 'Save profile' }).click();
+  await expect.poll(async () => (await (await page.request.get('/api/profile/')).json()).directions_preference).toBe('DETAILED');
+  await page.reload();
+  await expect(page.getByLabel('Navigation instructions')).toHaveValue('DETAILED');
+  await openSection(page, 'Chatbot');
+  const lastAnswer = () => page.locator('.chat-message-assistant').last();
+  async function ask(question) {
+    const answers = await page.locator('.chat-message-assistant').count();
+    await page.getByLabel('Ваш вопрос').fill(question);
+    await page.getByRole('button', { name: 'Отправить', exact: true }).click();
+    await expect(page.locator('.chat-message-assistant')).toHaveCount(answers + 1);
+    await expect(lastAnswer()).not.toContainText('people/');
+    await expect(lastAnswer()).not.toContainText('PM DB.xlsx');
+  }
+  await ask('Какой кабинет у Али Байгеленова?');
+  await expect(lastAnswer()).toContainText('Ali Baigelenov');
+  await expect(lastAnswer()).toContainText('I308');
+  await expect(lastAnswer().getByRole('link', { name: /Построить маршрут/ })).toHaveAttribute('href', /type=room.*navigate=1/);
+  await page.getByRole('button', { name: 'Есть опубликованные контакты?', exact: true }).click();
+  await expect(lastAnswer()).toContainText('ali.baigelenov@sdu.edu.kz');
+  await page.getByRole('button', { name: 'Новый диалог', exact: true }).click();
+  await ask('Какие контакты и часы работы SSC?');
+  await expect(lastAnswer()).toContainText('09:00–18:00');
+  await expect(lastAnswer()).toContainText('ssc@sdu.edu.kz');
+  await ask('А какой обед?');
+  await expect(lastAnswer()).toContainText('12:30–13:30');
+  await page.getByRole('button', { name: 'Новый диалог', exact: true }).click();
+  await page.getByLabel('Ваш вопрос').fill('Where is Artificial Intelligence Lab?');
+  await page.getByRole('button', { name: 'Отправить', exact: true }).click();
+  await page.getByRole('link', { name: /Построить маршрут: Artificial Intelligence Lab/ }).click();
+  await expect(page.locator('.sdu-route-details')).toContainText('Main entrance → Block I');
+  await expect(page.getByText('Saved instruction style:', { exact: false })).toContainText('Detailed');
+  await page.getByRole('combobox', { name: 'Starting location', exact: true }).selectOption('ENTRANCE_G');
+  await expect(page.locator('.sdu-route-details')).toContainText('Entrance G → Block I');
+  await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+  await page.locator('#account-popover').getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
   expect((await page.request.get('/api/auth/me/')).status()).toBe(401);
   await page.screenshot({ path: '.local/playwright-live/signed-out-login.png' });

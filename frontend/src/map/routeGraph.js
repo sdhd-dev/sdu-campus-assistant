@@ -46,25 +46,32 @@ export function targetNode(place) {
  const m=place.map;
  if(m.barrel_code) return `BARREL_${m.barrel_code}`;
  if(m.element==='canteen') return 'CANTEEN';
+ if(m.element==='library-area') return 'B';
+ if(m.element==='near-entrance:G') return 'ENTRANCE_G';
  if(m.element?.startsWith('barrel:')) return `BARREL_${m.element.split(':')[1]}`;
  if(m.element?.startsWith('entrance:')) return m.element==='entrance:MAIN'?'MAIN':`ENTRANCE_${m.element.split(':')[1]}`;
  if(m.entrance_code && place.type==='entrance') return m.entrance_code==='MAIN'?'MAIN':`ENTRANCE_${m.entrance_code}`;
- return m.block_code || (m.element?.startsWith('block:') ? m.element.split(':')[1] : null);
+ return m.block_code || (m.element?.startsWith('block:') ? m.element.split(':')[1] : null) || place.block?.code || null;
 }
 
 
 // Room coordinates are transformed from provisional 3D polygons onto the schematic SVG.
 const roomIndex = new Map(roomAtlas.map(room => [room.id.toUpperCase(), room]));
-export function roomByCode(code) {
+export function roomByCode(code, inventory = []) {
   const key = String(code || '').trim().toUpperCase();
-  return roomIndex.get(key) || roomIndex.get(key.replace(/[\s._-]+/g, '')) || null;
+  const normalized = key.replace(/[\s._-]+/g, '');
+  const known = roomIndex.get(key) || roomIndex.get(normalized);
+  if (known) return known;
+  const record = inventory.find(r => r.code === normalized);
+  return record && ROUTE_NODES[record.block] ? { id: record.code, block: record.block, floor: String(record.floor),
+    svg: null, world: null, provisional: true, inventoryOnly: true } : null;
 }
-export function findRoomToRoomRoute(start, destination) {
-  const startRoom = roomByCode(start), endRoom = roomByCode(destination);
+export function findRoomToRoomRoute(start, destination, inventory = []) {
+  const startRoom = roomByCode(start, inventory), endRoom = roomByCode(destination, inventory);
   if (!startRoom || !endRoom) return null;
   const base = findSchematicRoute(startRoom.block, endRoom.block);
   if (!base) return null;
-  const center = room => [room.svg[0]+room.svg[2]/2, room.svg[1]+room.svg[3]/2];
+  const center = room => room.svg ? [room.svg[0]+room.svg[2]/2, room.svg[1]+room.svg[3]/2] : ROUTE_NODES[room.block];
   const begin=center(startRoom), finish=center(endRoom);
   const nodes=base.nodes;
   // Via schematic block corridor nodes. This is NOT a survey of real doors/stairs.
@@ -73,7 +80,18 @@ export function findRoomToRoomRoute(start, destination) {
   const steps=[`Start in room ${startRoom.id}, floor ${startRoom.floor}`,
      `Head toward the central corridor from Block ${startRoom.block}`,
      ...nodes.filter(n=>['D','E','F','G','H','I'].includes(n)&&n!==startRoom.block&&n!==endRoom.block).map(n=>`Pass the Block ${n}`),
-     ...(floorChange?[`Change floors from ${startRoom.floor} to floor ${endRoom.floor} using the signed stairs or elevator (location unverified)`]:[]),
+     ...(floorChange?[`Floor change: ${startRoom.floor} → ${endRoom.floor}. Stair and elevator locations are not recorded; check campus signs or ask staff.`]:[]),
      `Landmark: Block ${endRoom.block}`,`Destination room ${endRoom.id}, floor ${endRoom.floor}`];
-  return {...base,points,steps,fromRoom:startRoom,toRoom:endRoom, floorChange, schematic:true};
+  const blockOnly = Boolean(startRoom.inventoryOnly || endRoom.inventoryOnly);
+  if (blockOnly) steps.push('Only the building location is available. The exact path to the room door is not recorded.');
+  return {...base,points,steps,fromRoom:startRoom,toRoom:endRoom, floorChange, schematic:true, blockOnly};
+}
+
+export function navigationSteps(route, preference = 'BRIEF') {
+  if (!route) return [];
+  if (preference === 'DETAILED') return route.steps;
+  if (route.fromRoom) return [route.steps[0], ...(route.floorChange ? [`Destination floor: ${route.toRoom.floor}. Floor-change location is not recorded.`] : []),
+    `Destination: Block ${route.toRoom.block}, room ${route.toRoom.id}, floor ${route.toRoom.floor}`,
+    ...(route.blockOnly ? ['Building location only; the path to the room door is not recorded.'] : [])];
+  return [route.steps[0], route.steps.at(-1)];
 }

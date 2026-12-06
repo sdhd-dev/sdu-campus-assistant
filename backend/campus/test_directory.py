@@ -4,15 +4,17 @@ from pathlib import Path
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.db import connection
 from rest_framework.test import APIClient
+from django.utils import timezone
 
 from .directory import matching_people, person_data
 from .models import DirectoryFaculty, OfficeAssignment, Person, Room
 
 
+@override_settings(UNIVERSITY_STUDENT_DOMAINS=frozenset({"sdu.edu.kz"}), UNIVERSITY_STAFF_DOMAINS=frozenset({"sdu.edu.kz"}))
 class DirectoryTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -21,6 +23,11 @@ class DirectoryTests(TestCase):
         cls.user = get_user_model().objects.create_user(email="directory@example.com", password="Directory-test-987!")
 
     def setUp(self):
+        self.user.profile_type = self.user.verified_affiliation = "STUDENT"
+        self.user.university_email = "240000001@sdu.edu.kz"
+        self.user.affiliation_verified_at = timezone.now()
+        self.user.affiliation_source = "EMAIL"
+        self.user.save()
         self.client = APIClient()
         self.client.force_login(self.user)
 

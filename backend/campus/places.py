@@ -1,5 +1,6 @@
 from .models import CampusPlace
 from .views import block_details
+from .access import directory_allowed
 
 
 def places_queryset():
@@ -23,7 +24,7 @@ def place_data(place):
             "lunch_break": place.lunch_break, "document_collection_hours": place.document_collection_hours,
             "schedule_note": place.schedule_note, "weekly_hours": place.weekly_hours,
             "schedule_sources": place.schedule_sources, "contacts": place.contacts,
-            "service_staff": place.service_staff, "extra_photos": place.extra_photos,
+            "service_staff": place.service_staff if directory_allowed() else [], "extra_photos": place.extra_photos,
             "verification_status": place.verification_status,
             "verified_at": place.verified_at, "provisional": place.verification_status != "VERIFIED",
             "map_available": bool(place.map_element), "map_element": place.map_element}

@@ -1,5 +1,25 @@
 # SDU Campus Assistant
 
+SDU Platform OAuth, My SDU (profile/schedule/transcript), database-backed private
+photos and Vercel/Neon deployment are implemented. The site is live at
+[sdu-campus-assistant-jade.vercel.app](https://sdu-campus-assistant-jade.vercel.app).
+Live student consent, SMTP and Google production origins still need verification. See
+[SDU connection](docs/sdu-platform.md), [deployment](docs/deploy-vercel.md),
+[recording walkthrough](docs/demo-workflow-ru.md) and
+[the current verification report](docs/release-check-2026-12-06.md).
+
+The missing user-story functions are implemented: saved brief/detailed directions,
+role-specific Home shortcuts, chat-to-route handoff, source-backed room inventory,
+3D building fallback, published staff contacts and moderated entrance photographs.
+See [the acceptance and data-boundary report](docs/user-story-completion-2026-12-05.md).
+
+The staff directory, listed offices and laboratories now use the owner-selected
+PM DB.xlsx snapshot. See [the import, reconciliation and backup notes](docs/pm-db-import.md).
+Use `python backend/manage.py import_pm_db` after migrations; the earlier photo
+import is retained only for historical installations and tests.
+
+Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, a multilingual FAQ chatbot, and a schematic 2D campus map. Home highlights search, the chatbot, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md), [service data, photos and schedules](docs/university-services.md), and [chatbot setup](docs/rag.md).
+
 For Windows local startup and the session-error fix, use the [PowerShell setup and verification guide](docs/windows-startup.md) and [technical report](docs/startup-fix-report.md). Deployment and mobile packaging are tracked as [separate follow-up PR scopes](docs/release-followups.md).
 
 This integration branch combines complete campus v46 (`a234ba5`) with the verified PR #18 fixes. See the [integration report and test results](docs/v46-integration.md), [remaining story work](docs/remaining-work.md), and [mobile/PWA guide](docs/mobile-readiness.md).
@@ -294,6 +314,38 @@ See [update policy, API and validation](docs/campus-details.md).
 
 Library, Red Hall and Mini Red Hall are available in search and the interactive map, with shared photo cards and approximate area explanations. Run `python backend/manage.py migrate` then `python backend/manage.py seed_campus_places`. See [facility data, photos and remaining unknowns](docs/campus-facilities.md).
 
+## Conversational Campus Search
+
+Signed-in users can open **Ask the campus assistant** on Home or navigate to
+`#chat`. Ask common room and service questions in Russian or English, then ask
+follow-ups such as “What floor?” or “А какой вход?”. Ambiguous matches offer a
+choice; unknown places and missing service details are reported explicitly.
+
+Run `python backend/manage.py migrate`, `python backend/manage.py seed_campus`
+and `python backend/manage.py seed_services` before trying the chat. The service
+seed adds four unverified demonstration categories without invented locations,
+hours or contacts. Confirm and complete these records before using them as
+official university information. Room lookup does not require an external AI key.
+
+See [setup, API, data requirements and acceptance checks](docs/conversational-campus-search.md).
+
+## Official SDU FAQ RAG
+
+The chat now supports an official KZ/RU/EN FAQ/contact index with PostgreSQL
+pgvector, hybrid retrieval, server-side OpenAI generation and validated sources.
+Install the updated Python requirements and pgvector, apply migrations, then run
+`python backend/manage.py import_sdu_faq --parse-only` to inspect an inactive
+draft without API calls. Add `OPENAI_API_KEY` to the server `.env`, run the normal
+`import_sdu_faq` command and restart Django to activate generated FAQ answers.
+The model defaults are `text-embedding-3-small` and `gpt-6-luna`.
+
+See [RAG setup, source rules, API and 60-question evaluation](docs/rag.md).
+The prepared local instance has an active index of 578 records and has been
+checked with real embeddings and generated answers. The API key stays in the
+ignored server `.env` and is excluded from the source archive. Evaluate retrieval
+with the commands in the RAG guide before claiming the 90% recall target.
+Existing inventory search remains available without OpenAI.
+
 ### v33: Campus photos and route preview
 
 See [docs/photos-and-routing-v33.md](docs/photos-and-routing-v33.md) for photo upload / moderation, setup, and schematic navigation limitations. Apply migration `0011_campusphoto` and install Pillow before starting Django.
@@ -330,3 +382,11 @@ The 2D map now shows 238 provisional room outlines derived from the existing 3D 
 ### v42 — precise visual alignment to existing 2D wing geometry
 
 The room overlay is drawn as trapezoids along the sloped native wing boundaries, and rectangles along the straight corridor-side boundaries. This removes double partition grids and misaligned rectangles. The existing schematic wing SVG remains unchanged, as do labels, room IDs, 3D geometry, backend, photographs and room route logic. The master shapes are the source of truth for the *illustration*, not verified architectural measurements. The order of IDs from v41 is retained. `roomAtlas.json` and `CampusMap.jsx`/`map.css` must be updated together.
+
+## University roles, privacy and verification email
+
+Student-ID and named SDU addresses automatically map to Student and Staff after
+email confirmation. Visitors retain campus exploration and navigation without
+teacher details. See [roles and privacy](docs/shared-university-domain.md) and
+[Brevo email setup](docs/email-delivery.md). Mobile 3D supports pinch zoom and
+zoom buttons; both 2D and 3D views include route planning.

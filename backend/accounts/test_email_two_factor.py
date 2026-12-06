@@ -216,7 +216,7 @@ class EmailTwoFactorTests(TestCase):
         self.assertFalse(response.json()["two_factor_enabled"])
         self.assertFalse(RecoveryCode.objects.filter(user=self.user).exists())
         self.sign_out()
-        self.assertEqual(set(self.password_login().json()), {"email", "csrf_token"})
+        self.assertEqual(set(self.password_login().json()), {"email", "csrf_token", "profile_type", "directions_preference", "can_view_directory", "suggested_role", "verification_available"})
 
     def test_turning_off_with_a_recovery_code(self):
         codes = self.enable_email(sign_out=False)

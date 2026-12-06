@@ -1,0 +1,100 @@
+/* Signed-in workspace. The original campus photograph and account screens stay intact. */
+.app-icon { width: 22px; height: 22px; flex: none; }
+.page-shell.page-shell--app { max-width: 1560px; padding: 24px; display: block; }
+.page-shell--app > .site-header { display: none; }
+.page-shell--app > main { display: block; padding: 0; }
+#authentication.authenticated-workspace { max-width: none; width: 100%; }
+.campus-app { display: grid; grid-template-columns: 222px minmax(0, 1fr); min-height: calc(100svh - 48px); background: #fcfdfb; border: 1px solid rgb(255 255 255 / 75%); border-radius: 26px; box-shadow: 0 20px 80px rgb(12 40 51 / 18%); --line: #dfe7e8; --surface-solid: #fff; }
+.campus-app h1, .campus-app h2, .campus-app h3 { font-family: var(--font-ui); }
+.app-sidebar { display: flex; flex-direction: column; position: sticky; top: 24px; height: calc(100svh - 48px); min-height: 600px; padding: 28px 16px 18px; border-radius: 25px 0 0 25px; background: #fcfdfb; border-right: 1px solid var(--line); }
+.app-brand { display: flex; gap: 12px; align-items: center; padding: 0 10px; color: var(--ink); text-decoration: none; }
+.app-brand img { padding: 5px; border-radius: 12px; background: #15475b; width: 45px; height: 45px; }
+.app-brand > span { font-size: 1.14rem; font-weight: 780; letter-spacing: -.04em; line-height: 1.2; }
+.app-brand > span > span { display: block; font-size: .8rem; font-weight: 500; letter-spacing: .015em; color: var(--ink-soft); }
+.sidebar-label { margin: 22px 10px 18px; font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; color: #60717a; font-weight: 650; }
+.app-navigation { display: grid; gap: 5px; }
+.app-navigation a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: #50616a; font-size: .84rem; font-weight: 600; }
+.app-navigation a small { display: block; margin-top: 1px; color: #6d7d85; font-size: .64rem; font-weight: 450; }
+.app-navigation a:hover { color: var(--teal); background: #eef3f3; }
+.app-navigation a[aria-current=page] { color: #134c61; background: #e5f0f0; }
+.app-navigation a[aria-current=page] .app-icon { stroke-width: 2; }
+.nav-active-dot { width: 5px; height: 5px; background: #22758a; border-radius: 50%; margin-left: auto; }
+.sidebar-help { display: grid; gap: 8px; margin: auto 4px 0; padding: 16px; border: 1px solid #dfe8e8; border-radius: 16px; background: linear-gradient(135deg, #eaf3f1, #f5f7f1); text-decoration: none; color: var(--ink); }
+.sidebar-help-icon { display: grid; place-items: center; width: 32px; height: 32px; background: white; border-radius: 10px; color: var(--teal); }
+.sidebar-help strong { font-size: .81rem; line-height: 1.5; }
+.sidebar-help > span:not(.sidebar-help-icon) { font-size: .7rem; line-height: 1.6; color: var(--ink-soft); }
+.sidebar-help b { display: flex; align-items: center; gap: 8px; color: var(--teal); font-size: .71rem; }
+.sidebar-help b .app-icon { width: 16px; height: 16px; }
+.sidebar-footer { margin: 24px 12px 0; font-size: .68rem; color: #53656d; }
+.sidebar-footer > span:last-child { display: block; padding-left: 13px; color: #75848b; font-size: .6rem; margin-top: 2px; }
+.campus-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #27806b; margin-right: 5px; }
+.app-workspace { min-width: 0; display: flex; flex-direction: column; background: #f5f8f8; border-radius: 0 25px 25px 0; }
+.app-topbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 81px; padding: 16px 32px; border-bottom: 1px solid var(--line); border-radius: 0 25px 0 0; background: #fff; }
+.app-breadcrumb { display: flex; align-items: center; gap: 13px; color: #75828a; font-size: .77rem; }
+.app-breadcrumb strong { font-weight: 600; color: var(--ink); }
+.app-account { position: relative; margin-left: auto; }
+.account-trigger { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; border-radius: 12px; padding: 4px 8px 4px 4px; background: transparent; font-size: .78rem; }
+.account-trigger:hover, .account-trigger[aria-expanded=true] { background: #eff5f4; }
+.account-avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #d9e8e4; background: #e7f0ec; color: #276353; font-size: .74rem; font-weight: 750; }
+.account-trigger > .app-icon { width: 15px; height: 15px; color: #74828a; }
+.account-popover { position: absolute; right: 0; top: calc(100% + 12px); width: min(300px, calc(100vw - 44px)); padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 15px 45px rgb(13 43 56 / 16%); }
+.account-popover-email { display: grid; gap: 3px; padding: 10px 10px 14px; margin-bottom: 5px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.account-popover-email small { color: var(--ink-soft); font-size: .69rem; }
+.account-popover-email strong { font-size: .8rem; font-weight: 600; }
+.account-popover a, .account-popover button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 10px; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); text-decoration: none; text-align: left; font-size: .78rem; }
+.account-popover a:hover, .account-popover button:hover { background: #eff5f4; }
+.account-popover button { border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; margin-top: 5px; color: #9c3e32; }
+.app-content { flex: 1; padding: 30px 32px; min-width: 0; }
+.campus-app .panel { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; animation: none; }
+.campus-app .panel::before { display: none; }
+.campus-app h1 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.25; letter-spacing: -.045em; }
+.campus-app h2 { letter-spacing: -.025em; }
+.campus-app .eyebrow { color: #5b737b; font-size: .62rem; letter-spacing: .13em; margin-bottom: 12px; }
+.campus-app .card-description { margin-top: 10px; font-size: .84rem; line-height: 1.7; }
+.campus-app input, .campus-app select { min-width: 0; }
+.app-content-footer { display: flex; justify-content: space-between; gap: 12px; padding: 18px 32px; border-top: 1px solid var(--line); font-size: .62rem; color: #75828a; }
+.app-content-footer span:first-child { font-weight: 650; }
+.app-shell-error { margin: 12px 32px 0; padding: 12px; background: var(--error-soft); color: var(--error); border-radius: 10px; }
+.mobile-brand, .mobile-navigation { display: none; }
+.mobile-sections-dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 110px); padding: 0; margin: auto auto 82px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow-card); }
+.mobile-sections-dialog::backdrop { background: rgb(9 29 39 / 42%); backdrop-filter: blur(3px); }
+.mobile-sections-inner { padding: 20px 16px 16px; }
+.mobile-sections-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-left: 8px; }
+.mobile-sections-heading h2 { font-size: 1.05rem; }
+.app-icon-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 50%; background: white; }
+.mobile-profile-link { display: flex; align-items: center; gap: 12px; padding: 16px 12px; margin-top: 8px; border-top: 1px solid var(--line); text-decoration: none; font-size: .84rem; }
+.mobile-profile-link > .app-icon:last-child { margin-left: auto; }
+@media (min-width: 901px) and (max-height: 850px) { .sidebar-help { margin-top: 28px; } .app-sidebar { position: static; height: auto; } }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .campus-app { grid-template-columns: 190px minmax(0, 1fr); }
+  .app-sidebar { padding-inline: 10px; }
+  .app-content, .app-topbar { padding-inline: 24px; }
+  .campus-app .map-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .page-shell.page-shell--app { max-width: none; padding: 14px 14px calc(90px + env(safe-area-inset-bottom)); }
+  .campus-app { display: block; min-height: calc(100svh - 118px); border-radius: 22px; }
+  .app-sidebar { display: none; }
+  .app-workspace { border-radius: 22px; min-height: calc(100svh - 120px); }
+  .app-topbar { min-height: 72px; padding: 14px 20px; border-radius: 22px 22px 0 0; }
+  .app-breadcrumb { display: none; }
+  .mobile-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: .86rem; font-weight: 700; text-decoration: none; letter-spacing: -.025em; }
+  .mobile-brand img { padding: 4px; width: 34px; height: 34px; border-radius: 9px; background: #15475b; }
+  .account-trigger-label, .account-trigger > .app-icon { display: none; }
+  .account-trigger { padding: 4px; }
+  .app-content { padding: 26px 22px; }
+  .app-content-footer { padding: 18px 22px; }
+  .mobile-navigation { position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid #dae4e4; background: rgb(255 255 255 / 97%); box-shadow: 0 -4px 24px rgb(14 43 55 / 5%); }
+  .mobile-navigation a, .mobile-navigation button { display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; min-height: 51px; padding: 5px; border: 0; border-radius: 12px; color: #677982; background: transparent; text-decoration: none; font-size: .62rem; font-weight: 600; }
+  .mobile-navigation [aria-current=page], .mobile-navigation .is-active { background: #e7f0f0; color: #14536a; }
+  .mobile-navigation .app-icon { width: 21px; height: 21px; }
+}
+@media (max-width: 480px) {
+  .page-shell.page-shell--app { padding: 10px 8px calc(84px + env(safe-area-inset-bottom)); }
+  .app-topbar { padding: 10px 14px; min-height: 66px; }
+  .app-content { padding: 24px 16px; }
+  .campus-app h1 { font-size: 1.6rem; }
+  .app-content-footer { padding: 16px; }
+  .app-content-footer span:last-child { display: none; }
+  .app-shell-error { margin-inline: 16px; }
+}

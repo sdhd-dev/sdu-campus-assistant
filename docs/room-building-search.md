@@ -122,8 +122,29 @@ fault-injection tests. No production database was accessed.
 
 Cards omit team attribution, recommendation notes, generated-inventory boilerplate,
 provisional-inventory badges and source lines. Meaningful room descriptions (such
-as barrel locations) remain visible, as do provisional/unknown entrance confidence
-labels. All provenance and inventory flags remain available in the API/database.
+as barrel locations) remain visible. All provenance and inventory flags remain
+available in the API/database.
+
+### Find a place interface
+
+The search page is labelled Find a place and uses a single search field with
+example room/place queries. Optional staff-group filters live in a separate
+disclosure; the staff-directory shortcut carries the current draft name. Group
+changes apply through the API and reset pagination. Clear search resets both
+the query and staff group. The shared Staff Directory retains its own layout.
+
+Room, laboratory, facility and block results use PlaceResultCard, with a category,
+name, block/floor facts and meaningful descriptions. Known entrances remain
+visible. Unknown floors and blocks are explicit; unmapped places offer no map or
+route action. Available locations offer Show on map and Directions through the
+existing endpoints. People, responsible staff and available photographs expand
+inside the card; contact links retain every provided value. Service results link
+to full service details. No contacts, locations or schedules are generated.
+
+Results use two columns on desktop and one on phones, with wrapping names and
+touch-sized actions. Exact unambiguous locations still open the map automatically;
+ambiguous searches and later pages retain their cards. Loading, error/retry,
+empty results and URL-restored queries/pages remain supported.
 
 ### Approved English content and faculties
 

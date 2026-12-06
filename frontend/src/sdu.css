@@ -1,0 +1,47 @@
+.sdu-connection-card { padding:22px; margin:22px 0; border:1px solid #d4e3e7; border-radius:16px; background:#fff; scroll-margin-top:20px; }
+.sdu-card-heading { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.sdu-icon { display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:13px; background:#e5f2f3; color:#29677a; border:1px solid #d5e5e7; }
+.sdu-card-heading h2 { font-size:1.05rem; margin:0 0 5px; }
+.sdu-card-heading p, .sdu-connection-card > p { font-size:.84rem; color:var(--ink-soft); line-height:1.6; margin:8px 0 14px; }
+.sdu-connection-card .sdu-provider-note { margin:16px 0 0; font-size:.72rem; color:#748892; }
+.sdu-connection-card .directory-action { cursor:pointer; }
+.sdu-feedback { padding:12px; border:1px solid #d3e4e7; border-radius:10px; background:#eff7f7; }
+.sdu-tabs { display:flex; gap:5px; margin:24px 0 14px; padding:4px; width:fit-content; max-width:100%; border:1px solid #d6e4e7; border-radius:12px; background:#edf3f4; }
+.sdu-tabs button { min-height:44px; padding:10px 16px; border:1px solid transparent; border-radius:9px; color:#506f7c; background:transparent; font-size:.82rem; font-weight:600; }
+.sdu-tabs button[aria-selected=true] { background:white; border-color:#cbdde2; color:#225b70; }
+.sdu-data-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.sdu-data-toolbar > p { font-size:.84rem; color:var(--ink-soft); }
+.sdu-fetched { font-size:.7rem; color:#728893; margin:14px 0; }
+.sdu-profile-data { display:grid; gap:16px; padding:22px; margin:18px 0; background:#fff; border:1px solid #dae6e9; border-radius:14px; }
+.sdu-profile-data > div { display:grid; grid-template-columns:130px minmax(0,1fr); gap:12px; }
+.sdu-profile-data dt { font-size:.8rem; color:var(--ink-soft); }
+.sdu-profile-data dd { margin:0; font-size:.87rem; overflow-wrap:anywhere; }
+.sdu-schedule-list, .sdu-transcript-list { display:grid; gap:14px; margin:18px 0; }
+.sdu-lesson { display:grid; grid-template-columns:160px minmax(0,1fr); gap:18px; padding:20px; border:1px solid #d7e5e8; border-radius:14px; background:#fff; }
+.sdu-lesson-time { display:grid; align-content:start; gap:7px; color:#2c6477; font-size:.84rem; }
+.sdu-lesson-time span { color:#5e7b88; }
+.sdu-lesson h2, .sdu-course h2 { margin:0 0 10px; font-size:1rem; overflow-wrap:anywhere; line-height:1.5; }
+.sdu-lesson-body { min-width:0; }
+.sdu-lesson-body p { font-size:.8rem; color:var(--ink-soft); line-height:1.6; overflow-wrap:anywhere; }
+.sdu-lesson-body .directory-action { width:fit-content; }
+.sdu-course { padding:20px; border:1px solid #d7e5e8; border-radius:14px; background:#fff; }
+.sdu-course > p { color:var(--ink-soft); font-size:.78rem; }
+.sdu-course dl { display:flex; flex-wrap:wrap; gap:16px 28px; margin:16px 0 0; }
+.sdu-course dt { font-size:.68rem; color:var(--ink-soft); }
+.sdu-course dd { margin:5px 0 0; font-size:.88rem; }
+.sdu-loading, .sdu-empty, .sdu-data-error { padding:22px; margin:18px 0; background:#fff; border:1px solid #d7e5e8; border-radius:14px; color:var(--ink-soft); font-size:.85rem; line-height:1.6; }
+.sdu-data-error .directory-action { display:inline-flex; margin:8px 8px 0 0; }
+.sdu-manage-link { display:inline-flex; gap:8px; align-items:center; min-height:44px; color:#2b667b; font-size:.8rem; }
+.sdu-home-card { display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:20px; margin:24px 0; border:1px solid #cbdfe4; border-radius:16px; background:#eef7f7; }
+.sdu-home-card > div { flex:1; min-width:180px; }
+.sdu-home-card h2 { margin:0 0 6px; font-size:1rem; }
+.sdu-home-card p { margin:0; font-size:.8rem; color:var(--ink-soft); line-height:1.6; }
+@media(max-width:650px) {
+ .sdu-connection-card, .sdu-home-card { padding:18px; }
+ .sdu-lesson { grid-template-columns:minmax(0,1fr); gap:14px; padding:18px; }
+ .sdu-lesson-time { display:flex; flex-wrap:wrap; justify-content:space-between; }
+ .sdu-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+ .sdu-tabs button { min-width:0; padding-inline:10px; font-size:.78rem; }
+ .sdu-profile-data > div { grid-template-columns:minmax(0,1fr); gap:5px; }
+ .sdu-connection-card .directory-actions { flex-direction:column; }
+}

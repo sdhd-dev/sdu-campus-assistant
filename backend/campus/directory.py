@@ -3,6 +3,7 @@ from django.db.models import Case, IntegerField, Prefetch, Q, Value, When
 
 from .models import OfficeAssignment, Person
 from .name_search import latin_search_key, normalize_name
+from .access import directory_allowed
 
 
 def visible_people():
@@ -20,6 +21,7 @@ def office_data(office):
     return {
         "id": office.pk, "source_room": office.source_room, "door": office.door,
         "alternative_label": office.alternative_label,
+        "position": office.position,
         "faculty": {"code": office.faculty.code, "name": office.faculty.name},
         "room": {"id": room.pk, "code": room.code, "block": room.block.code, "floor": room.floor} if room else None,
         "map_available": bool(room and room.block.code in "ABCDEFGHI"),
@@ -34,6 +36,8 @@ def person_data(person):
         "title": person.title, "source_name": person.source_name, "role": person.role,
         "verification_status": person.verification_status, "source": person.source,
         "source_image": person.source_image, "offices": offices,
+        "contacts": person.contacts,
+        "positions": list(dict.fromkeys(o["position"] for o in offices if o["position"])),
         "map_available": any(o["map_available"] for o in offices),
     }
 
@@ -53,6 +57,8 @@ def matching_people(query, faculty=""):
 
 
 def room_people(room):
+    if not directory_allowed():
+        return []
     cache = getattr(room, "_prefetched_objects_cache", {})
     assignments = cache.get("office_assignments")
     if assignments is None:
@@ -61,5 +67,5 @@ def room_people(room):
         ).select_related("person", "faculty").order_by("person__search_name", "pk")
     return [{"id": o.person_id, "name": o.person.full_name, "title": o.person.title,
              "faculty": {"code": o.faculty.code, "name": o.faculty.name},
-             "source_room": o.source_room, "door": o.door, "alternative_label": o.alternative_label,
+             "source_room": o.source_room, "door": o.door, "alternative_label": o.alternative_label, "position": o.position,
              "verification_status": o.person.verification_status} for o in assignments if o.person.verification_status != Person.Verification.REVIEW]

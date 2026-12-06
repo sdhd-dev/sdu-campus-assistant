@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {apiRequest} from '../auth.js';
+import {displayRoomDescription} from './PlaceDetails.jsx';
 
 export default function RoomDescriptionSuggest({roomId, roomCode, description}) {
   const [value,setValue]=useState('');
@@ -27,7 +28,7 @@ export default function RoomDescriptionSuggest({roomId, roomCode, description}) 
   }
   return <section className="sdu-room-description-editor" aria-label={`Room ${roomCode} description`}>
     <h3>Room description</h3>
-    {description && !description.includes('Preliminary room record') && !description.includes('Предварительная запись по нумерации') ? <p>{description}</p> : <p>No verified room description has been published yet.</p>}
+    {displayRoomDescription(description) ? <p>{displayRoomDescription(description)}</p> : <p>No description yet.</p>}
     {pending ? <p role="status">Your description suggestion is awaiting administrator review.</p> : <>
       <button type="button" className="secondary-button" onClick={()=>setOpened(!opened)}>{opened?'Cancel':'Suggest description'}</button>
       {opened&&<form onSubmit={submit}>

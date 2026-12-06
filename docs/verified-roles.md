@@ -1,5 +1,7 @@
 # US-07: Student and Staff only after verification
 
+> Current policy: [automatic roles and directory privacy](shared-university-domain.md). On the shared SDU domain, the mailbox determines the role; a user cannot choose either role freely. The older implementation notes below are historical.
+
 > Since [US-10](shared-university-domain.md), one domain may serve both roles. SDU
 > uses `sdu.edu.kz` for everyone, so the code proves SDU membership and the user's
 > chosen role is granted. The "domain must match the role" rule below applies only

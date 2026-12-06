@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openNavigation, openSection } from './navigation-helpers.js';
 // Browser rendering against deterministic API fixtures. Live API semantics are covered by Django tests.
 test('Navigator selection and Campus Tour stay separate at phone and desktop widths', async ({ page }) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
@@ -25,17 +26,19 @@ test('Navigator selection and Campus Tour stay separate at phone and desktop wid
   await expect(page.locator('[data-block="A"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/type=place&id=7/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  for (const link of await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link').all()) {
+  const navigation = await openNavigation(page);
+  for (const link of await navigation.getByRole('link').all()) {
     const box = await link.boundingBox(); expect(box.x).toBeGreaterThanOrEqual(0); expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
     if (page.viewportSize().width < 650) expect(box.height).toBeGreaterThanOrEqual(44);
   }
+  if (page.viewportSize().width <= 900) await page.getByRole('button', { name: 'Close sections', exact: true }).click();
   if (page.viewportSize().width < 650) {
     const map = await page.locator('.map-scroll').boundingBox();
     const detail = await page.getByRole('complementary', { name: 'Selected location' }).boundingBox();
     expect(detail.y).toBeGreaterThan(map.y);
   }
   await page.screenshot({ path: `.local/playwright/navigator-${page.viewportSize().width}.png`, fullPage: true });
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Campus Tour', exact: true }).click();
+  await openSection(page, 'Campus Tour');
   await expect(page.getByRole('heading', { name: 'Campus Tour', exact: true })).toBeVisible();
   await expect(page.getByTitle('Interactive SDU campus 3D model')).toBeVisible();
   await expect(page.getByText('This feature is planned and is not available yet.')).toHaveCount(0);

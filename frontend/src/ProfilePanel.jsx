@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import SecurityPanel from './SecurityPanel.jsx';
+import { SduConnectionCard } from './SduPanel.jsx';
 import VerifyRoleDialog from './VerifyRoleDialog.jsx';
 import { SESSION_EXPIRED as EXPIRED, apiRequest, authRequest, isProfile } from './auth.js';
+import AppIcon from './AppIcon.jsx';
+import './profile.css';
 
 // The server owns the list of values; this only adds copy and an icon for the ones we know.
 const DETAILS = {
@@ -30,7 +33,7 @@ function OptionIcon({ value }) {
   );
 }
 
-export default function ProfilePanel({ session, onSignedOut }) {
+export default function ProfilePanel({ session, onSignedOut, onProfileUpdated }) {
   const [token, setToken] = useState(session.csrf_token);
   const [email, setEmail] = useState(session.email);
   const [options, setOptions] = useState(null);
@@ -42,12 +45,30 @@ export default function ProfilePanel({ session, onSignedOut }) {
   const [confirmation, setConfirmation] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [verified, setVerified] = useState(null);
+  const [affiliationSource, setAffiliationSource] = useState(null);
   const [universityEmail, setUniversityEmail] = useState(null);
   const [verificationAvailable, setVerificationAvailable] = useState(false);
   const [verifying, setVerifying] = useState('');
+  const [directions, setDirections] = useState('BRIEF');
+  const [savedDirections, setSavedDirections] = useState('BRIEF');
   const busy = useRef(false);
   const lifecycle = useRef(null);
   const heading = useRef(null);
+
+  useEffect(() => {
+    function revealSection() {
+      const section = new URLSearchParams(window.location.hash.split('?')[1]).get('section');
+      const target = { preferences: 'profile-preferences', security: 'profile-security', affiliation: 'profile-affiliation', sdu: 'profile-sdu' }[section];
+      if (target) {
+        const node = document.getElementById(target);
+        node?.scrollIntoView({ block: 'start' });
+        node?.focus({ preventScroll: true });
+      }
+    }
+    if (status === 'ready') revealSection();
+    window.addEventListener('hashchange', revealSection);
+    return () => window.removeEventListener('hashchange', revealSection);
+  }, [status]);
 
   const applyProfile = useCallback((data) => {
     setToken(data.csrf_token);
@@ -55,12 +76,16 @@ export default function ProfilePanel({ session, onSignedOut }) {
     setOptions(data.profile_types);
     setSaved(data.profile_type);
     setVerified(data.verified_affiliation);
+    setAffiliationSource(data.affiliation_source || null);
     setUniversityEmail(data.university_email);
     setVerificationAvailable(data.verification_available);
+    setSavedDirections(data.directions_preference || 'BRIEF');
+    if (!busy.current) setDirections(data.directions_preference || 'BRIEF');
+    onProfileUpdated?.(data);
     // A save in flight owns the selection; a background refresh must not overwrite it.
     if (!busy.current) setSelected(data.profile_type);
     setStatus('ready');
-  }, []);
+  }, [onProfileUpdated]);
 
   useEffect(() => { heading.current?.focus(); }, []);
 
@@ -118,7 +143,7 @@ export default function ProfilePanel({ session, onSignedOut }) {
       const { response, data } = await apiRequest('profile', {
         method: 'PATCH', signal,
         headers: { 'Content-Type': 'application/json', 'X-CSRFToken': token },
-        body: JSON.stringify({ profile_type: selected }),
+        body: JSON.stringify({ profile_type: selected, directions_preference: directions }),
       });
       if (response.status === 401) {
         onSignedOut(EXPIRED);
@@ -148,7 +173,7 @@ export default function ProfilePanel({ session, onSignedOut }) {
       if (!response.ok || !isProfile(data)) throw new Error('Save failed');
       applyProfile(data);
       const label = data.profile_types.find((option) => option.value === data.profile_type)?.label;
-      setConfirmation(`Saved. Your affiliation is ${label}.`);
+      setConfirmation(`Saved. Your affiliation is ${label}. Directions: ${data.directions_preference === 'DETAILED' ? 'detailed' : 'brief'}.`);
     } catch {
       if (!signal.aborted) {
         setError('We couldn’t save your profile. Check your connection and try again.');
@@ -252,19 +277,24 @@ export default function ProfilePanel({ session, onSignedOut }) {
     }
   }
 
-  const dirty = Boolean(selected) && selected !== saved;
+  const dirty = Boolean(selected) && (selected !== saved || directions !== savedDirections);
 
   return (
     <section className="panel profile-panel" id="profile" aria-labelledby="profile-title">
       <p className="eyebrow"><span className="eyebrow-rule" aria-hidden="true" />Your account</p>
       <h1 id="profile-title" tabIndex="-1" ref={heading}>Your campus profile</h1>
-      <p className="card-description">Choose how you’re connected to SDU.</p>
+      <p className="card-description">Your details, your preferences, your campus experience.</p>
 
-      <div className="account-row">
-        <span className="account-label">Signed in as</span>
-        <p className="account-email">{email}</p>
+      <div className="profile-summary">
+        <span className="profile-avatar" aria-hidden="true">{email.slice(0, 2).toUpperCase()}</span>
+        <div><span className="account-label">Signed in as</span><p className="account-email">{email}</p>
+          <span className="profile-affiliation-badge">{options?.find(option => option.value === saved)?.label || session.profile_type || 'Your account'}</span>
+          {verified && <span className="profile-verified"><AppIcon name="shield" />{affiliationSource === 'SDU_PLATFORM' ? 'SDU Platform connected' : 'SDU verified'}</span>}
+        </div>
       </div>
 
+      <SduConnectionCard onSignedOut={onSignedOut} onChanged={refresh} />
+      <div className="profile-layout"><div className="profile-preferences-column">
       {status === 'error' ? (
         <div className="setup-error" role="alert">
           <p>We couldn’t load your profile. Check your connection and try again.</p>
@@ -276,7 +306,21 @@ export default function ProfilePanel({ session, onSignedOut }) {
           <span className="waiting-dot" aria-hidden="true" />Loading your saved profile…
         </p>
       ) : (
-        <form onSubmit={save} aria-busy={pending}>
+        <form onSubmit={save} aria-busy={pending} className="profile-settings-form">
+          <section className="profile-settings-card" id="profile-preferences" tabIndex="-1" aria-labelledby="preferences-title">
+            <div className="profile-card-heading"><span className="profile-card-icon"><AppIcon name="map" /></span><div><h2 id="preferences-title">Getting around</h2><p>Make directions work for you.</p></div></div>
+            <label className="profile-directions" htmlFor="directions-preference">Navigation instructions
+              <select id="directions-preference" value={directions} disabled={pending} onChange={event => setDirections(event.target.value)}>
+                <option value="BRIEF">Brief directions</option><option value="DETAILED">Detailed directions</option>
+              </select>
+            </label>
+            <p className="profile-field-note">Choose a quick overview or step-by-step instructions. Your saved preference applies to routes from the map and chat.</p>
+          </section>
+
+          <section className="profile-settings-card" id="profile-affiliation" tabIndex="-1" aria-labelledby="affiliation-title">
+            <div className="profile-card-heading"><span className="profile-card-icon"><AppIcon name="profile" /></span><div><h2 id="affiliation-title">Your connection to SDU</h2><p>Manage your university affiliation.</p></div></div>
+          <details className="profile-affiliation-details">
+          <summary><span>{options.find(option => option.value === selected)?.label}{selected === verified && <span className="verified-badge">Verified</span>}</span><span>Change<AppIcon name="chevron" /></span></summary>
           <fieldset className="profile-options">
             <legend>University affiliation</legend>
             <div className="option-list">
@@ -293,7 +337,7 @@ export default function ProfilePanel({ session, onSignedOut }) {
                     <span className="option-title">
                       <OptionIcon value={option.value} />
                       {option.label}
-                      {option.value === verified && <span className="verified-badge">Verified</span>}
+                      {option.value === verified && <span className="verified-badge">{affiliationSource === 'SDU_PLATFORM' ? 'Connected' : 'Verified'}</span>}
                     </span>
                     <span className="option-text">
                       {DETAILS[option.value]?.description}
@@ -307,18 +351,20 @@ export default function ProfilePanel({ session, onSignedOut }) {
             </div>
           </fieldset>
           <p className="option-note">
-            Student and Staff are confirmed with your SDU email; Visitor needs no verification.
+            Student and Staff use your SDU email; a connected SDU Platform profile can also enable Student. Visitor needs no verification.
             Affiliation does not grant administrative access.
           </p>
           {verified && (
             <p className="verified-note">
-              Verified as {verified === 'STUDENT' ? 'Student' : 'Staff'} with{' '}
+              {affiliationSource === 'SDU_PLATFORM' ? 'Student affiliation from SDU Platform: ' : `Verified as ${verified === 'STUDENT' ? 'Student' : 'Staff'} with `}
               <strong>{universityEmail}</strong>.{' '}
               <button type="button" className="secondary-button" disabled={pending}
                 onClick={removeVerification}>Remove verification</button>
             </p>
           )}
-
+          </details>
+          </section>
+          <div className="profile-save-bar">
           <div className="form-message" role="alert">{error}</div>
           <button className={`submit-button${!pending && !dirty ? ' is-saved' : ''}`}
             type="submit" disabled={pending || !dirty}>
@@ -330,21 +376,24 @@ export default function ProfilePanel({ session, onSignedOut }) {
           <p className="form-note confirmation" role="status">
             {pending ? 'Saving your profile…' : confirmation || '\u00a0'}
           </p>
+          </div>
         </form>
       )}
+      </div>
 
       {verifying && (
-        <VerifyRoleDialog role={verifying} onClose={() => setVerifying('')}
+        <VerifyRoleDialog role={verifying} initialEmail={email} onClose={() => setVerifying('')}
           onVerified={verifiedRole} onSignedOut={onSignedOut} />
       )}
 
-      <SecurityPanel onSignedOut={onSignedOut} />
+      <div className="profile-security-column" id="profile-security" tabIndex="-1"><SecurityPanel onSignedOut={onSignedOut} />
 
-      <div className="panel-footer">
+      <div className="profile-signout-card"><div><h2>Leaving for now?</h2><p>Sign out of this browser.</p></div>
         <button type="button" className="ghost-button" onClick={logout} disabled={pending}>
           Sign out
         </button>
       </div>
+      </div></div>
     </section>
   );
 }

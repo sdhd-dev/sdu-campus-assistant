@@ -32,8 +32,20 @@ class Person(models.Model):
     source = models.CharField(max_length=250)
     note = models.TextField(blank=True)
 
+    contacts = models.JSONField(default=list, blank=True, help_text="Published contacts only: label, value and source for every entry.")
+
+    def clean(self):
+        super().clean()
+        if not isinstance(self.contacts, list) or len(self.contacts) > 20 or any(
+            not isinstance(entry, dict) or set(entry) != {"label", "value", "source"}
+            or any(not isinstance(v, str) or not v.strip() or len(v) > 300 for v in entry.values())
+            for entry in (self.contacts if isinstance(self.contacts, list) else [])
+        ):
+            raise ValidationError({"contacts": "Each published contact requires label, value and source (up to 300 characters)."})
+
     def save(self, *args, **kwargs):
         from .name_search import latin_name, latin_search_key, normalize_name
+        self.clean()
         self.full_name = latin_name(self.full_name)
         self.search_name = normalize_name(self.full_name)
         self.search_original = normalize_name(self.source_name.removeprefix("Dr "))
@@ -55,6 +67,7 @@ class OfficeAssignment(models.Model):
     source_room = models.CharField(max_length=40)
     door = models.CharField(max_length=10, blank=True, choices=[("RIGHT", "Right door"), ("CENTRAL", "Central door"), ("LEFT", "Left door"), ("HALL", "Hall")])
     alternative_label = models.CharField(max_length=60, blank=True)
+    position = models.CharField(max_length=200, blank=True)
     note = models.TextField(blank=True)
 
     def __str__(self):
@@ -79,6 +92,7 @@ class Entrance(models.Model):
 
 class Block(models.Model):
     class Code(models.TextChoices):
+        A = "A", "A"
         D = "D", "D"
         E = "E", "E"
         F = "F", "F"
@@ -105,7 +119,7 @@ class Block(models.Model):
 
     class Meta:
         ordering = ["horizontal_order"]
-        constraints = [models.CheckConstraint(condition=models.Q(code__in=list("DEFGHI")),
+        constraints = [models.CheckConstraint(condition=models.Q(code__in=list("ADEFGHI")),
                                                name="campus_block_valid_code")]
 
     def __str__(self):
@@ -117,6 +131,7 @@ class Room(models.Model):
         UNKNOWN = "UNKNOWN", "Not classified"
         CLASSROOM = "CLASSROOM", "Classroom"
         STAFF_OFFICE = "STAFF_OFFICE", "Staff office"
+        LABORATORY = "LABORATORY", "Laboratory"
         BARREL = "BARREL", "Barrel lecture hall"
 
     code = models.CharField(max_length=4, unique=True)
@@ -166,6 +181,7 @@ class Room(models.Model):
 class CampusPlace(models.Model):
     class Category(models.TextChoices):
         LIBRARY = "LIBRARY", "Library"
+        LABORATORY = "LABORATORY", "Laboratory"
         OFFICE = "OFFICE", "Office"
         HALL = "HALL", "Hall"
         AUDITORIUM = "AUDITORIUM", "Auditorium"
@@ -264,10 +280,42 @@ class CampusPlace(models.Model):
     def __str__(self):
         return self.name
 
+
+class Service(models.Model):
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=120)
+    aliases = models.JSONField(default=list, blank=True)
+    keywords = models.JSONField(default=list, blank=True)
+    description = models.TextField(blank=True)
+    room = models.ForeignKey(Room, null=True, blank=True, on_delete=models.SET_NULL,
+                             related_name="services")
+    location = models.CharField(max_length=240, blank=True)
+    opening_hours = models.CharField(max_length=240, blank=True)
+    contact = models.CharField(max_length=240, blank=True)
+    source = models.URLField(blank=True)
+    verified = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["name", "pk"]
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        for field in ("aliases", "keywords"):
+            value = getattr(self, field)
+            if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+                errors[field] = "Use a list of strings."
+        if errors:
+            raise ValidationError(errors)
+
+    def __str__(self):
+        return self.name
+
 class CampusPhoto(models.Model):
     """A photo belongs to exactly one room, place or block; staff review before publication."""
     room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, blank=True, related_name='submitted_photos')
     place = models.ForeignKey(CampusPlace, on_delete=models.CASCADE, null=True, blank=True, related_name='submitted_photos')
+    entrance = models.ForeignKey(Entrance, on_delete=models.CASCADE, null=True, blank=True, related_name='submitted_photos')
     block_code = models.CharField(max_length=1, blank=True, default='', help_text='Block A–I for context-block photos')
     image = models.ImageField(upload_to='campus/photos/%Y/%m/')
     caption = models.CharField(max_length=160, blank=True)
@@ -277,7 +325,10 @@ class CampusPhoto(models.Model):
 
     class Meta:
         constraints = [models.CheckConstraint(
-            condition=(models.Q(room__isnull=False, place__isnull=True, block_code='') | models.Q(room__isnull=True, place__isnull=False, block_code='') | models.Q(room__isnull=True, place__isnull=True, block_code__in=list('ABCDEFGHI'))),
+            condition=(models.Q(room__isnull=False, place__isnull=True, entrance__isnull=True, block_code='')
+                       | models.Q(room__isnull=True, place__isnull=False, entrance__isnull=True, block_code='')
+                       | models.Q(room__isnull=True, place__isnull=True, entrance__isnull=False, block_code='')
+                       | models.Q(room__isnull=True, place__isnull=True, entrance__isnull=True, block_code__in=list('ABCDEFGHI'))),
             name='campus_photo_one_target')]
         ordering = ['-created_at']
 
@@ -298,3 +349,11 @@ class RoomDescriptionSuggestion(models.Model):
 
     def __str__(self):
         return f'{self.room.code}: suggestion #{self.pk}'
+
+
+class StoredPhotoFile(models.Model):
+    """Private persistent photo bytes for deployments without a durable filesystem."""
+    name = models.CharField(max_length=240, primary_key=True)
+    content = models.BinaryField(editable=False)
+    size = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)

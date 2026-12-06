@@ -104,6 +104,15 @@ Map use the same backend data and FacilityCard/ServiceDetails/PhotoGallery.
 Missing fields render Not provided; loading, errors/retry and session expiry
 are handled. No contacts are synthesized from staff names.
 
+The overview uses two columns on desktop and one on phones. Cards show the
+location, hours, working days, available lunch/document-collection times and
+actionable contacts. Detail pages group visit information and contacts, with
+weekly hours and photographs in expandable sections. Photo dialogs and service
+team details remain available. The return link preserves the search query;
+response state is tied to the selected slug so returning to the list never
+interprets a detail response as a service collection. Mapped services also offer
+Directions, opening the existing planner with that service as the destination.
+
 SSC, International Relations and CK-MED have building-level block bindings and
 Show on map. Advising Desk has only its textual landmark and no active exact-point
 map action. No new coordinates, room contours or map geometry are invented.

@@ -12,8 +12,10 @@ export default function App() {
   return (
     <>
       <CampusPhoto view={view} />
-      <div className="page-shell">
-        <a className="skip-link" href="#authentication">Skip to account</a>
+      <div className={`page-shell${view === 'profile' ? ' page-shell--app' : ''}`}>
+        <a className="skip-link" href="#authentication" onClick={event => {
+          event.preventDefault(); document.getElementById('authentication')?.focus();
+        }}>{view === 'profile' ? 'Skip to content' : 'Skip to account'}</a>
         <header className="site-header">
           <a className="brand" href="#authentication">
             <span className="brand-plate">
