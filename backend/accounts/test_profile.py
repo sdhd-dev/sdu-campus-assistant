@@ -115,7 +115,7 @@ class ProfileTests(TestCase):
         body = response.json()
         self.assertEqual(set(body), {
             "email", "profile_type", "verified_affiliation", "university_email", "verification_available",
-            "profile_types", "csrf_token",
+            "profile_types", "csrf_token", "directions_preference", "affiliation_source", "can_view_directory", "suggested_role",
         })
         self.assertEqual(body["email"], self.user.email)
         self.assertEqual(body["profile_type"], User.ProfileType.VISITOR)
@@ -223,7 +223,7 @@ class ProfileTests(TestCase):
                 response = self.patch({"profile_type": "STUDENT", name: value})
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(
-                    response.json(), {"non_field_errors": ["Only profile_type is accepted."]}
+                    response.json(), {"non_field_errors": ["Only profile_type and directions_preference are accepted."]}
                 )
                 response = self.patch({name: value})
                 self.assertEqual(response.status_code, 400)

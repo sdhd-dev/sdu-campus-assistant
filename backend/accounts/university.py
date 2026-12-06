@@ -1,5 +1,6 @@
 """Confirms a Student or Staff status with a one-time code sent to a university email."""
 import logging
+import re
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -28,8 +29,7 @@ def enabled():
 
 
 def roles_for_domain(domain):
-    """The roles an exact university domain can prove. A domain listed for both roles
-    (SDU uses one domain for everyone) proves membership, and the user chooses the role."""
+    """Configured roles for an exact domain; shared domains also require mailbox classification."""
     domain = (domain or "").lower()
     return [
         role for role, domains in (
@@ -40,7 +40,40 @@ def roles_for_domain(domain):
 
 
 def roles_for_email(email):
-    return roles_for_domain(email.rpartition("@")[2])
+    local, _, domain = (email or "").strip().lower().rpartition("@")
+    roles = roles_for_domain(domain)
+    if len(roles) != 2:
+        return roles
+    # On SDU's shared domain the mailbox identifies the role; users cannot
+    # promote a student ID to Staff by changing the submitted role.
+    if re.fullmatch(r"[0-9]+", local):
+        return [User.VerifiedAffiliation.STUDENT]
+    if re.fullmatch(r"[a-z]+(?:[._-][a-z]+)*", local):
+        return [User.VerifiedAffiliation.STAFF]
+    return []
+
+
+def suggested_role(email):
+    roles = roles_for_email(email)
+    return roles[0] if len(roles) == 1 else None
+
+
+def verified_role(user):
+    if (user.is_authenticated and user.verified_affiliation in ("STUDENT", "STAFF")
+                and user.university_email and user.affiliation_verified_at
+                and user.verified_affiliation in roles_for_email(user.university_email)):
+        return user.verified_affiliation
+    return None
+
+
+def can_view_directory(user):
+    return bool(user.is_authenticated and user.profile_type != "VISITOR"
+                and user.profile_type == verified_role(user))
+
+
+def verification_suggestion(user):
+    # Choosing Visitor after verification must not start onboarding again.
+    return suggested_role(user.email) if not verified_role(user) else None
 
 
 def affiliation_for_domain(domain):

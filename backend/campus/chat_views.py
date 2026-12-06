@@ -12,7 +12,7 @@ from knowledge.provider import ProviderUnavailable
 
 
 class ReferenceSerializer(serializers.Serializer):
-    type = serializers.ChoiceField(choices=("room", "block", "service"))
+    type = serializers.ChoiceField(choices=("room", "block", "service", "place", "person"))
     id = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
 
 

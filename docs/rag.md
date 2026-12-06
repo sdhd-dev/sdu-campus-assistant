@@ -75,9 +75,33 @@ npm --prefix frontend run dev
 
 Open http://127.0.0.1:5173/#chat and sign in. Try “Что такое FX?”,
 “Шәкіртақыны қалай қалпына келтіруге болады?”, “What are the SSC opening hours?”,
-then a follow-up. Source links appear below the answer. The key never belongs
+then a follow-up. Official FAQ links are available in a collapsed source section; raw uploaded-data provenance stays in the API/database and is omitted from the public chat UI. The key never belongs
 in frontend code or a `VITE_` variable. The configured model must be available
 to the OpenAI project; failures do not silently switch models.
+
+## Conversation interface
+
+The chat occupies the available workspace height with an independently scrolling
+conversation and a visible multiline composer. Desktop Enter sends and
+Shift+Enter inserts a line break; on compact screens Enter inserts a line break
+and the send button submits. The composer retains the 500-character limit.
+The shell follows VisualViewport height changes and hides mobile navigation
+when an overlaid keyboard is detected. Sending on a phone dismisses the input;
+receiving a reply never refocuses it or opens the keyboard.
+
+New long replies are positioned at their beginning. A reply does not scroll the
+conversation while the user is reading older messages; a jump button returns to
+the latest content. Answer actions lead to the staff directory, service detail
+or the existing route planner. Email values are clickable without synthesizing
+contacts, and FAQ citations remain collapsed. Retry preserves the original
+request history; editing a failed question removes the failed user entry before
+resubmission. New dialogue clears messages and context. Conversation state is
+still in memory only; this redesign adds no transcript persistence or new API.
+
+Browser coverage includes multiline input, simulated keyboard viewport changes,
+long-answer scrolling, clarification/context, reset, retry/edit and navigation
+links at phone and desktop sizes. A simulated viewport is not a physical-device
+keyboard test.
 
 ## Data and retrieval
 
@@ -105,6 +129,32 @@ to the OpenAI project; failures do not silently switch models.
 
 ## Chat contract
 
+The current campus resolver also supports source-backed CampusPlace laboratories
+and services, including place references in context/selection. Answers can include
+`navigation_targets`: stable inventory types/IDs and display labels. Chat opens
+the selected target with `navigate=1`; the planner asks for a starting point and
+uses the saved BRIEF/DETAILED preference. FAQ targets are attached only when an
+existing location is named in both the answer and its cited evidence. Unknown
+locations do not receive invented targets.
+
+Per the owner's follow-up request on 2026-12-05, named staff and the four
+`CampusPlace.is_service=True` Services cards take priority for their recorded
+facts. Staff names support Latin/Cyrillic transliteration, word order and common
+case endings. Similar spellings require explicit selection, including a single
+suggestion; homonyms remain separate entries. Person context resolves the current
+database record on every turn. Offices produce navigation targets only for linked
+inventory rooms. Missing personal contacts/office hours are stated explicitly.
+
+Services answers read the same card fields as the Services UI: location, hours,
+working days, lunch, document collection, schedule notes, weekly hours, published
+contacts and staff. They say “According to the Services card”, retain source
+notes and disclose unverified status. No present-day opening status is inferred.
+These answers are deterministic and require no OpenAI call; neither staff nor
+card contents are sent to the provider. General FAQ topics continue through the
+official knowledge base. Local provenance is returned separately in
+`data_sources` (`label`, `detail`), with `data_domain` of `directory` or `services`;
+`context`/`selection` also accept `person`.
+
 `POST /api/campus/chat/` retains session/CSRF protection, the 500-character question
 and existing `context`/`selection`. Optional `history` contains at most six
 `{"role":"user"|"assistant","content":"..."}` messages, 1–2,000 characters each.
@@ -128,13 +178,26 @@ deadline, followed by the same validation. Unsupported facts still produce an
 explicit abstention; a cited fallback contact can appear with `not_found`.
 
 Exact rooms, named inventory places and floor/entrance follow-ups remain backed
-by campus data and work without OpenAI. Provisional service categories do not
-replace official FAQ answers. Missing configuration, provider outages, quotas,
+by campus data and work without OpenAI. Known Services cards also work locally;
+their provenance and verification status remain available in the data contract
+and administration. Technical identifiers, workbook ranges and import dates are
+omitted from the public UI at the owner’s request; official FAQ links remain
+accessible in a collapsed source section. Missing configuration, provider outages, quotas,
 incomplete responses or invalid evidence produce a generic retryable 503;
 ordinary room search remains available. The backend generation deadline is
 35 seconds and the client timeout is 45 seconds.
 
 ## Validation
+
+FAQ acceptance before the Services-priority follow-up (2026-12-05): the fixed 60-case set passed language,
+evidence/abstention contracts after targeted routing fixes. Expected retrieval
+evidence was in the top five for all 45 answerable questions (100% per language),
+and every answer cited expected evidence. All 15 unsupported cases abstained or
+asked for clarification. See [the current acceptance report](user-story-completion-2026-12-05.md)
+for the full-run/targeted-rerun provenance and limitations. That live result is
+historical: it does not validate the subsequently requested local Services
+priority. The new directory/Services behavior is verified with provider-guarded
+API tests and a real browser → Django → PostgreSQL scenario with OpenAI disabled.
 
 ```sh
 python backend/manage.py check
@@ -147,8 +210,9 @@ Tests use synthetic documents, deterministic vectors, mocked providers and the
 real OpenAI SDK with `httpx.MockTransport`: no paid API calls. Coverage includes
 parsing boundaries, qualifiers, duplicates, versions, reuse/failure recovery,
 PostgreSQL vector/text ranking, history, source validation, language handling,
-provider request schemas and continued room access. Legacy service matching is
-tested at the deterministic engine; HTTP tests verify official FAQ precedence.
+provider request schemas and continued room access. HTTP tests verify local directory/Services priority, source provenance, missing
+fields, ambiguity, fresh database values, context changes, and continued official
+FAQ handling for non-Service locations such as the library.
 
 `backend/knowledge/evals/golden.json` has 60 fixed questions: 15 answerable
 paraphrases and five unsupported/private/future-data questions per language.

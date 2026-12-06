@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
+from django.core.serializers.json import DjangoJSONEncoder
 
 from campus.conversation import respond
 from knowledge.chat import answer_question
@@ -39,7 +40,7 @@ class Command(BaseCommand):
                   "negative_answers_checked": options["answers"], "completed": False}
         def save_report():
             if options["output"]:
-                options["output"].write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+                options["output"].write_text(json.dumps(report, ensure_ascii=False, indent=2, cls=DjangoJSONEncoder), encoding="utf-8")
 
         provider = None
         try:

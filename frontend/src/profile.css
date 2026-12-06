@@ -1,0 +1,57 @@
+.profile-summary { display: flex; align-items: center; gap: 18px; padding: 24px; margin: 24px 0; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.profile-avatar { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 21px; flex: none; background: #e5eeea; border: 4px solid #f4f8f6; color: #37715f; font-size: 1.3rem; font-weight: 650; }
+.profile-summary .account-label { font-size: .62rem; }
+.profile-summary .account-email { margin: 3px 0 8px; font-size: 1rem; }
+.profile-affiliation-badge { display: inline-block; padding: 3px 9px; border: 1px solid #dfe7e5; border-radius: 6px; font-size: .64rem; color: #526c70; background: #f6f9f8; }
+.profile-verified { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; color: #33755f; font-size: .64rem; }
+.profile-verified .app-icon { width: 13px; height: 13px; }
+.profile-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.profile-preferences-column, .profile-security-column { min-width: 0; }
+.profile-settings-form { display: grid; gap: 18px; }
+.profile-settings-card { padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: #fff; scroll-margin-top: 20px; }
+.profile-card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.profile-card-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #eef4f3; color: #547c80; }
+.campus-app .profile-card-heading h2 { font-size: .96rem; }
+.profile-card-heading p { margin: 4px 0 0; font-size: .69rem; color: var(--ink-soft); }
+.profile-settings-card .profile-directions { margin-top: 0; font-size: .76rem; font-weight: 600; }
+.profile-settings-card .profile-directions select { font-size: .8rem; border: 1px solid #ccd9da; border-radius: 9px; background: #f8faf9; }
+.profile-field-note { color: #64777f; font-size: .7rem; line-height: 1.75; margin: 10px 0 0; }
+.profile-affiliation-details summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px; list-style: none; border: 1px solid #dce6e4; border-radius: 10px; font-size: .78rem; font-weight: 600; cursor: pointer; background: #f8faf9; }
+.profile-affiliation-details summary::-webkit-details-marker { display: none; }
+.profile-affiliation-details summary > span { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.profile-affiliation-details summary > span:last-child { color: var(--teal); font-size: .69rem; }
+.profile-affiliation-details summary .app-icon { width: 14px; height: 14px; }
+.profile-affiliation-details[open] summary { margin-bottom: 18px; }
+.profile-affiliation-details[open] summary .app-icon { transform: rotate(180deg); }
+.profile-affiliation-details .profile-options legend { font-size: .72rem; }
+.profile-affiliation-details .profile-option { padding: 12px; animation: none; }
+.profile-affiliation-details .profile-option .option-title { font-size: .8rem; flex-wrap: wrap; }
+.profile-affiliation-details .profile-option .option-text { font-size: .7rem; }
+.profile-affiliation-details .option-note { font-size: .68rem; }
+.profile-save-bar .submit-button { width: auto; min-width: 160px; margin: 0; padding-inline: 20px; font-size: .78rem; }
+.profile-save-bar .form-message:empty { display: none; }
+.profile-save-bar .form-note { font-size: .7rem; margin-bottom: 0; }
+.profile-security-column .security { margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
+.campus-app .profile-security-column .section-title { font-size: .96rem; margin-bottom: 20px; }
+.profile-security-column .security-text { font-size: .7rem; line-height: 1.8; }
+.profile-security-column .security-name { font-size: .78rem; }
+.profile-security-column .security-badge { font-size: .64rem; }
+.profile-security-column .security-actions { flex-wrap: wrap; }
+.profile-security-column .security .ghost-button, .profile-security-column .security .secondary-button { font-size: .72rem; min-height: 44px; }
+.profile-signout-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.campus-app .profile-signout-card h2 { font-size: .8rem; }
+.profile-signout-card p { margin: 5px 0 0; color: #6e7d85; font-size: .68rem; }
+.profile-signout-card .ghost-button { min-height: 44px; border: 1px solid #e6d7d3; border-radius: 9px; color: #9a4739; background: #fff; font-size: .72rem; white-space: nowrap; }
+@media (max-width: 1180px) { .profile-layout { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .profile-summary { gap: 12px; padding: 18px; align-items: flex-start; }
+  .profile-avatar { width: 48px; height: 48px; border-radius: 15px; font-size: 1rem; }
+  .profile-summary .account-email { font-size: .82rem; }
+  .profile-settings-card, .profile-security-column .security { padding: 18px; }
+  .profile-save-bar .submit-button { width: 100%; }
+  .profile-signout-card { padding: 18px; }
+}
+.profile-card-heading p, .profile-field-note, .profile-security-column .security-text { font-size: .78rem; }
+.profile-affiliation-details .profile-option .option-text, .profile-affiliation-details .option-note { font-size: .75rem; }
+.profile-settings-card .profile-directions select { font-size: .88rem; }
+@media (max-width: 900px) { .profile-settings-card .profile-directions select { font-size: 16px; } }

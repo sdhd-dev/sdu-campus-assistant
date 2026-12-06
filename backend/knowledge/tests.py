@@ -243,6 +243,46 @@ class ChatTests(TestCase):
         self.assertEqual(response.data["sources"][0]["url"], SOURCES["ru"])
         provider.close.assert_called_once()
 
+    def test_service_hours_use_uploaded_services_card_in_russian_and_kazakh(self):
+        from campus.models import CampusPlace
+        CampusPlace.objects.create(slug="advising-fixture", name="Advising Desk", category="OFFICE",
+            is_service=True, source="Synthetic fixture", opening_hours="00:00–00:01")
+        for query, language in [("До скольки работают ЦОО и Advising desk в будни?", "ru"),
+                                ("БҚКО және Advising desk жұмыс уақыты қандай?", "kk")]:
+            with patch("knowledge.chat.Provider") as provider:
+                response = self.ask(query)
+            self.assertEqual(response.status_code, 200, response.data)
+            self.assertEqual(response.data["data_domain"], "services")
+            self.assertTrue(response.data["data_sources"])
+            self.assertEqual(response.data["language"], language)
+            self.assertIn("00:00–00:01", response.data["reply"])
+            provider.assert_not_called()
+
+    def test_library_contact_uses_published_faq_instead_of_an_empty_location_card(self):
+        from campus.models import CampusPlace
+        CampusPlace.objects.create(slug="library-fixture", name="Library", category="LIBRARY", source="Synthetic fixture")
+        provider = fake_provider()
+        provider.structured.return_value = generated(self.entry)
+        with patch("knowledge.chat.Provider", return_value=provider), patch("knowledge.chat.retrieve", return_value=[self.entry]):
+            response = self.ask("What email should I use to contact the scientific library?")
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["sources"][0]["id"], self.entry.pk)
+        self.assertEqual(response.data["results"], [])
+
+    def test_procedural_question_naming_ssc_still_uses_official_faq(self):
+        from campus.models import CampusPlace
+        CampusPlace.objects.create(slug="ssc-fixture", name="Student Service Center", aliases=["SSC"],
+            category="OFFICE", is_service=True, source="Synthetic fixture", opening_hours="00:00–00:01")
+        for query in ["How do I request a certificate from SSC?", "Как получить справку в SSC?"]:
+            provider = fake_provider()
+            provider.structured.return_value = generated(self.entry)
+            with patch("knowledge.chat.Provider", return_value=provider), patch("knowledge.chat.retrieve", return_value=[self.entry]):
+                response = self.ask(query)
+            self.assertEqual(response.status_code, 200, response.data)
+            self.assertEqual(response.data["sources"][0]["id"], self.entry.pk)
+            self.assertNotIn("00:00–00:01", response.data["reply"])
+            provider.close.assert_called_once()
+
     def test_history_is_used_to_rewrite_but_not_as_source(self):
         provider = fake_provider()
         provider.structured.side_effect = [{"query": "How much is FX?"}, generated(self.entry)]

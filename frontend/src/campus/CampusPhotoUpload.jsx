@@ -5,7 +5,7 @@ export default function CampusPhotoUpload({type,id}) {
  const [photos,setPhotos]=useState([]),[image,setImage]=useState(null),[caption,setCaption]=useState('');
  const [status,setStatus]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{
-  if(!id||!['room','place','block'].includes(type))return;
+  if(!id||!['room','place','block','entrance'].includes(type))return;
   let live=true;setPhotos([]);setStatus('');
   apiRequest('campus/photos',{query:new URLSearchParams({type,id})}).then(({response,data})=>{
    if(live && response.ok)setPhotos(data.photos||[]);
@@ -15,6 +15,7 @@ export default function CampusPhotoUpload({type,id}) {
  if(!id)return null;
  async function submit(e){
   e.preventDefault();if(!image)return;
+  if(image.size>4*1024*1024){setStatus('Select an image no larger than 4 MB.');return;}
   setBusy(true);setStatus('Uploading…');
   try{
    const {response:sessionResponse,data:session}=await apiRequest('auth/me');
@@ -29,11 +30,12 @@ export default function CampusPhotoUpload({type,id}) {
  }
  return <section className="sdu-photo-upload" aria-label="Campus photos">
   <h3>Location photos</h3>
+  {!photos.length && <p>No published photos for this location.</p>}
   {photos.length>0&&<div className="sdu-photo-grid">{photos.map(p=><figure key={p.id}>
    <a href={p.url} target="_blank" rel="noreferrer"><img src={p.url} alt={p.caption||'Campus location photograph'} loading="lazy" /></a>
    <figcaption>{p.caption||'Campus photo'}{!p.approved&&' · Awaiting approval'}</figcaption>
   </figure>)}</div>}
-  <form onSubmit={submit}><label>Upload a photo (JPG, PNG or WebP, up to 5 MB)
+  <form onSubmit={submit}><label>Upload a photo (JPG, PNG or WebP, up to 4 MB)
    <input type="file" accept="image/jpeg,image/png,image/webp" required onChange={e=>setImage(e.target.files?.[0]||null)} /></label>
    <label>Photo caption (optional)<input maxLength={160} value={caption} onChange={e=>setCaption(e.target.value)} placeholder="Photo of the entrance" /></label>
    <button type="submit" className="secondary-button" disabled={busy||!image}>{busy?'Uploading…':'Upload photo'}</button>

@@ -1,6 +1,7 @@
 import secrets
 import time
 from functools import wraps
+from django.conf import settings
 
 from django.contrib.auth import (
     authenticate, get_user_model, login as session_login, logout as session_logout,
@@ -46,6 +47,14 @@ class CSRFAuthentication(SessionAuthentication):
         # DRF normally skips CSRF for anonymous requests, including login.
         self.enforce_csrf(request)
         return super().authenticate(request)
+
+
+def session_data(request, user):
+    return {"email": user.email, "csrf_token": get_token(request),
+            "profile_type": user.profile_type, "directions_preference": user.directions_preference,
+            "can_view_directory": university.can_view_directory(user),
+            "suggested_role": university.verification_suggestion(user),
+            "verification_available": university.enabled()}
 
 
 @sensitive_post_parameters("password", "password_confirmation")
@@ -119,7 +128,7 @@ def complete_sign_in(request, user):
     request.session.pop(GOOGLE_NONCE, None)
     session_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     # Django rotates the CSRF secret on login. Return a token for the new secret.
-    return Response({"email": user.email, "csrf_token": get_token(request)})
+    return Response(session_data(request, user))
 
 
 def sign_in_challenge(user, methods):
@@ -194,7 +203,7 @@ def two_factor_verify(request):
         session_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     except DatabaseError:
         return Response({"detail": "Sign-in is temporarily unavailable. Please try again."}, status=503)
-    return Response({"email": user.email, "csrf_token": get_token(request)})
+    return Response(session_data(request, user))
 
 
 @never_cache
@@ -295,6 +304,7 @@ def security_state(request, user, status=200, **extra):
         "has_password": user.has_usable_password(),
         "two_factor_enabled": user.two_factor_enabled,
         "email_two_factor_enabled": user.email_two_factor,
+        "email_two_factor_available": bool(settings.DEBUG or settings.EMAIL_HOST),
         "recovery_codes_remaining": (
             two_factor.recovery_codes_remaining(user) if user.two_factor_enabled else 0
         ),
@@ -445,7 +455,7 @@ def logout(request):
 def current_user(request):
     if not request.user.is_authenticated:
         return Response(UNAUTHENTICATED, status=401)
-    return Response({"email": request.user.email, "csrf_token": get_token(request)})
+    return Response(session_data(request, request.user))
 
 
 @never_cache
@@ -471,9 +481,13 @@ def profile(request):
     return Response({
         "email": user.email,
         "profile_type": user.profile_type,
+        "directions_preference": user.directions_preference,
         "verified_affiliation": user.verified_affiliation,
         "university_email": user.university_email,
+        "affiliation_source": user.affiliation_source,
         "verification_available": university.enabled(),
+        "can_view_directory": university.can_view_directory(user),
+        "suggested_role": university.verification_suggestion(user),
         "profile_types": [
             {"value": value, "label": label} for value, label in User.ProfileType.choices
         ],
@@ -512,8 +526,8 @@ def verification_state(request, user, status=200, **extra):
 def role_request_from(request):
     """Returns (email, role, None) for an address whose domain can prove the role,
     or (None, None, error)."""
-    if (not isinstance(request.data, dict) or set(request.data) != {"email", "role"}
-            or request.data["role"] not in User.VerifiedAffiliation.values):
+    if (not isinstance(request.data, dict) or set(request.data) not in ({"email"}, {"email", "role"})
+            or ("role" in request.data and request.data["role"] not in User.VerifiedAffiliation.values)):
         return None, None, UNIVERSITY_ROLE
     email = request.data["email"]
     if not isinstance(email, str) or len(email) > 254:
@@ -526,7 +540,7 @@ def role_request_from(request):
     roles = university.roles_for_email(email)
     if not roles:
         return None, None, UNIVERSITY_ONLY
-    role = request.data["role"]
+    role = request.data.get("role", roles[0])
     if role not in roles:
         label = User.VerifiedAffiliation(roles[0]).label
         return None, None, {"detail": f"This is a {label.lower()} address. Choose {label} to verify it."}

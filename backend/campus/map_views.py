@@ -62,7 +62,7 @@ def location(request):
             queryset = Room.objects.select_related("block", "block__recommended_entrance", "recommended_entrance")
             if re.fullmatch(r"[0-9]{1,10}", raw_id) and int(raw_id)>0:
                 room = queryset.get(pk=int(raw_id))
-            elif re.fullmatch(r"[D-I][0-4][0-9]{2}", code):
+            elif re.fullmatch(r"[AD-I][0-4][0-9]{2}", code):
                 room = queryset.get(code=code)
             else:
                 return Response({"detail": "A valid room ID or code is required."}, status=400)
@@ -71,7 +71,7 @@ def location(request):
                                      entrance=entrance.code if entrance else None,
                                      barrel=barrel_for(room)))
         if kind == "block":
-            if code in "ABC" and len(code) == 1:
+            if code in "ABC" and len(code) == 1 and not Block.objects.filter(code=code).exists():
                 # These approved SVG context elements do not create inventory.
                 return Response(map_data({"id": None, "type": "block", "code": code,
                     "name": f"Block {code}", "block": {"code": code}, "provisional": True,

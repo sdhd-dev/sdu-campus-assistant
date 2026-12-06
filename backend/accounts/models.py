@@ -16,6 +16,11 @@ class User(AbstractUser):
     profile_type = models.CharField(
         max_length=7, choices=ProfileType.choices, default=ProfileType.VISITOR
     )
+    class DirectionsPreference(models.TextChoices):
+        BRIEF = "BRIEF", "Brief"
+        DETAILED = "DETAILED", "Detailed"
+
+    directions_preference = models.CharField(max_length=8, choices=DirectionsPreference.choices, default=DirectionsPreference.BRIEF)
     # Google's stable account id ("sub"), not the Google email, which can change.
     google_subject = models.CharField(max_length=255, unique=True, null=True, blank=True)
 
@@ -27,6 +32,7 @@ class User(AbstractUser):
         EMAIL = "EMAIL", "University email code"
         # Reserved: a verified Google Workspace "hd" claim on a university domain.
         GOOGLE_WORKSPACE = "GOOGLE_WORKSPACE", "Google Workspace"
+        SDU_PLATFORM = "SDU_PLATFORM", "SDU Platform connection"
 
     # Proven status. profile_type may be Student or Staff only when it matches this.
     # A verified user may still choose Visitor, and return without verifying again.
@@ -52,6 +58,8 @@ class User(AbstractUser):
 
     class Meta:
         constraints = [
+            models.CheckConstraint(condition=models.Q(directions_preference__in=["BRIEF", "DETAILED"]),
+                                   name="accounts_user_valid_directions_preference"),
             models.UniqueConstraint(Lower("email"), name="accounts_user_email_ci_unique"),
             models.CheckConstraint(
                 condition=models.Q(profile_type__in=["STUDENT", "STAFF", "VISITOR"]),
@@ -69,7 +77,7 @@ class User(AbstractUser):
                 ) | models.Q(
                     verified_affiliation__in=["STUDENT", "STAFF"], university_email__isnull=False,
                     affiliation_verified_at__isnull=False,
-                    affiliation_source__in=["EMAIL", "GOOGLE_WORKSPACE"],
+                    affiliation_source__in=["EMAIL", "GOOGLE_WORKSPACE", "SDU_PLATFORM"],
                 ),
                 name="accounts_user_verified_affiliation_consistent",
             ),

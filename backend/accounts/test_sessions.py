@@ -36,7 +36,7 @@ class SessionAuthenticationTests(TestCase):
     def test_login_restores_authenticated_access_with_only_safe_fields(self):
         response = self.login(email="  STUDENT@SDU.EDU.KZ  ")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(set(response.json()), {"email", "csrf_token"})
+        self.assertEqual(set(response.json()), {"email", "csrf_token", "profile_type", "directions_preference", "can_view_directory", "suggested_role", "verification_available"})
         self.assertEqual(response.json()["email"], self.user.email)
         self.assertIn("no-store", response.headers["Cache-Control"])
         cookie = response.cookies[settings.SESSION_COOKIE_NAME]
@@ -50,7 +50,7 @@ class SessionAuthenticationTests(TestCase):
         refreshed.cookies[settings.SESSION_COOKIE_NAME] = cookie.value
         current = refreshed.get(self.me_url)
         self.assertEqual(current.status_code, 200)
-        self.assertEqual(set(current.json()), {"email", "csrf_token"})
+        self.assertEqual(set(current.json()), {"email", "csrf_token", "profile_type", "directions_preference", "can_view_directory", "suggested_role", "verification_available"})
         self.assertEqual(current.json()["email"], self.user.email)
         self.assertIn("no-store", current.headers["Cache-Control"])
         for result in (response, current):

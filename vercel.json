@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "regions": ["fra1"],
+  "functions": {
+    "backend/config/wsgi.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{frontend/**,.local/**,.venv/**,docs/**,backend/campus/data/sources/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/assets/:path*", "destination": "/static/assets/:path*" },
+    { "source": "/campus/:path*", "destination": "/static/campus/:path*" },
+    { "source": "/brand/:path*", "destination": "/static/brand/:path*" },
+    { "source": "/manifest.webmanifest", "destination": "/static/manifest.webmanifest" }
+  ],
+  "headers": [
+    { "source": "/api/:path*", "headers": [{"key":"Cache-Control","value":"private, no-store"}] }
+  ]
+}

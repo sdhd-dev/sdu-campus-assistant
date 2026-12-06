@@ -10,7 +10,7 @@ from .base import *  # noqa: E402,F403
 
 DEBUG = True
 # Without an explicit backend, verification emails are printed in the runserver terminal.
-if not os.environ.get("EMAIL_BACKEND", "").strip():
+if not os.environ.get("EMAIL_BACKEND", "").strip() and not BREVO_API_KEY:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 # Vite preserves the browser Origin while proxying the Host to Django.
 CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]

@@ -58,17 +58,19 @@ def question_language(message):
 
 
 def campus_route(message, context, selection):
-    if selection and selection["type"] in ("room", "block"):
+    if selection and (selection["type"] in ("room", "block") or
+                      selection["type"] == "place" and not intents(message) & {"hours", "contact"}):
         return True
     if ROOM_RE.search(message) or BARREL_RE.search(message) or BLOCK_RE.search(message):
         return True
-    if normalize_room_code(message.strip(" \t\n.?!")) in "DEFGHI" and len(message.strip(" \t\n.?!")) == 1:
+    if normalize_room_code(message.strip(" \t\n.?!")) in "ADEFGHI" and len(message.strip(" \t\n.?!")) == 1:
         return True
-    return bool(context and context["type"] in ("room", "block")
+    return bool(context and context["type"] in ("room", "block", "place")
+                and not (context["type"] == "place" and intents(message) & {"hours", "contact"})
                 and not topic_words(message) and intents(message))
 
 
-def kazakh_campus(result):
+def kazakh_campus(result, message=""):
     result["language"] = "kk"
     if result["status"] == "not_found":
         result["reply"] = "Бұл бөлме не блок анықтамалықта табылмады. Нөмірін нақтылаңыз."
@@ -76,6 +78,24 @@ def kazakh_campus(result):
         result["reply"] = "Бірнеше нұсқа табылды. Қажетті бөлмені немесе блокты таңдаңыз."
     else:
         item = result["results"][0]
+        if item["type"] == "place":
+            text = item["name"] + "."
+            if item.get("location"):
+                text += " " + item["location"] + "."
+            if item.get("block"):
+                text += f" {item['block']['code']} блогы."
+            if item.get("floor") is not None:
+                text += f" {item['floor']}-қабат." if item["floor"] else " Жертөле."
+            if not item.get("location") and not item.get("block"):
+                text += " Орналасқан жері дереккөзде көрсетілмеген."
+            if "hours" in intents(message):
+                text += " " + (item.get("opening_hours") or "Жұмыс уақыты дереккөзде көрсетілмеген.")
+            if "contact" in intents(message):
+                text += " " + ("; ".join(c["value"] for c in item.get("contacts", [])) or "Байланыс деректері дереккөзде көрсетілмеген.")
+            if item["provisional"]:
+                text += " Бұл мәліметті тексеру қажет."
+            result["reply"] = text
+            return result
         text = f"{item['code']}: {item['block']['code']} блогы."
         if item["type"] == "room":
             text += f" {item['floor']}-қабат." if item["floor"] else " Жертөле."
@@ -122,20 +142,31 @@ def validated_answer(generated, entries):
     allowed_emails = set(EMAIL.findall(" ".join(entry.body + " " + str(entry.links) for entry in cited)))
     if set(EMAIL.findall(generated["reply"])) - allowed_emails:
         raise ProviderUnavailable("Unsupported answer email.")
+    from campus.navigation import faq_navigation_targets
+    targets = faq_navigation_targets(generated["reply"], cited)
+    context = {"type": targets[0]["type"], "id": targets[0]["id"]} if len(targets) == 1 and targets[0].get("id") else None
     return {"status": generated["status"], "reply": generated["reply"], "language": generated["language"],
-            "results": [], "context": None,
+            "results": [], "context": context,
+            "navigation_targets": targets,
             "sources": [entry.citation() for entry in cited]}
 
 
 def answer_question(message, *, context=None, selection=None, history=None, campus_lookup):
     history = history or []
     inventory = campus_lookup(message, context=context, selection=selection)
-    named_place = bool(inventory["results"] and all(item["type"] in ("room", "block") for item in inventory["results"]))
+    if inventory.get("data_domain") in {"directory", "services"}:
+        # These facts come from the uploaded directory/Services cards and remain local.
+        return inventory
+    named_place = bool(inventory["results"] and all(item["type"] in ("room", "block") or
+        item["type"] == "place" and (item.get("category") == "LABORATORY" and not item.get("is_service") or
+            not intents(message) & {"hours", "contact"} and
+            (not item.get("is_service") or bool(intents(message) & {"location", "floor", "entrance"})))
+        for item in inventory["results"]))
     if campus_route(message, context, selection) or named_place or (not history and not topic_words(message) and intents(message)):
         result = inventory
         result["sources"] = []
         if question_language(message) == "kk":
-            return kazakh_campus(result)
+            return kazakh_campus(result, message)
         result["language"] = question_language(message)
         return result
     provider = Provider(deadline=monotonic() + 35)
@@ -151,7 +182,7 @@ def answer_question(message, *, context=None, selection=None, history=None, camp
             if campus_route(query, context, selection):
                 result = campus_lookup(query, context=context, selection=selection)
                 result.update(sources=[], language=question_language(message))
-                return kazakh_campus(result) if result["language"] == "kk" else result
+                return kazakh_campus(result, message) if result["language"] == "kk" else result
         entries = retrieve(query, provider=provider)
         payload = {"question": message, "resolved_question": query, "history": history,
                    "records": [{"id": entry.pk, "language": entry.language, "category": entry.category,

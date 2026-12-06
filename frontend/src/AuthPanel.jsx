@@ -4,10 +4,13 @@ import SearchPanel from './SearchPanel.jsx';
 import ServicesPanel from './ServicesPanel.jsx';
 import MapPanel from './MapPanel.jsx';
 import ChatPanel from './ChatPanel.jsx';
+import SduPanel from './SduPanel.jsx';
 import LoginForm from './LoginForm.jsx';
 import ProfilePanel from './ProfilePanel.jsx';
 import RegistrationForm from './RegistrationForm.jsx';
 import { ApiError, authRequest, isSession } from './auth.js';
+import AppShell from './AppShell.jsx';
+import VerifyRoleDialog from './VerifyRoleDialog.jsx';
 
 // Pages that only a signed-in person may see. Anyone else is sent to the login page.
 const PROTECTED = ['home', 'profile', 'chat', ...SECTIONS.map((section) => section.hash)];
@@ -31,6 +34,10 @@ export default function AuthPanel({ onView }) {
     return name === 'login' || PROTECTED.includes(name) ? 'login' : 'register';
   });
   const [notice, setNotice] = useState('');
+  const [verificationDismissed, setVerificationDismissed] = useState(false);
+  const profileUpdated = useCallback(data => setState(previous => previous.status === 'authenticated'
+    ? { ...previous, session: { ...previous.session, ...data } }
+    : previous), []);
   // Stable callback keeps session checking attached for this component's lifetime.
   const signedOut = useCallback((message) => {
     setNotice(message);
@@ -75,31 +82,52 @@ export default function AuthPanel({ onView }) {
     view = 'profile';
     const route = routeFromHash(hash);
     if (route === 'profile') {
-      content = <ProfilePanel session={state.session} onSignedOut={signedOut} />;
+      content = <ProfilePanel session={state.session} onSignedOut={signedOut} onProfileUpdated={profileUpdated} />;
     } else if (route === 'home') {
       content = <HomePanel session={state.session} onSignedOut={signedOut} />;
     } else if (route === 'search' || route === 'directory') {
-      content = <SearchPanel hash={hash} onSignedOut={signedOut} />;
+      content = route === 'directory' && !state.session.can_view_directory
+        ? <section className="panel"><h1>Staff Directory</h1><p>Confirm your SDU email to view teachers, their contacts and offices.</p><a className="link-button" href="#profile?section=affiliation">Verify SDU email</a></section>
+        : <SearchPanel hash={hash} onSignedOut={signedOut} />;
     } else if (route === 'map' || route === 'tour') {
       content = <MapPanel hash={hash} onSignedOut={signedOut} />;
+    } else if (route === 'student') {
+      content = <SduPanel onSignedOut={signedOut} />;
     } else if (route === 'services') {
       content = <ServicesPanel hash={hash} onSignedOut={signedOut} />;
     } else if (route === 'chat') {
-      content = <ChatPanel csrfToken={state.session.csrf_token} onSignedOut={signedOut} />;
+      content = <ChatPanel csrfToken={state.session.csrf_token} canViewDirectory={state.session.can_view_directory} onSignedOut={signedOut} />;
     } else {
       const section = SECTIONS.find((item) => item.hash === route);
       content = <SectionPlaceholder title={section.title} />;
     }
-    content = <><nav className="campus-navigation" aria-label="Main navigation">{[['home', 'Home'], ['directory', 'Staff Directory'], ['map', 'Navigator'], ['tour', 'Campus Tour'], ['services', 'Services'], ['chat', 'Chatbot'], ['profile', 'Profile']].map(([key, label]) => <a key={key} href={`#${key}`} aria-current={route === key ? 'page' : undefined}>{label}</a>)}</nav>{content}</>;
+    content = <AppShell route={route} hash={hash} session={state.session} onSignedOut={signedOut}>{content}</AppShell>;
+    if (route !== 'profile' && state.session.suggested_role && state.session.verification_available
+        && !state.session.can_view_directory && !verificationDismissed) {
+      content = <>{content}<VerifyRoleDialog role={state.session.suggested_role} initialEmail={state.session.email}
+        onClose={() => setVerificationDismissed(true)} onSignedOut={signedOut}
+        onVerified={async () => {
+          setVerificationDismissed(true);
+          try {
+            const {response, data} = await authRequest('me');
+            if (response.status === 401) { signedOut('Please sign in again.'); return; }
+            if (response.ok && isSession(data)) profileUpdated(data);
+          } catch { setAttempt(value => value + 1); }
+        }} /></>;
+    }
   } else if (state.status === 'anonymous') {
     view = page;
     content = page === 'login'
       ? <LoginForm notice={notice} onLogin={(session) => {
         setNotice('');
+        setVerificationDismissed(false);
         setState({ status: 'authenticated', session });
         window.location.hash = 'home';
       }} />
-      : <RegistrationForm />;
+      : <RegistrationForm onRegistered={() => {
+        setNotice('Your account is ready. Sign in to continue.');
+        setPage('login'); window.location.hash = 'login';
+      }} />;
   } else {
     content = (
       <section className="panel panel-waiting" aria-label="Account status">
@@ -124,5 +152,5 @@ export default function AuthPanel({ onView }) {
   useEffect(() => { if (view) onView(view); }, [onView, view]);
 
 
-  return <div id="authentication" className={state.status === 'authenticated' && ['map', 'tour'].includes(routeFromHash(hash)) ? 'map-layout' : undefined} tabIndex="-1" key={view || state.status}>{content}</div>;
+  return <div id="authentication" className={state.status === 'authenticated' ? 'authenticated-workspace' : undefined} tabIndex="-1" key={view || state.status}>{content}</div>;
 }

@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "core",
     "campus",
     "knowledge",
+    "sdu_portal",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -36,26 +37,31 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "campus.access.CampusAccessMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True,
+TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True, "DIRS": [BASE_DIR / 'templates'],
               "OPTIONS": {"context_processors": ["django.template.context_processors.request", "django.contrib.auth.context_processors.auth", "django.contrib.messages.context_processors.messages"]}}]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": required_env("POSTGRES_DB"),
-        "USER": required_env("POSTGRES_USER"),
-        "PASSWORD": required_env("POSTGRES_PASSWORD"),
-        "HOST": required_env("POSTGRES_HOST"),
-        "PORT": required_env("POSTGRES_PORT"),
-        "OPTIONS": {"connect_timeout": 5},
+if os.environ.get('DATABASE_URL'):
+    from config.database import database_from_url
+    DATABASES = {'default': database_from_url(os.environ['DATABASE_URL'])}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": required_env("POSTGRES_DB"),
+            "USER": required_env("POSTGRES_USER"),
+            "PASSWORD": required_env("POSTGRES_PASSWORD"),
+            "HOST": required_env("POSTGRES_HOST"),
+            "PORT": required_env("POSTGRES_PORT"),
+            "OPTIONS": {"connect_timeout": 5},
+        }
     }
-}
 AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -73,8 +79,9 @@ LANGUAGE_CODE = "en-us"
 TIME_ZONE = "Asia/Almaty"
 USE_I18N = True
 USE_TZ = True
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [BASE_DIR.parent / 'frontend' / 'dist'] if (BASE_DIR.parent / 'frontend' / 'dist').is_dir() else []
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Server-only RAG settings. Never use a VITE_ prefix for credentials.
@@ -94,17 +101,23 @@ def domain_list(name):
 
 
 # Optional. Without any domain, university email verification is hidden and its API refuses requests.
-# A domain in both lists (SDU uses sdu.edu.kz for everyone) proves membership only: the user
-# chooses Student or Staff. A domain in one list also proves which role.
+# On a shared domain, numeric mailboxes identify students and named mailboxes staff.
 UNIVERSITY_STUDENT_DOMAINS = domain_list("UNIVERSITY_STUDENT_DOMAINS")
 UNIVERSITY_STAFF_DOMAINS = domain_list("UNIVERSITY_STAFF_DOMAINS")
 
-EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "").strip() or "django.core.mail.backends.smtp.EmailBackend"
+BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "").strip() or (
+    "accounts.mail_backend.BrevoEmailBackend" if BREVO_API_KEY else "django.core.mail.backends.smtp.EmailBackend"
+)
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "").strip()
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "").strip() or 587)
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "").strip()
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "").strip()
-EMAIL_USE_TLS = (os.environ.get("EMAIL_USE_TLS", "").strip().lower() or "true") in {"1", "true", "yes"}
+EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "").strip().lower() in {"1", "true", "yes"}
+EMAIL_USE_TLS = (os.environ.get("EMAIL_USE_TLS", "").strip().lower()
+                 or ("false" if EMAIL_USE_SSL else "true")) in {"1", "true", "yes"}
+if EMAIL_USE_SSL and EMAIL_USE_TLS:
+    raise ImproperlyConfigured("Choose either EMAIL_USE_SSL or EMAIL_USE_TLS, not both.")
 EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "").strip() or "webmaster@localhost"
 
@@ -120,3 +133,19 @@ LOGGING = {
 # Production must serve private storage through an appropriate media server.
 MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.environ.get("CAMPUS_MEDIA_ROOT", str(BASE_DIR / "media")))
+
+# Optional SDU Platform connection. Never place these values in VITE_ variables.
+SDU_ENABLED = os.environ.get('SDU_ENABLED','').lower() in {'1','true','yes'}
+SDU_PROVIDER_ORIGIN = os.environ.get('SDU_PROVIDER_ORIGIN','https://api-sdu.javazhan.tech').strip()
+SDU_CLIENT_ID = os.environ.get('SDU_CLIENT_ID','').strip()
+SDU_CALLBACK_URL = os.environ.get('SDU_CALLBACK_URL','').strip()
+SDU_FRONTEND_ORIGIN = os.environ.get('SDU_FRONTEND_ORIGIN','http://127.0.0.1:5173').strip()
+SDU_TOKEN_ENCRYPTION_KEY = os.environ.get('SDU_TOKEN_ENCRYPTION_KEY','').strip()
+SDU_STUDENT_DOMAINS = domain_list('SDU_STUDENT_DOMAINS')
+
+# A serverless deployment may persist private, moderated photos in PostgreSQL.
+if os.environ.get('CAMPUS_MEDIA_STORAGE','filesystem') == 'database':
+    STORAGES = {
+        'default': {'BACKEND':'campus.storage.DatabasePhotoStorage'},
+        'staticfiles': {'BACKEND':'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    }

@@ -6,12 +6,14 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.db import DatabaseError
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
+from django.utils import timezone
 
 from .models import CampusPlace, Room
 
 
+@override_settings(UNIVERSITY_STUDENT_DOMAINS=frozenset({"sdu.edu.kz"}), UNIVERSITY_STAFF_DOMAINS=frozenset({"sdu.edu.kz"}))
 class ServiceTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -21,6 +23,11 @@ class ServiceTests(TestCase):
         cls.user = get_user_model().objects.create_user(email="services-test@example.com", password="Service-test-472!")
 
     def setUp(self):
+        self.user.profile_type = self.user.verified_affiliation = "STUDENT"
+        self.user.university_email = "240000001@sdu.edu.kz"
+        self.user.affiliation_verified_at = timezone.now()
+        self.user.affiliation_source = "EMAIL"
+        self.user.save()
         self.client = APIClient()
         self.client.force_login(self.user)
 

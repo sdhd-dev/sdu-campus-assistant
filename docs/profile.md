@@ -3,22 +3,50 @@
 > Since [US-07](verified-roles.md), Student and Staff require email verification;
 > only Visitor can be chosen freely. The API and checklist below note the changes.
 
-Signing in now opens a profile view instead of the previous signed-in panel. It
+Signing in opens Home; Profile is available from the account navigation. It
 shows the account email and offers **Student**, **Staff**, and **Visitor** as
 three native radio cards with a short description of each affiliation. The saved
 value is restored on load, after a refresh, and at the next sign-in. `profile_type`
 already existed on the user model from US-01, so no migration was added. No
 dependencies were added.
 
+## Interface update — 2026-12-05
+
+The signed-in workspace now uses a wide layout over the existing campus photo.
+Desktop has a sidebar; screens up to 900 px use Home/Map/Assistant/More bottom
+navigation. More opens a native modal with every section, keyboard dismissal and
+focus restoration. Account access is through the top-right avatar menu: profile,
+navigation preferences, security and sign-out. Initials come from the account
+email; there is no new avatar-upload field. The sign-out menu refreshes the
+session CSRF token before submitting to the existing logout endpoint.
+
+Profile groups saved navigation preferences, an expandable affiliation editor,
+and existing sign-in/security controls into separate cards. All verification,
+Google, two-step, recovery, save, refresh and logout flows retain the existing API
+contracts. Student/Staff/Visitor values and their permissions are unchanged.
+Account menu links can focus a profile section via `?section=preferences` or
+`?section=security`. Home gives the shared search and teacher/route/chat actions
+priority; saved-role shortcuts remain available below. No schedule data or
+portal connection is claimed without a real integration.
+
+The older implementation notes and counts below describe the original US-04.
+Current UI checks: 32 Vitest tests, 42 browser cases at 360/390/1280 px,
+12 additional cases at 320/768/1024 px, and a separate live Django/PostgreSQL
+scenario with external model calls disabled. These cover responsive navigation,
+keyboard dismissal/focus, profile persistence, account menu sign-out with a
+refreshed CSRF token, existing map/3D/photo flows, directory/Services chat and
+chat-to-route handoff. The frontend production build also passes.
+
 ## API
 
-`profile_type` is the only writable field. The account is always taken from the
+`profile_type` and `directions_preference` are the only writable fields. A PATCH
+may contain either field or both; an empty body is rejected. The account is always taken from the
 session; the request body cannot name another user.
 
 | Endpoint | Behavior |
 | --- | --- |
-| `GET /api/profile/` | 200 with `email`, `profile_type`, `profile_types`, and `csrf_token` for an active authenticated user; otherwise 401 with `{"detail":"Authentication required."}`. |
-| `PATCH /api/profile/` | Requires the CSRF cookie and `X-CSRFToken`. Accepts exactly `{"profile_type": "STUDENT"}`, `"STAFF"`, or `"VISITOR"` and returns the same body as GET. Since US-07, STUDENT/STAFF must match the verified status (400 otherwise). |
+| `GET /api/profile/` | 200 with safe profile/verification fields, `directions_preference`, profile choices and CSRF token; otherwise 401. |
+| `PATCH /api/profile/` | Requires CSRF. Accepts profile_type (STUDENT/STAFF/VISITOR) and/or directions_preference (BRIEF/DETAILED). STUDENT/STAFF must match the verified status (400 otherwise). Returns the same body as GET. |
 
 `profile_types` is the server's list of `{value, label}` options; the page renders
 those and never invents a value. Responses disable caching and contain no password,
@@ -30,15 +58,17 @@ Rejections:
   The submitted value is not echoed back.
 - Any other field — including `is_staff`, `is_superuser`, `is_active`, `groups`,
   `user_permissions`, `email`, `password`, and `id` — returns 400 with
-  `{"non_field_errors":["Only profile_type is accepted."]}`, whether sent alone or
+  `{"non_field_errors":["Only profile_type and directions_preference are accepted."]}`, whether sent alone or
   alongside a valid `profile_type`. Nothing is written.
 - A missing or invalid CSRF token, or an untrusted `Origin`, returns 403 and leaves
   the stored value unchanged.
 - An expired or deactivated session returns 401 for both methods.
 - A database failure returns a generic 503.
 
-The save writes with `save(update_fields=["profile_type"])`, so the `UPDATE`
-touches that column only. **STAFF is an affiliation label, not a permission**: it
+The save writes only the validated preference columns of the session account.
+BRIEF is the default; DETAILED expands route steps, and both retain missing-data
+qualifications. Home priorities differ for Student, Staff and Visitor.
+**STAFF is an affiliation label, not an administrative permission**: it
 never sets `is_staff` or `is_superuser`, adds no group or permission, and grants no
 Django admin access.
 
@@ -116,5 +146,6 @@ engines, screen readers, and deployed HTTPS have not been verified.
    to sign-in. Use DevTools Offline mode while saving; confirm a clear error.
 8. Check the layout at a narrow width and with **Reduce motion** enabled.
 
-Avatars, uploads, dashboards, and additional profile fields remain out of scope.
+Avatar uploads and additional profile fields remain out of scope. The later
+workspace redesign adds email initials and a task-focused Home, as described above.
 This is a first working version, not a production-ready release.

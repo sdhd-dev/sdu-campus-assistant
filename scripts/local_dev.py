@@ -152,7 +152,7 @@ def main():
     if args.action == 'setup':
         run([sys.executable, 'backend/manage.py', 'migrate', '--noinput'])
         if args.seed_campus:
-            for name in ('seed_campus', 'seed_campus_places', 'seed_campus_services', 'seed_3d_rooms', 'import_teachers'):
+            for name in ('seed_campus', 'seed_campus_places', 'seed_campus_services', 'seed_3d_rooms', 'import_pm_db'):
                 run([sys.executable, 'backend/manage.py', name])
         print('Setup complete. Start Backend and Frontend in separate PowerShell terminals.')
     else:

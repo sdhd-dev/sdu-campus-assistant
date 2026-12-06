@@ -126,7 +126,7 @@ class UniversityEmailTests(UniversityEmailBase):
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(response.json()["detail"], "Enter your SDU student or staff email address.")
         for payload in (
-            {"email": STUDENT_EMAIL}, {}, {"email": STUDENT_EMAIL, "role": "VISITOR"},
+            {}, {"email": STUDENT_EMAIL, "role": "VISITOR"},
             {"email": STUDENT_EMAIL, "role": "student"}, {"email": STUDENT_EMAIL, "role": "STUDENT", "x": 1},
         ):
             with self.subTest(payload=payload):
@@ -338,25 +338,25 @@ class UniversityEmailTests(UniversityEmailBase):
     UNIVERSITY_STAFF_DOMAINS=frozenset({"sdu.edu.kz"}),
 )
 class SharedUniversityDomainTests(UniversityEmailBase):
-    """One domain for everyone, as at SDU: the code proves the address, the user picks the role."""
+    """One domain for everyone, as at SDU: the mailbox determines the role and the code proves ownership."""
 
-    def test_either_role_can_be_verified_with_the_same_domain(self):
-        for role in ("STUDENT", "STAFF"):
+    def test_mailbox_determines_the_verified_role_on_the_same_domain(self):
+        for role, email in (("STUDENT", "240000001@sdu.edu.kz"), ("STAFF", STAFF_EMAIL)):
             with self.subTest(role=role):
                 self.now += timedelta(seconds=61)
-                response = self.start(STAFF_EMAIL, role=role)
+                response = self.start(email, role=role)
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json()["pending_role"], role)
                 body = self.confirm(self.last_code()).json()
                 self.assertEqual((body["verified_affiliation"], body["profile_type"]), (role, role))
                 self.assertIsNone(body["pending_role"])
 
-    def test_the_role_granted_is_the_one_requested_with_the_latest_code(self):
+    def test_a_mismatched_role_cannot_replace_a_valid_pending_code(self):
         self.start(STAFF_EMAIL, role="STAFF")
         self.now += timedelta(seconds=61)
-        self.start(STAFF_EMAIL, role="STUDENT")
+        self.assertEqual(self.start(STAFF_EMAIL, role="STUDENT").status_code, 400)
         body = self.confirm(self.last_code()).json()
-        self.assertEqual(body["verified_affiliation"], "STUDENT")
+        self.assertEqual(body["verified_affiliation"], "STAFF")
 
     def test_a_code_without_a_requested_role_is_refused(self):
         self.start(STAFF_EMAIL, role="STAFF")

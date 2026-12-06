@@ -1,0 +1,1640 @@
+{
+  "sha256": "c67822d5e0087c0878517dc9b3aea9d0f5f33f81476ead55b1eb285781417db7",
+  "legacy_matches": [
+    {
+      "legacy_key": "photo-list-v1:G-206:1",
+      "legacy_name": "Gasanov Nuri",
+      "sheet": "Блок G",
+      "row": 44,
+      "name": "Gasanov Nuri",
+      "room": "G206"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-206:2",
+      "legacy_name": "Gahwar Bhatti",
+      "sheet": "Блок G",
+      "row": 45,
+      "name": "Gahwar Bhatti",
+      "room": "G206"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-206:3",
+      "legacy_name": "Nurumov Bakhtiyar",
+      "sheet": "Блок G",
+      "row": 46,
+      "name": "Nurumov Bakhtiyar",
+      "room": "G206"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-206:4",
+      "legacy_name": "Seitzhapparuly Mukhametzhan",
+      "sheet": "Блок G",
+      "row": 47,
+      "name": "Mukhametzhan Seitzhapparuly",
+      "room": "G206"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-206:5",
+      "legacy_name": "Almaz Abdullakh",
+      "sheet": "Блок G",
+      "row": 48,
+      "name": "Abdullah Almas",
+      "room": "G206"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-207:1",
+      "legacy_name": "Eradilova Banu",
+      "sheet": "Блок G",
+      "row": 49,
+      "name": "Eradiova Banu",
+      "room": "G207"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-210:1",
+      "legacy_name": "Raj Kumar",
+      "sheet": "Блок G",
+      "row": 52,
+      "name": "Dr Raj Kumar",
+      "room": "G210"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-211:1",
+      "legacy_name": "Mumtazali Memon",
+      "sheet": "Блок G",
+      "row": 53,
+      "name": "Dr Mumtazali Memon",
+      "room": "G211"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-306:1",
+      "legacy_name": "Akim Fariza",
+      "sheet": "Блок G",
+      "row": 55,
+      "name": "Akim Fariza",
+      "room": "G306"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-306:2",
+      "legacy_name": "Nurlybekova Gaukhar",
+      "sheet": "Блок G",
+      "row": 56,
+      "name": "Nurlybekova Gaukhar",
+      "room": "G306"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-306:3",
+      "legacy_name": "Qaswa-Binte-Firdous Wani",
+      "sheet": "Блок G",
+      "row": 57,
+      "name": "Qaswa binte firdous WANI",
+      "room": "G306"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-306:4",
+      "legacy_name": "Akhmetzhanova Bakyt",
+      "sheet": "Блок G",
+      "row": 58,
+      "name": "Bakyt Akhmetzhanova",
+      "room": "G306"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-307:1",
+      "legacy_name": "Tulegenova Roza",
+      "sheet": "Блок G",
+      "row": 59,
+      "name": "Roza Tulegenova",
+      "room": "G307"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-307:2",
+      "legacy_name": "Orazalina Roza",
+      "sheet": "Блок G",
+      "row": 60,
+      "name": "Roza Orazalina",
+      "room": "G307"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-307:3",
+      "legacy_name": "Kenzhegara Madina",
+      "sheet": "Блок G",
+      "row": 61,
+      "name": "Madina Kenzhegaranova",
+      "room": "G307"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-308:1",
+      "legacy_name": "Mukashev Nurzhan",
+      "sheet": "Блок G",
+      "row": 62,
+      "name": "Nurzhan Mukashev",
+      "room": "G308"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-308:2",
+      "legacy_name": "Kerimzhanuly Qaster",
+      "sheet": "Блок G",
+      "row": 63,
+      "name": "Kerimzhanuly Kaster",
+      "room": "G308"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-308:3",
+      "legacy_name": "Kuanyshev Erbolat",
+      "sheet": "Блок G",
+      "row": 64,
+      "name": "Kuanyshev Erbolat",
+      "room": "G308"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-309:1",
+      "legacy_name": "Omirzaqova Altynay",
+      "sheet": "Блок G",
+      "row": 65,
+      "name": "Altynay Omirzakova",
+      "room": "G309"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-309:2",
+      "legacy_name": "Moldabekova Symbat",
+      "sheet": "Блок G",
+      "row": 66,
+      "name": "Symbat Moldabekova",
+      "room": "G309"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-309:3",
+      "legacy_name": "Alipbay Gaukhar",
+      "sheet": "Блок G",
+      "row": 67,
+      "name": "Alshybay Gaukhar",
+      "room": "G309"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-310:1",
+      "legacy_name": "Ryspay Akmaral",
+      "sheet": "Блок G",
+      "row": 68,
+      "name": "Ryspay Akmaral",
+      "room": "G310"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-310:2",
+      "legacy_name": "Saburova Aziza",
+      "sheet": "Блок G",
+      "row": 69,
+      "name": "Saburova Aziza",
+      "room": "G310"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-310:3",
+      "legacy_name": "Aytbenbetova Tolkyn",
+      "sheet": "Блок G",
+      "row": 70,
+      "name": "Aytbenbetova Tolkyn",
+      "room": "G310"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-311:1",
+      "legacy_name": "Karimov Rustem",
+      "sheet": "Блок G",
+      "row": 71,
+      "name": "Rustem Karimov",
+      "room": "G311"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-311:2",
+      "legacy_name": "Tursyn Abylay",
+      "sheet": "Блок G",
+      "row": 72,
+      "name": "Abylay Tursyn",
+      "room": "G311"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-311:3",
+      "legacy_name": "Izbasar Mukhtarkhan",
+      "sheet": "Блок G",
+      "row": 73,
+      "name": "Izbasar Mukhtarkhan",
+      "room": "G311"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-311:4",
+      "legacy_name": "Kobadilov Bauyrzhan",
+      "sheet": "Блок G",
+      "row": 74,
+      "name": "Kobadylov Bauyrzhan",
+      "room": "G311"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-312:1",
+      "legacy_name": "Arzanbekova Gulnura",
+      "sheet": "Блок G",
+      "row": 75,
+      "name": "Gulnura Arzanbekova",
+      "room": "G312"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-312:2",
+      "legacy_name": "Maldibay Balziya",
+      "sheet": "Блок G",
+      "row": 76,
+      "name": "Maldybay Balziya",
+      "room": "G312"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-312:3",
+      "legacy_name": "Orynbekova Aruzhan",
+      "sheet": "Блок G",
+      "row": 77,
+      "name": "Orynbekova Aruzhan",
+      "room": "G312"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-312:4",
+      "legacy_name": "Uristembek Aruzhan",
+      "sheet": "Блок G",
+      "row": 78,
+      "name": "Uristembek Aruzhan",
+      "room": "G312"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-313:1",
+      "legacy_name": "Abdrazakova Aynur",
+      "sheet": "Блок G",
+      "row": 79,
+      "name": "Ainur Abdrazakova",
+      "room": "G313"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-313:2",
+      "legacy_name": "Aykerim Alimzhanova",
+      "sheet": "Блок G",
+      "row": 80,
+      "name": "Aykerim Alimzhanova",
+      "room": "G313"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-314:1",
+      "legacy_name": "Tatibekov Bolat",
+      "sheet": "Блок G",
+      "row": 81,
+      "name": "Bolat L. Tatibekov",
+      "room": "G314"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-315:1",
+      "legacy_name": "Ismailov Akhliddin",
+      "sheet": "Блок G",
+      "row": 82,
+      "name": "Ismailov Akhliddin",
+      "room": "G315"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-315:2",
+      "legacy_name": "Edgenov Bauyrzhan",
+      "sheet": "Блок G",
+      "row": 83,
+      "name": "Bauyrzhan Yedgenov",
+      "room": "G315"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-316:1",
+      "legacy_name": "Lulu Silas Olan'g",
+      "sheet": "Блок G",
+      "row": 84,
+      "name": "Lulu Silas Olan’g",
+      "room": "G316"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-316:2",
+      "legacy_name": "Kuralbaeva Karlygash",
+      "sheet": "Блок G",
+      "row": 85,
+      "name": "Kuralbaeva Karlygash",
+      "room": "G316"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-317:1",
+      "legacy_name": "Esenrkepova Madina",
+      "sheet": "Блок G",
+      "row": 86,
+      "name": "Esirkepova Madina",
+      "room": "G317"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-407:1",
+      "legacy_name": "Zhumash Esimkhan",
+      "sheet": "Блок G",
+      "row": 88,
+      "name": "Zhumash Esimkhan",
+      "room": "G407"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-407:2",
+      "legacy_name": "Khamzabek Takhaui",
+      "sheet": "Блок G",
+      "row": 89,
+      "name": "Takhaui Kamzabek",
+      "room": "G407"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-407:3",
+      "legacy_name": "Orynbasarov Darkhan",
+      "sheet": "Блок G",
+      "row": 90,
+      "name": "Darkhan Orynbassarov",
+      "room": "G407"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-407:4",
+      "legacy_name": "Imachkov Ilyas",
+      "sheet": "Блок G",
+      "row": 91,
+      "name": "Ilyas Imachikov",
+      "room": "G407"
+    },
+    {
+      "legacy_key": "photo-list-v1:G-214:1",
+      "legacy_name": "Tulepbaev Erbolat",
+      "sheet": "Блок G",
+      "row": 54,
+      "name": "Erbolat Tulepbayev",
+      "room": "G214"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-206:1",
+      "legacy_name": "Zhienbaev Sultan",
+      "sheet": "Блок D",
+      "row": 12,
+      "name": "Zhienbaev Sultan",
+      "room": "D206"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-206:2",
+      "legacy_name": "Kereybaev Galymbek",
+      "sheet": "Блок D",
+      "row": 13,
+      "name": "Kereybaev Galymbek",
+      "room": "D206"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-206:3",
+      "legacy_name": "Gizzat Ayan",
+      "sheet": "Блок D",
+      "row": 14,
+      "name": "Gizzat Ayan",
+      "room": "D206"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-206:4",
+      "legacy_name": "Zhanybek Amir",
+      "sheet": "Блок D",
+      "row": 15,
+      "name": "Zhanybek Amir",
+      "room": "D206"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-206:5",
+      "legacy_name": "Zhanaykhan Mustafa",
+      "sheet": "Блок D",
+      "row": 16,
+      "name": "Zhanaykhan Mustafa",
+      "room": "D206"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-207:1",
+      "legacy_name": "Golunov Sergey",
+      "sheet": "Блок D",
+      "row": 17,
+      "name": "Golunov Sergey",
+      "room": "D207"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-207:2",
+      "legacy_name": "Zhusipbek F.",
+      "sheet": "Блок D",
+      "row": 18,
+      "name": "Zhusipbek F.",
+      "room": "D207"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-207:3",
+      "legacy_name": "Bashlaga Salaev",
+      "sheet": "Блок D",
+      "row": 19,
+      "name": "Bapshaga Salaev",
+      "room": "D207"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-210:1",
+      "legacy_name": "Nazhimov Abay",
+      "sheet": "Блок D",
+      "row": 22,
+      "name": "Abay Nazhimov",
+      "room": "D210"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-212:1",
+      "legacy_name": "Sabdenaliev Berik",
+      "sheet": "Блок D",
+      "row": 24,
+      "name": "Berik Sabdenaliyev",
+      "room": "D212"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-213/2:1",
+      "legacy_name": "Ongarova Zharqynay",
+      "sheet": "Блок D",
+      "row": 25,
+      "name": "Ongarova Zharkynay",
+      "room": "D213/2"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-213/1:1",
+      "legacy_name": "Srazhdinova Aynura",
+      "sheet": "Блок D",
+      "row": 26,
+      "name": "Srazhdinova Aynura",
+      "room": "D213/1"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-213/1:2",
+      "legacy_name": "Kuatova Indira",
+      "sheet": "Блок D",
+      "row": 27,
+      "name": "Kuatova Indira",
+      "room": "D213/1"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-213/1:3",
+      "legacy_name": "Ataeva Gulnaz",
+      "sheet": "Блок D",
+      "row": 28,
+      "name": "Ataeva Gulnaz",
+      "room": "D213/1"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-213/1:4",
+      "legacy_name": "Abasya Galiya",
+      "sheet": "Блок D",
+      "row": 29,
+      "name": "Abaeva Galiya",
+      "room": "D213/1"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-213/1:5",
+      "legacy_name": "Almuratova Bakhytzhamal",
+      "sheet": "Блок D",
+      "row": 30,
+      "name": "Almuratova Bakhytzhamal",
+      "room": "D213/1"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-213:1",
+      "legacy_name": "Melsova Aydana",
+      "sheet": "Блок D",
+      "row": 31,
+      "name": "Meisova Aydana",
+      "room": "D213"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-306:1",
+      "legacy_name": "Nuridenova Ayzada",
+      "sheet": "Блок D",
+      "row": 32,
+      "name": "Aizada Nuriddenova",
+      "room": "D306"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-306:2",
+      "legacy_name": "Kopbaeva Ayzhan",
+      "sheet": "Блок D",
+      "row": 33,
+      "name": "Aizhan Kopbayeva",
+      "room": "D306"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-306:3",
+      "legacy_name": "Aymuratqyzy Suyrik",
+      "sheet": "Блок D",
+      "row": 34,
+      "name": "Aymuratkyzy Suyrik",
+      "room": "D306"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-306:4",
+      "legacy_name": "Aybasova Aygerim",
+      "sheet": "Блок D",
+      "row": 35,
+      "name": "Aybasova Aygerim",
+      "room": "D306"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-307:1",
+      "legacy_name": "Estemirov Marat",
+      "sheet": "Блок D",
+      "row": 36,
+      "name": "Estemirov Marat",
+      "room": "D307"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-307:2",
+      "legacy_name": "Uralbaev Samat",
+      "sheet": "Блок D",
+      "row": 37,
+      "name": "Uralbaev Samat",
+      "room": "D307"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-307:3",
+      "legacy_name": "Erkimbay Askhat",
+      "sheet": "Блок D",
+      "row": 38,
+      "name": "Askhat Yerkimbay",
+      "room": "D307"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-308:1",
+      "legacy_name": "Kats Esengul",
+      "sheet": "Блок D",
+      "row": 39,
+      "name": "Yessengul Kap",
+      "room": "D308"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-308:2",
+      "legacy_name": "Serim Ghayni",
+      "sheet": "Блок D",
+      "row": 40,
+      "name": "Serim Gayni",
+      "room": "D308"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-308:3",
+      "legacy_name": "Abilova Maygul",
+      "sheet": "Блок D",
+      "row": 41,
+      "name": "Abilova Maygul",
+      "room": "D308"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-309:1",
+      "legacy_name": "Isakulov Ergali",
+      "sheet": "Блок D",
+      "row": 42,
+      "name": "Isakulov Ergali",
+      "room": "D309"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-309:2",
+      "legacy_name": "Abdramanov Erzhan",
+      "sheet": "Блок D",
+      "row": 43,
+      "name": "Abramanov Erzhan",
+      "room": "D309"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-309:3",
+      "legacy_name": "Nurtan Azamat",
+      "sheet": "Блок D",
+      "row": 44,
+      "name": "Nurtan Azamat",
+      "room": "D309"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-310:1",
+      "legacy_name": "Alimov Elnur",
+      "sheet": "Блок D",
+      "row": 45,
+      "name": "Alimova Elnur",
+      "room": "D310"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-310:2",
+      "legacy_name": "Oserbay Aydana",
+      "sheet": "Блок D",
+      "row": 46,
+      "name": "Feserbay Aydana",
+      "room": "D310"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-310:3",
+      "legacy_name": "Karymsakova Katira",
+      "sheet": "Блок D",
+      "row": 47,
+      "name": "Katira Karymsakova",
+      "room": "D310"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-311:1",
+      "legacy_name": "Isemberdieva Asiya",
+      "sheet": "Блок D",
+      "row": 48,
+      "name": "Isemberdieva Asiya",
+      "room": "D311"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-311:2",
+      "legacy_name": "Aipshina Aliya",
+      "sheet": "Блок D",
+      "row": 49,
+      "name": "Ashipina Aliya",
+      "room": "D311"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-311:3",
+      "legacy_name": "Malikova Aygul",
+      "sheet": "Блок D",
+      "row": 50,
+      "name": "Malikova Aygul",
+      "room": "D311"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-312:1",
+      "legacy_name": "Timuruly Adilkhan",
+      "sheet": "Блок D",
+      "row": 51,
+      "name": "Timuruly Adilkhan",
+      "room": "D312"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-313:1",
+      "legacy_name": "Satyshtyk Baubek",
+      "sheet": "Блок D",
+      "row": 52,
+      "name": "Satynyk Baubek",
+      "room": "D313"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-313:2",
+      "legacy_name": "Abylay Akay",
+      "sheet": "Блок D",
+      "row": 53,
+      "name": "Abylay Akay",
+      "room": "D313"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-314:1",
+      "legacy_name": "Tursunova Balzhan",
+      "sheet": "Блок D",
+      "row": 54,
+      "name": "Tursunova Balzhan",
+      "room": "D314"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-314:2",
+      "legacy_name": "Sabirova Zhanel",
+      "sheet": "Блок D",
+      "row": 55,
+      "name": "Sabirova Zhanel",
+      "room": "D314"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-315:1",
+      "legacy_name": "Korzhinbaeva Ardak",
+      "sheet": "Блок D",
+      "row": 56,
+      "name": "Ardak Korzhinbayeva",
+      "room": "D315"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-315:2",
+      "legacy_name": "Amangeldi Bibizhamal",
+      "sheet": "Блок D",
+      "row": 57,
+      "name": "Bibizhamal Amangeldi",
+      "room": "D315"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-316:1",
+      "legacy_name": "Ghumyrzaq Aqmaral",
+      "sheet": "Блок D",
+      "row": 58,
+      "name": "Gumyrzak Akmaral",
+      "room": "D316"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-317:1",
+      "legacy_name": "Azimbekova Aygerim",
+      "sheet": "Блок D",
+      "row": 59,
+      "name": "Aigerim Azimbekova",
+      "room": "D317"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-407:1",
+      "legacy_name": "Seytmambet Aruzhan",
+      "sheet": "Блок D",
+      "row": 60,
+      "name": "Seytmambet Aruzhan",
+      "room": "D407"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-407:2",
+      "legacy_name": "Shaukhan Danagul",
+      "sheet": "Блок D",
+      "row": 61,
+      "name": "Shukhan Danagul",
+      "room": "D407"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-407:3",
+      "legacy_name": "Asel Mergenova",
+      "sheet": "Блок D",
+      "row": 62,
+      "name": "Asel Mergenova",
+      "room": "D407"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-407:4",
+      "legacy_name": "Asel Omirserik",
+      "sheet": "Блок D",
+      "row": 63,
+      "name": "Asel Omirserik",
+      "room": "D407"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-405:1",
+      "legacy_name": "Karim Diana",
+      "sheet": "Блок D",
+      "row": 65,
+      "name": "Karim Diana",
+      "room": "D405"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-405:2",
+      "legacy_name": "Ordagulova Diana",
+      "sheet": "Блок D",
+      "row": 66,
+      "name": "Ordagulova Diana",
+      "room": "D405"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-404:1",
+      "legacy_name": "Kasenova Aygul",
+      "sheet": "Блок D",
+      "row": 67,
+      "name": "Aigul Kassenova",
+      "room": "D404"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-404:2",
+      "legacy_name": "Elshibaeva Kulmash",
+      "sheet": "Блок D",
+      "row": 68,
+      "name": "Elshibaeva Kulmash",
+      "room": "D404"
+    },
+    {
+      "legacy_key": "photo-list-v1:D-401:1",
+      "legacy_name": "Sultankadirov Islam",
+      "sheet": "Блок D",
+      "row": 70,
+      "name": "Sultanakhmetov Islam",
+      "room": "D401"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-206:1",
+      "legacy_name": "Arailym Serikbay",
+      "sheet": "Блок F",
+      "row": 2,
+      "name": "Arailym Serikbay",
+      "room": "F206"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-206:2",
+      "legacy_name": "Aliya Askarova",
+      "sheet": "Блок F",
+      "row": 3,
+      "name": "Aliya Askarova",
+      "room": "F206"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-206:3",
+      "legacy_name": "Amina Shaikym",
+      "sheet": "Блок F",
+      "row": 4,
+      "name": "Amina Shaikym",
+      "room": "F206"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-206:4",
+      "legacy_name": "Dina Kengesbay",
+      "sheet": "Блок F",
+      "row": 5,
+      "name": "Dina Kengesbay",
+      "room": "F206"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-206:5",
+      "legacy_name": "Zhaniya Medeuova",
+      "sheet": "Блок F",
+      "row": 6,
+      "name": "Zhaniya Medeuova",
+      "room": "F206"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-206:6",
+      "legacy_name": "Akerke Alseitova",
+      "sheet": "Блок F",
+      "row": 7,
+      "name": "Akerke Alseitova",
+      "room": "F206"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-207:1",
+      "legacy_name": "Lyazzat Aytmayeva",
+      "sheet": "Блок F",
+      "row": 8,
+      "name": "Lyazzat Atymtayeva",
+      "room": "F207"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-207:2",
+      "legacy_name": "Gulfarida Tulemissova",
+      "sheet": "Блок F",
+      "row": 9,
+      "name": "Gulfarida Tulemisova",
+      "room": "F207"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/3:1",
+      "legacy_name": "Ramis Akhmedov",
+      "sheet": "Блок F",
+      "row": 14,
+      "name": "Ramis Akhmedov",
+      "room": "F213/3"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/2:1",
+      "legacy_name": "Dinara Yermekbayeva",
+      "sheet": "Блок F",
+      "row": 15,
+      "name": "Dinara Yermekbayeva",
+      "room": "F213/2"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/2:2",
+      "legacy_name": "Saltanat Suleimenova",
+      "sheet": "Блок F",
+      "row": 16,
+      "name": "Saltanat Suleimenova",
+      "room": "F213/2"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/2:3",
+      "legacy_name": "Aida Kairoldanova",
+      "sheet": "Блок F",
+      "row": 17,
+      "name": "Aida Kairoldanova",
+      "room": "F213/2"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/2:4",
+      "legacy_name": "Altynay Mukhametdiyarova",
+      "sheet": "Блок F",
+      "row": 18,
+      "name": "Altynay Mukhamodiyarova",
+      "room": "F213/2"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/2:5",
+      "legacy_name": "Aidana Manap",
+      "sheet": "Блок F",
+      "row": 19,
+      "name": "Aidana Manap",
+      "room": "F213/2"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/2:6",
+      "legacy_name": "Lazzat Saiyn",
+      "sheet": "Блок F",
+      "row": 20,
+      "name": "Lazzat Saiyn",
+      "room": "F213/2"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213/1:1",
+      "legacy_name": "Askhat Aitimov",
+      "sheet": "Блок F",
+      "row": 21,
+      "name": "Askhat Altimov",
+      "room": "F213/1"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-213:1",
+      "legacy_name": "Aidana Igibay",
+      "sheet": "Блок F",
+      "row": 22,
+      "name": "Aidana Igibay",
+      "room": "F213"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-306:1",
+      "legacy_name": "Danaz Suleimenova",
+      "sheet": "Блок F",
+      "row": 23,
+      "name": "Dilnaz Suleimenova",
+      "room": "F306"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-306:2",
+      "legacy_name": "Ingkar Baidaly",
+      "sheet": "Блок F",
+      "row": 24,
+      "name": "Ingkar Baidaly",
+      "room": "F306"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-306:3",
+      "legacy_name": "Narikbayeva Aruzhan",
+      "sheet": "Блок F",
+      "row": 25,
+      "name": "Narikbayeva Aruzhan",
+      "room": "F306"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-306:4",
+      "legacy_name": "Aziza Yussupova",
+      "sheet": "Блок F",
+      "row": 26,
+      "name": "Aziza Yussupova",
+      "room": "F306"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-306:5",
+      "legacy_name": "Meruyert Seitkan",
+      "sheet": "Блок F",
+      "row": 27,
+      "name": "Meruyert Seitkan",
+      "room": "F306"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-307:1",
+      "legacy_name": "Aleksei Kavokin",
+      "sheet": "Блок F",
+      "row": 28,
+      "name": "Aleksei Kavokin",
+      "room": "F307"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-307:2",
+      "legacy_name": "Sufyan Mustafa",
+      "sheet": "Блок F",
+      "row": 29,
+      "name": "Sufyan Mustafa",
+      "room": "F307"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-308:1",
+      "legacy_name": "Askar Jumadildayev",
+      "sheet": "Блок F",
+      "row": 30,
+      "name": "Askar Jumadildayev",
+      "room": "F308"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-308:2",
+      "legacy_name": "Bekzat Zhakhayev",
+      "sheet": "Блок F",
+      "row": 31,
+      "name": "Bekzat Zhakhayev",
+      "room": "F308"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-308:3",
+      "legacy_name": "Alikhan Ryskeldin",
+      "sheet": "Блок F",
+      "row": 32,
+      "name": "Alikhan Ryskeldin",
+      "room": "F308"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-309:1",
+      "legacy_name": "Larissa Bazartbayeva",
+      "sheet": "Блок F",
+      "row": 33,
+      "name": "Larissa Bazarbayeva",
+      "room": "F309"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-309:2",
+      "legacy_name": "Aiman Shakulikova",
+      "sheet": "Блок F",
+      "row": 34,
+      "name": "Aiman Shakulikova",
+      "room": "F309"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-309:3",
+      "legacy_name": "Aziza Aipenova",
+      "sheet": "Блок F",
+      "row": 35,
+      "name": "Aziza Aipenova",
+      "room": "F309"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-310:1",
+      "legacy_name": "Dina Bakranova",
+      "sheet": "Блок F",
+      "row": 36,
+      "name": "Dina Bakranova",
+      "room": "F310"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-310:2",
+      "legacy_name": "Binara Imankulova",
+      "sheet": "Блок F",
+      "row": 37,
+      "name": "Binara Imankulova",
+      "room": "F310"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-310:3",
+      "legacy_name": "Bakhyt Atizhanova",
+      "sheet": "Блок F",
+      "row": 38,
+      "name": "Bakhyt Atizhanova",
+      "room": "F310"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-311:1",
+      "legacy_name": "Kamila Orynbekova",
+      "sheet": "Блок F",
+      "row": 39,
+      "name": "Kamila Orynbekova",
+      "room": "F311"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-311:2",
+      "legacy_name": "Madina Kalaman",
+      "sheet": "Блок F",
+      "row": 40,
+      "name": "Madina Kalaman",
+      "room": "F311"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-311:3",
+      "legacy_name": "Gulsim Rysbayeva",
+      "sheet": "Блок F",
+      "row": 41,
+      "name": "Gulsim Rysbayeva",
+      "room": "F311"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-312:1",
+      "legacy_name": "Bayan Bekbolat",
+      "sheet": "Блок F",
+      "row": 42,
+      "name": "Bayan Bekbolat",
+      "room": "F312"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-312:2",
+      "legacy_name": "Nurbek Kakharman",
+      "sheet": "Блок F",
+      "row": 43,
+      "name": "Nurbek Kakhraman",
+      "room": "F312"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-312:3",
+      "legacy_name": "Amine Sbai",
+      "sheet": "Блок F",
+      "row": 44,
+      "name": "Amine Sbai",
+      "room": "F312"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-312:4",
+      "legacy_name": "Dauren Aynzbayev",
+      "sheet": "Блок F",
+      "row": 45,
+      "name": "Dauren Ayazbayev",
+      "room": "F312"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-312:5",
+      "legacy_name": "Meiram Akhymbek",
+      "sheet": "Блок F",
+      "row": 46,
+      "name": "Meiram Akhymbek",
+      "room": "F312"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-313:1",
+      "legacy_name": "Ualikhan Sadyk",
+      "sheet": "Блок F",
+      "row": 47,
+      "name": "Ualikhan Sadyk",
+      "room": "F313"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-314:1",
+      "legacy_name": "Kuralai Apseit",
+      "sheet": "Блок F",
+      "row": 48,
+      "name": "Kuralai Apseit",
+      "room": "F314"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-314:2",
+      "legacy_name": "Khurshida Patullayeva",
+      "sheet": "Блок F",
+      "row": 49,
+      "name": "Khurshida Patullayeva",
+      "room": "F314"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-315:1",
+      "legacy_name": "Duman Telman",
+      "sheet": "Блок F",
+      "row": 50,
+      "name": "Duman Telman",
+      "room": "F315"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-316:1",
+      "legacy_name": "Aysuluym Parmash",
+      "sheet": "Блок F",
+      "row": 51,
+      "name": "Ayaulym Parmash",
+      "room": "F316"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-316:2",
+      "legacy_name": "Nuray Duletkhan",
+      "sheet": "Блок F",
+      "row": 52,
+      "name": "Nuray Dulebkhan",
+      "room": "F316"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-317:1",
+      "legacy_name": "Maksat Galiyev",
+      "sheet": "Блок F",
+      "row": 53,
+      "name": "Maksat Galiyev",
+      "room": "F317"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-402:1",
+      "legacy_name": "Nurlan Yerkinbayev",
+      "sheet": "Блок F",
+      "row": 55,
+      "name": "Nurlan Yerkinbayev",
+      "room": "F402"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-402:2",
+      "legacy_name": "Zhasdauren Duisebekov",
+      "sheet": "Блок F",
+      "row": 56,
+      "name": "Zhasdauren Duisebekov",
+      "room": "F402"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-402:3",
+      "legacy_name": "Nurbol Sairambay",
+      "sheet": "Блок F",
+      "row": 57,
+      "name": "Nurbol Sairambay",
+      "room": "F402"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-403:1",
+      "legacy_name": "Gaukhar Arepova",
+      "sheet": "Блок F",
+      "row": 58,
+      "name": "Gaukhar Arepova",
+      "room": "F403"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-403:2",
+      "legacy_name": "Nargiza Tazabekova",
+      "sheet": "Блок F",
+      "row": 59,
+      "name": "Nargiza Tazabekova",
+      "room": "F403"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-403:3",
+      "legacy_name": "Assem Kaliyeva",
+      "sheet": "Блок F",
+      "row": 60,
+      "name": "Assem Kaliyeva",
+      "room": "F403"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-404:1",
+      "legacy_name": "Mukhtar Ismagulov",
+      "sheet": "Блок F",
+      "row": 61,
+      "name": "Mukhtar Ismagulov",
+      "room": "F404"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-404:2",
+      "legacy_name": "Alexandr Ivanov",
+      "sheet": "Блок F",
+      "row": 62,
+      "name": "Alexandr Ivanov",
+      "room": "F404"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-405:1",
+      "legacy_name": "Dana Utebayeva",
+      "sheet": "Блок F",
+      "row": 63,
+      "name": "Dana Utebayeva",
+      "room": "F405"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-405:2",
+      "legacy_name": "Meruyert Baimukhambetova",
+      "sheet": "Блок F",
+      "row": 64,
+      "name": "Meruyert Baimukhambetova",
+      "room": "F405"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-405:3",
+      "legacy_name": "Madina Sarybay",
+      "sheet": "Блок F",
+      "row": 65,
+      "name": "Madina Sarybay",
+      "room": "F405"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-406:1",
+      "legacy_name": "Kazhymurat Berikbayev",
+      "sheet": "Блок F",
+      "row": 66,
+      "name": "Kazhymurat Berikbayev",
+      "room": "F406"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-406:2",
+      "legacy_name": "Makhambet Yerzhan",
+      "sheet": "Блок F",
+      "row": 67,
+      "name": "Makhambet Yerzhan",
+      "room": "F406"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-406:3",
+      "legacy_name": "Nur Amantay",
+      "sheet": "Блок F",
+      "row": 68,
+      "name": "Nur Amantay",
+      "room": "F406"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-407:1",
+      "legacy_name": "Ulykbek Amir",
+      "sheet": "Блок F",
+      "row": 69,
+      "name": "Ilybek Amir",
+      "room": "F407"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-407:2",
+      "legacy_name": "Nauryzbay Sapargali",
+      "sheet": "Блок F",
+      "row": 70,
+      "name": "Nauryzbay Sapargali",
+      "room": "F407"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-407:3",
+      "legacy_name": "Yerkin Shaimerdenov",
+      "sheet": "Блок F",
+      "row": 71,
+      "name": "Yerkin Shaimerdenov",
+      "room": "F407"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-407:4",
+      "legacy_name": "Kuanyshbek Mamay",
+      "sheet": "Блок F",
+      "row": 72,
+      "name": "Kuanyshbek Mamay",
+      "room": "F407"
+    },
+    {
+      "legacy_key": "photo-list-v1:F-407:5",
+      "legacy_name": "Yerbol Palzhanov",
+      "sheet": "Блок F",
+      "row": 73,
+      "name": "Yerbol Palzhanov",
+      "room": "F407"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-204:1",
+      "legacy_name": "Farikha Nauruzbayeva",
+      "sheet": "Блок I",
+      "row": 2,
+      "name": "Farikha Nauruzbayeva",
+      "room": "I204"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-204:2",
+      "legacy_name": "Gulnara Saimassay",
+      "sheet": "Блок I",
+      "row": 3,
+      "name": "Gulnara Saimassay",
+      "room": "I204"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-204:3",
+      "legacy_name": "Dana Anarbayeva",
+      "sheet": "Блок I",
+      "row": 4,
+      "name": "Dana Anarbayeva",
+      "room": "I204"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-204:4",
+      "legacy_name": "Aliya Zhunis",
+      "sheet": "Блок I",
+      "row": 5,
+      "name": "Aliya Zhunis",
+      "room": "I204"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-204:5",
+      "legacy_name": "Arunaz Makhabayeva",
+      "sheet": "Блок I",
+      "row": 6,
+      "name": "Arunaz Makhabayeva",
+      "room": "I204"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-205:1",
+      "legacy_name": "Cemil Turan",
+      "sheet": "Блок I",
+      "row": 7,
+      "name": "Cemil Turan",
+      "room": "I205"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-205:2",
+      "legacy_name": "Mohammed Alaa Fadhil",
+      "sheet": "Блок I",
+      "row": 8,
+      "name": "Mohammed Alaa Fadhil",
+      "room": "I205"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-304:1",
+      "legacy_name": "Rakhat Zhardemov",
+      "sheet": "Блок I",
+      "row": 12,
+      "name": "Rakhat Zhardemov",
+      "room": "I304"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-304:2",
+      "legacy_name": "Nurbol Sabiov",
+      "sheet": "Блок I",
+      "row": 13,
+      "name": "Nurbol Sabilov",
+      "room": "I304"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-304:3",
+      "legacy_name": "Yermar Akhmetbek",
+      "sheet": "Блок I",
+      "row": 14,
+      "name": "Yernar Akhmetbek",
+      "room": "I304"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-304:4",
+      "legacy_name": "Maksat Maratov",
+      "sheet": "Блок I",
+      "row": 15,
+      "name": "Maksat Maratov",
+      "room": "I304"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-305:1",
+      "legacy_name": "Zhanibek Mukangali",
+      "sheet": "Блок I",
+      "row": 16,
+      "name": "Zhanibek Mukangali",
+      "room": "I305"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-305:2",
+      "legacy_name": "Batyr Sharimbayev",
+      "sheet": "Блок I",
+      "row": 17,
+      "name": "Batyr Sharimbayev",
+      "room": "I305"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-305:3",
+      "legacy_name": "Abzalbek Ulasbekov",
+      "sheet": "Блок I",
+      "row": 18,
+      "name": "Abzabek Ulasbekov",
+      "room": "I305"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-306:1",
+      "legacy_name": "Aziza Assilkhan",
+      "sheet": "Блок I",
+      "row": 19,
+      "name": "Aziza Assilkhan",
+      "room": "I306"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-306:2",
+      "legacy_name": "Nurzhainar Rassayeva",
+      "sheet": "Блок I",
+      "row": 20,
+      "name": "Nurzhanar Rassayeva",
+      "room": "I306"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-306:3",
+      "legacy_name": "Uldana Atbay",
+      "sheet": "Блок I",
+      "row": 21,
+      "name": "Uldana Alibay",
+      "room": "I306"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-306:4",
+      "legacy_name": "Madina Ostemirova",
+      "sheet": "Блок I",
+      "row": 22,
+      "name": "Madina Ostemirova",
+      "room": "I306"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-306:5",
+      "legacy_name": "Aida Mustafanova",
+      "sheet": "Блок I",
+      "row": 23,
+      "name": "Aida Mustafanova",
+      "room": "I306"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-307:1",
+      "legacy_name": "Akniyet Mussakhan",
+      "sheet": "Блок I",
+      "row": 24,
+      "name": "Akniyet Mussakhan",
+      "room": "I307"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-307:2",
+      "legacy_name": "Nurdaulet Tobakhanov",
+      "sheet": "Блок I",
+      "row": 25,
+      "name": "Nurdaulet Tobakhanov",
+      "room": "I307"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-307:3",
+      "legacy_name": "Nurislam Assan",
+      "sheet": "Блок I",
+      "row": 26,
+      "name": "Nurislam Assan",
+      "room": "I307"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-307:4",
+      "legacy_name": "Adil Akhmetov",
+      "sheet": "Блок I",
+      "row": 27,
+      "name": "Adil Akhmetov",
+      "room": "I307"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-307:5",
+      "legacy_name": "Abdibek Ydyrys",
+      "sheet": "Блок I",
+      "row": 28,
+      "name": "Abdibek Ydyrys",
+      "room": "I307"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-307:6",
+      "legacy_name": "Alikhan Nurtanuly",
+      "sheet": "Блок I",
+      "row": 29,
+      "name": "Alikhan Nurtanuly",
+      "room": "I307"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-308:1",
+      "legacy_name": "Sultan Kirnatov",
+      "sheet": "Блок I",
+      "row": 30,
+      "name": "Sultan Kirnatov",
+      "room": "I308"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-308:2",
+      "legacy_name": "Ali Baigelenov",
+      "sheet": "Блок I",
+      "row": 31,
+      "name": "Ali Baigelenov",
+      "room": "I308"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-308:4",
+      "legacy_name": "Symbat Duisen",
+      "sheet": "Блок I",
+      "row": 32,
+      "name": "Synbat Duisen",
+      "room": "I308"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-308:5",
+      "legacy_name": "Alibek Sabit",
+      "sheet": "Блок I",
+      "row": 33,
+      "name": "Alibek Sabit",
+      "room": "I308"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-308:6",
+      "legacy_name": "Bereke Absattar",
+      "sheet": "Блок I",
+      "row": 34,
+      "name": "Bereke Absattar",
+      "room": "I308"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-313:1",
+      "legacy_name": "Almat Abdrashit",
+      "sheet": "Блок I",
+      "row": 35,
+      "name": "Almat Abdrashit",
+      "room": "I313"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-314:1",
+      "legacy_name": "Zhumaniyaz Mamatnabiyev",
+      "sheet": "Блок I",
+      "row": 36,
+      "name": "Zhumaniyaz Mamatnabiyev",
+      "room": "I314"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-314:2",
+      "legacy_name": "Marat Urmanov",
+      "sheet": "Блок I",
+      "row": 37,
+      "name": "Marat Urmanov",
+      "room": "I314"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-401:1",
+      "legacy_name": "Sagynysh Nartaikyzy",
+      "sheet": "Блок I",
+      "row": 38,
+      "name": "Sagynysh Nartaikyzy",
+      "room": "I401"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-401:2",
+      "legacy_name": "Kamilla Zhamalbekova",
+      "sheet": "Блок I",
+      "row": 39,
+      "name": "Kamilla Zhamalbekova",
+      "room": "I401"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-401:3",
+      "legacy_name": "Zhibek Dossymova",
+      "sheet": "Блок I",
+      "row": 40,
+      "name": "Zhibek Dossymova",
+      "room": "I401"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-401:4",
+      "legacy_name": "Aziza Nazarbayeva",
+      "sheet": "Блок I",
+      "row": 41,
+      "name": "Aziza Nazarbayeva",
+      "room": "I401"
+    },
+    {
+      "legacy_key": "photo-list-v1:I-403:1",
+      "legacy_name": "Magzhan Zhailau",
+      "sheet": "Блок I",
+      "row": 43,
+      "name": "Magzhan Zhailau",
+      "room": "I403"
+    }
+  ],
+  "absent_legacy_keys": [
+    "photo-list-v1:I-308:3"
+  ]
+}

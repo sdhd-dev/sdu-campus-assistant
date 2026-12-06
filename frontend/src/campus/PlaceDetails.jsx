@@ -2,20 +2,25 @@ import './place-details.css';
 
 export function FacultyInfo({ block }) {
   if (!block) return null;
-  if (!block.faculty_name) return <p className="faculty-name">Faculty not confirmed</p>;
+  if (!block.faculty_name) return null;
   return <div className="faculty-info">
     <p className="faculty-name">{block.faculty_name}</p>
   </div>;
 }
 
+export function displayRoomDescription(description) {
+  if (!description || description.startsWith('Предварительная запись по нумерации') || description.startsWith('Preliminary room record') ||
+    description.includes('Listed in the provisional SDU 3D reconstruction; use and exact location require verification.') ||
+    description.includes('Размечен по предварительной 3D-модели SDU; назначение и точное расположение требуют проверки.')) return '';
+  return description;
+}
+
 export function RoomDescription({ place }) {
   if (!['room', 'place', 'entrance'].includes(place.type) || !place.description) return null;
-  // Only the generated ordinary-room placeholder is omitted. Barrel and manual
-  // descriptions remain visible as full text in both Search and Campus Map.
-  if (place.kind !== 'BARREL' && place.description ===
-      'Предварительная запись по нумерации; проверить при сборе данных кампуса.') return null;
+  const description = displayRoomDescription(place.description);
+  if (!description) return null;
   if (place.type === 'entrance') return <EntranceDescription description={place.description} />;
-  return <p className="room-description">{place.description}</p>;
+  return <p className="room-description">{description}</p>;
 }
 
 export function EntranceDescription({ description }) {

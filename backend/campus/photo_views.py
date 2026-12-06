@@ -10,9 +10,10 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from accounts.views import CSRFAuthentication, UNAUTHENTICATED
-from .models import Room, CampusPlace, CampusPhoto
+from .models import Room, CampusPlace, CampusPhoto, Entrance
 
-MAX_BYTES = 5 * 1024 * 1024
+# Leave room for multipart fields below Vercel Hobby's 4.5 MB request limit.
+MAX_BYTES = 4 * 1024 * 1024
 
 @never_cache
 @api_view(['GET', 'POST'])
@@ -31,10 +32,10 @@ def photos(request):
         if raw_id not in list('ABCDEFGHI'):
             return Response({'detail': 'Select a valid campus block.'}, status=400)
         photo_target = {'block_code':raw_id}
-    elif kind in {'room','place'}:
+    elif kind in {'room','place','entrance'}:
         if not raw_id.isascii() or not raw_id.isdigit() or len(raw_id)>10 or int(raw_id)==0:
             return Response({'detail': 'Select an existing room or campus place.'}, status=400)
-        obj_type=Room if kind=='room' else CampusPlace
+        obj_type={'room': Room, 'place': CampusPlace, 'entrance': Entrance}[kind]
         obj=obj_type.objects.filter(pk=int(raw_id)).first()
         if obj is None:
             return Response({'detail': 'Location not found.'}, status=404)
@@ -54,7 +55,7 @@ def photos(request):
         return Response({'detail': 'Caption must be text.'}, status=400)
     caption = caption.strip()
     if not image or image.size > MAX_BYTES or image.size == 0:
-        return Response({'detail': 'Select an image smaller than 5 MB.'}, status=400)
+        return Response({'detail': 'Select an image no larger than 4 MB.'}, status=400)
     if len(caption) > 160:
         return Response({'detail': 'Caption is too long.'}, status=400)
     if CampusPhoto.objects.filter(submitted_by=request.user, approved=False).count() >= 15:

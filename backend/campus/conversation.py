@@ -10,19 +10,21 @@ from django.db.models import BooleanField, Q
 from django.db.models.expressions import RawSQL
 
 from .models import Block, Room, Service
+from .navigation import attach_navigation
 from .numbering import normalize_room_code
 from .views import CYRILLIC_LOWER, CYRILLIC_UPPER, NORMALIZED_SQL, block_data, room_data
 
 MAX_RESULTS = 5
-ROOM_RE = re.compile(r"(?<!\w)([D-IЕІ])\s*([0-9]{2,4})(?!\w)", re.I)
+ROOM_RE = re.compile(r"(?<!\w)([AD-IЕІ])[\s-]*([0-9]{2,4})(?!\w)", re.I)
 BARREL_RE = re.compile(r"(?<!\w)([A-D])\s*([12])(?!\w)", re.I)
-BLOCK_RE = re.compile(r"(?:блок[аеу]?|block|building|where\s+is|где)\s+([D-IЕІ])(?!\w)", re.I)
+BLOCK_RE = re.compile(r"(?:блок[аеу]?|block|building|where\s+is|где)\s+([AD-IЕІ])(?!\w)", re.I)
 WORDS = re.compile(r"[^\W_]+", re.UNICODE)
 STOP = set("""
 a an the i me my we you your is are be was does do can could would will please
 where what which when how at in on to from of for with and or it its there that
 this them their about find show tell get go need want help looking some room not cannot t
 service services служба службы службу
+построй построить проложи проложить navigate navigation directions
 а и или я мне меня мой моя мы вы ваш где как какой какая какое какие каком когда
 в во на к ко от до для у по о об это этот эта эту том там туда него нее его ее он
 она они их не пожалуйста подскажи скажи покажи найди найти хочу нужно нужен нужна именно
@@ -33,9 +35,9 @@ service services служба службы службу
 INTENT_WORDS = {
     "location": ("where", "locat", "address", "где", "адрес", "располож", "наход", "қайда", "орналас"),
     "floor": ("floor", "этаж", "қабат"),
-    "entrance": ("entrance", "entry", "direction", "route", "вход", "пройти", "добраться", "кіре", "кіру"),
-    "hours": ("hour", "open", "close", "time", "schedule", "час", "откры", "закры", "врем", "график"),
-    "contact": ("contact", "phone", "email", "контакт", "телефон", "почт", "связа"),
+    "entrance": ("entrance", "entry", "direction", "route", "маршрут", "вход", "пройти", "добраться", "кіре", "кіру", "бару", "жету"),
+    "hours": ("hour", "open", "close", "time", "schedule", "час", "откры", "закры", "врем", "график", "уақыт", "сағат", "ашық", "жабыл"),
+    "contact": ("contact", "phone", "email", "контакт", "телефон", "почт", "связа", "байланыс", "пошта"),
 }
 LOCATION_WORDS = ("locat", "address", "располож", "наход", "адрес")
 
@@ -65,7 +67,8 @@ def intents(message):
               if any(word.startswith(prefixes) for word in words)}
     if "get there" in normal(message) or "get to" in normal(message):
         result.add("entrance")
-    if "когда" in words and any(word.startswith("работ") for word in words):
+    if (any(word in {"когда", "режим", "будни", "будням", "будние"} or word.startswith("сколь") for word in words)
+            and any(word.startswith("работ") for word in words)):
         result.add("hours")
     return result
 
@@ -96,11 +99,18 @@ def resolve_reference(ref):
     if not ref:
         return None
     kind = ref["type"]
-    queryset, serialize = {
+    if kind == "place":
+        from .places import places_queryset, place_data
+        record = places_queryset().filter(pk=ref["id"]).first()
+        return place_data(record) if record else None
+    resolvers = {
         "room": (rooms(), room_data),
         "block": (Block.objects.select_related("recommended_entrance"), block_data),
         "service": (services(), service_data),
-    }[kind]
+    }
+    if kind not in resolvers:
+        return None
+    queryset, serialize = resolvers[kind]
     record = queryset.filter(pk=ref["id"]).first()
     return serialize(record) if record else None
 
@@ -150,13 +160,28 @@ def candidates(message):
     if block_codes:
         return [block_data(block) for block in Block.objects.select_related("recommended_entrance")
                 .filter(code__in=block_codes)[:MAX_RESULTS + 1]]
+    from .places import places_queryset, place_data
+    query = normal(message)
+    exact_places = [p for p in places_queryset().order_by("pk")[:500] if any(
+        len(normal(alias)) >= 4 and re.search(r"(?<!\w)" + re.escape(normal(alias)) + r"(?!\w)", query)
+        for alias in [p.name, *p.aliases])]
+    if exact_places:
+        return [place_data(p) for p in exact_places[:MAX_RESULTS + 1]]
+    place_matches = [place_data(p) for p in named_matches(places_queryset(), words, ("aliases",))]
     result = [service_data(service) for service in named_matches(services(), words, ("aliases", "keywords"))]
     result += [room_data(room) for room in named_matches(rooms(), words, ("aliases",))]
-    return result[:MAX_RESULTS + 1]
+    return (place_matches + result)[:MAX_RESULTS + 1]
 
 
 def location(item, ru):
-    if item["type"] == "service":
+    if item["type"] == "place":
+        parts = [item.get("location")]
+        if item.get("block"):
+            parts.append(("Блок " if ru else "Block ") + item["block"]["code"])
+        if item.get("floor") is not None:
+            parts.append((f"Этаж {item['floor']}" if ru else f"Floor {item['floor']}") if item["floor"] else ("Подвал" if ru else "Basement"))
+        return ", ".join(p for p in parts if p) or ("Расположение в текущем источнике не указано." if ru else "Location is not recorded in the current source.")
+    if item["type"] in ("service", "place"):
         if item["room"]:
             return location(item["room"], ru)
         return item["location"] or ("Расположение пока не уточнено." if ru else "The location has not been confirmed yet.")
@@ -183,16 +208,17 @@ def answer(item, requested, ru):
                 lines.append("Рекомендация входа требует проверки." if ru else "The entrance recommendation needs verification.")
         elif "entrance" in requested:
             lines.append("Вход пока не уточнён." if ru else "The entrance has not been confirmed yet.")
-    if "floor" in requested and (not place or place["type"] != "room"):
+    if "floor" in requested and (not place or place.get("floor") is None):
         lines.append("Этаж пока не уточнён." if ru else "The floor has not been confirmed yet.")
-    if item["type"] == "service":
+    if item["type"] in ("service", "place"):
         if not requested and item["description"]:
             lines.append(item["description"])
         if "hours" in requested:
             lines.append((("Часы работы: " if ru else "Opening hours: ") + item["opening_hours"]) if item["opening_hours"] else
                          ("Часы работы пока не уточнены." if ru else "Opening hours have not been confirmed yet."))
         if "contact" in requested:
-            lines.append(("Контакты: " if ru else "Contact: ") + item["contact"] if item["contact"] else
+            contact = item.get("contact") or "; ".join(f"{c['label']}: {c['value']}" for c in item.get("contacts", []))
+            lines.append(("Контакты: " if ru else "Contact: ") + contact if contact else
                          ("Контакты пока не уточнены." if ru else "Contact details have not been confirmed yet."))
     elif requested & {"hours", "contact"}:
         lines.append("Часы работы и контакты для этого места не указаны." if ru else "No opening hours or contact details are listed for this place.")
@@ -204,6 +230,10 @@ def answer(item, requested, ru):
 
 
 def respond(message, context=None, selection=None):
+    from .data_chat import respond_to_data
+    data_answer = respond_to_data(message, context=context, selection=selection)
+    if data_answer is not None:
+        return data_answer
     ru = bool(re.search("[а-яё]", message, re.I))
     requested = intents(message)
     if selection:
@@ -219,13 +249,13 @@ def respond(message, context=None, selection=None):
             found = [previous] if previous else []
     if len(found) == 1:
         item = found[0]
-        return {"status": "answered", "reply": answer(item, requested, ru),
-                "results": found, "context": reference(item)}
+        return attach_navigation({"status": "answered", "reply": answer(item, requested, ru),
+                "results": found, "context": reference(item)})
     if found:
-        return {"status": "clarification", "reply": (
+        return attach_navigation({"status": "clarification", "reply": (
             "Нашлось несколько вариантов. Выберите нужное место или уточните название."
             if ru else "I found several matches. Choose a place or give a more specific name."),
-            "results": found[:MAX_RESULTS], "context": None}
+            "results": found[:MAX_RESULTS], "context": None})
     reply = ("Уточните кабинет, блок или службу. Например: «Где E204?» или «Где библиотека?»."
              if ru else "Please name a room, block or service. Try ‘Where is E204?’ or ‘Where is the library?’." )
     if topic_words(message) or selection:

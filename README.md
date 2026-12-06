@@ -1,5 +1,23 @@
 # SDU Campus Assistant
 
+SDU Platform OAuth, My SDU (profile/schedule/transcript), database-backed private
+photos and Vercel/Neon deployment are implemented. The site is live at
+[sdu-campus-assistant-jade.vercel.app](https://sdu-campus-assistant-jade.vercel.app).
+Live student consent, SMTP and Google production origins still need verification. See
+[SDU connection](docs/sdu-platform.md), [deployment](docs/deploy-vercel.md),
+[recording walkthrough](docs/demo-workflow-ru.md) and
+[the current verification report](docs/release-check-2026-12-06.md).
+
+The missing user-story functions are implemented: saved brief/detailed directions,
+role-specific Home shortcuts, chat-to-route handoff, source-backed room inventory,
+3D building fallback, published staff contacts and moderated entrance photographs.
+See [the acceptance and data-boundary report](docs/user-story-completion-2026-12-05.md).
+
+The staff directory, listed offices and laboratories now use the owner-selected
+PM DB.xlsx snapshot. See [the import, reconciliation and backup notes](docs/pm-db-import.md).
+Use `python backend/manage.py import_pm_db` after migrations; the earlier photo
+import is retained only for historical installations and tests.
+
 Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, a multilingual FAQ chatbot, and a schematic 2D campus map. Home highlights search, the chatbot, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md), [service data, photos and schedules](docs/university-services.md), and [chatbot setup](docs/rag.md).
 
 For Windows local startup and the session-error fix, use the [PowerShell setup and verification guide](docs/windows-startup.md) and [technical report](docs/startup-fix-report.md). Deployment and mobile packaging are tracked as [separate follow-up PR scopes](docs/release-followups.md).
@@ -364,3 +382,11 @@ The 2D map now shows 238 provisional room outlines derived from the existing 3D 
 ### v42 — precise visual alignment to existing 2D wing geometry
 
 The room overlay is drawn as trapezoids along the sloped native wing boundaries, and rectangles along the straight corridor-side boundaries. This removes double partition grids and misaligned rectangles. The existing schematic wing SVG remains unchanged, as do labels, room IDs, 3D geometry, backend, photographs and room route logic. The master shapes are the source of truth for the *illustration*, not verified architectural measurements. The order of IDs from v41 is retained. `roomAtlas.json` and `CampusMap.jsx`/`map.css` must be updated together.
+
+## University roles, privacy and verification email
+
+Student-ID and named SDU addresses automatically map to Student and Staff after
+email confirmation. Visitors retain campus exploration and navigation without
+teacher details. See [roles and privacy](docs/shared-university-domain.md) and
+[Brevo email setup](docs/email-delivery.md). Mobile 3D supports pinch zoom and
+zoom buttons; both 2D and 3D views include route planning.

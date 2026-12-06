@@ -20,7 +20,7 @@ function validate(name, values) {
   return '';
 }
 
-export default function RegistrationForm() {
+export default function RegistrationForm({ onRegistered }) {
   const [values, setValues] = useState(emptyValues);
   const [showRules, setShowRules] = useState(false);
   const [errors, setErrors] = useState({});
@@ -124,6 +124,8 @@ export default function RegistrationForm() {
       setVisible({});
       setCreatedEmail(data.email);
       setFocusTarget({ name: 'success' });
+      if (onRegistered) onRegistered(data.email);
+      else window.location.hash = 'login';
     } catch {
       setMessage('We couldn’t confirm your registration. Check your connection and try again. If the request reached the server, your account may already exist.');
       setFocusTarget({ name: 'message' });

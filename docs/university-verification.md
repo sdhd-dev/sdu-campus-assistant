@@ -1,5 +1,7 @@
 # US-06: university status by email code
 
+> Current policy: [automatic roles and directory privacy](shared-university-domain.md). On the shared SDU domain, the mailbox determines the role; a user cannot choose either role freely. The older implementation notes below are historical.
+
 > Changed by [US-07](verified-roles.md): verification now sets the role, `start`
 > takes `{email, role}`, and the separate **University status** block is part of
 > the role picker. The code rules below are unchanged and now live in

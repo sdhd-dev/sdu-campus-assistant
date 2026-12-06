@@ -1,0 +1,4444 @@
+{
+  "source": "PM DB.xlsx",
+  "sha256": "c67822d5e0087c0878517dc9b3aea9d0f5f33f81476ead55b1eb285781417db7",
+  "effective_date": null,
+  "sheets": [
+    {
+      "name": "Блок A",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Block",
+            "B": "Floor",
+            "C": "Room",
+            "D": "Name",
+            "E": "Position"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "A",
+            "B": "3.0",
+            "C": "A310",
+            "D": "Arman Zhumazhanov",
+            "E": "Rector"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "A",
+            "B": "2.0",
+            "C": "A210",
+            "D": "Davronzhon Gaipov",
+            "E": "Executive Deputy-Rector"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "A",
+            "B": "2.0",
+            "C": "A210",
+            "D": "Andrey Bogdanchikov",
+            "E": "Vice Rector for Strategic Development and Digitalization"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "A",
+            "B": "2.0",
+            "C": "A210",
+            "D": "Nurken Akimov",
+            "E": "Vice Rector for Administrative Affairs"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "A",
+            "B": "2.0",
+            "C": "A210",
+            "D": "Maksat Kalybek",
+            "E": "Vice Rector for Research"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "A",
+            "B": "2.0",
+            "C": "A210",
+            "D": "Abzal Orazaliyev",
+            "E": "Acting Vice Rector for Financial Affairs"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "A",
+            "B": "2.0",
+            "C": "A210",
+            "D": "Nurbol Tulebayev",
+            "E": "Vice Rector for Social Development"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "A",
+            "B": "2.0",
+            "C": "A210",
+            "D": "Islam Supyaldiyarov",
+            "E": "Head of Rector’s Office"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Блок D",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Блок",
+            "B": "Этаж",
+            "C": "Кабинет",
+            "D": "Преподаватель",
+            "E": "Степень / должность на табличке",
+            "F": "Примечание"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D401",
+            "D": "Zhanel Shaykhy"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D402",
+            "D": "Eleusizova Zhamilya"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D402",
+            "D": "Tolbaeva Akbota"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D402",
+            "D": "Alina Fazilova"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D403",
+            "D": "Ayaulym Abilda",
+            "E": "Marketing manager"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D403",
+            "D": "Gulmira Myshbaeva"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D403",
+            "D": "Leyla Iskakova"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D406",
+            "D": "Aidos Myrzabek",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D406",
+            "D": "Alibek Orynbassar",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 11,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D406",
+            "D": "Shynarbek Nurdaulet"
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D206",
+            "D": "Zhienbaev Sultan"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D206",
+            "D": "Kereybaev Galymbek"
+          }
+        },
+        {
+          "row": 14,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D206",
+            "D": "Gizzat Ayan"
+          }
+        },
+        {
+          "row": 15,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D206",
+            "D": "Zhanybek Amir"
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D206",
+            "D": "Zhanaykhan Mustafa"
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D207",
+            "D": "Golunov Sergey"
+          }
+        },
+        {
+          "row": 18,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D207",
+            "D": "Zhusipbek F."
+          }
+        },
+        {
+          "row": 19,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D207",
+            "D": "Bapshaga Salaev"
+          }
+        },
+        {
+          "row": 20,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D208"
+          }
+        },
+        {
+          "row": 21,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D209"
+          }
+        },
+        {
+          "row": 22,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D210",
+            "D": "Abay Nazhimov",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 23,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D211"
+          }
+        },
+        {
+          "row": 24,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D212",
+            "D": "Berik Sabdenaliyev",
+            "E": "Dean"
+          }
+        },
+        {
+          "row": 25,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D213/2",
+            "D": "Ongarova Zharkynay"
+          }
+        },
+        {
+          "row": 26,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D213/1",
+            "D": "Srazhdinova Aynura"
+          }
+        },
+        {
+          "row": 27,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D213/1",
+            "D": "Kuatova Indira"
+          }
+        },
+        {
+          "row": 28,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D213/1",
+            "D": "Ataeva Gulnaz"
+          }
+        },
+        {
+          "row": 29,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D213/1",
+            "D": "Abaeva Galiya"
+          }
+        },
+        {
+          "row": 30,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D213/1",
+            "D": "Almuratova Bakhytzhamal"
+          }
+        },
+        {
+          "row": 31,
+          "values": {
+            "A": "D",
+            "B": "2.0",
+            "C": "D213",
+            "D": "Meisova Aydana"
+          }
+        },
+        {
+          "row": 32,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D306",
+            "D": "Aizada Nuriddenova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 33,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D306",
+            "D": "Aizhan Kopbayeva",
+            "E": "Chairman"
+          }
+        },
+        {
+          "row": 34,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D306",
+            "D": "Aymuratkyzy Suyrik"
+          }
+        },
+        {
+          "row": 35,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D306",
+            "D": "Aybasova Aygerim"
+          }
+        },
+        {
+          "row": 36,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D307",
+            "D": "Estemirov Marat"
+          }
+        },
+        {
+          "row": 37,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D307",
+            "D": "Uralbaev Samat"
+          }
+        },
+        {
+          "row": 38,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D307",
+            "D": "Askhat Yerkimbay",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 39,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D308",
+            "D": "Yessengul Kap",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 40,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D308",
+            "D": "Serim Gayni"
+          }
+        },
+        {
+          "row": 41,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D308",
+            "D": "Abilova Maygul"
+          }
+        },
+        {
+          "row": 42,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D309",
+            "D": "Isakulov Ergali"
+          }
+        },
+        {
+          "row": 43,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D309",
+            "D": "Abramanov Erzhan"
+          }
+        },
+        {
+          "row": 44,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D309",
+            "D": "Nurtan Azamat"
+          }
+        },
+        {
+          "row": 45,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D310",
+            "D": "Alimova Elnur"
+          }
+        },
+        {
+          "row": 46,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D310",
+            "D": "Feserbay Aydana"
+          }
+        },
+        {
+          "row": 47,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D310",
+            "D": "Katira Karymsakova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 48,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D311",
+            "D": "Isemberdieva Asiya"
+          }
+        },
+        {
+          "row": 49,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D311",
+            "D": "Ashipina Aliya"
+          }
+        },
+        {
+          "row": 50,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D311",
+            "D": "Malikova Aygul"
+          }
+        },
+        {
+          "row": 51,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D312",
+            "D": "Timuruly Adilkhan"
+          }
+        },
+        {
+          "row": 52,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D313",
+            "D": "Satynyk Baubek"
+          }
+        },
+        {
+          "row": 53,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D313",
+            "D": "Abylay Akay",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 54,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D314",
+            "D": "Tursunova Balzhan"
+          }
+        },
+        {
+          "row": 55,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D314",
+            "D": "Sabirova Zhanel"
+          }
+        },
+        {
+          "row": 56,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D315",
+            "D": "Ardak Korzhinbayeva",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 57,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D315",
+            "D": "Bibizhamal Amangeldi",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 58,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D316",
+            "D": "Gumyrzak Akmaral"
+          }
+        },
+        {
+          "row": 59,
+          "values": {
+            "A": "D",
+            "B": "3.0",
+            "C": "D317",
+            "D": "Aigerim Azimbekova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 60,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D407",
+            "D": "Seytmambet Aruzhan"
+          }
+        },
+        {
+          "row": 61,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D407",
+            "D": "Shukhan Danagul"
+          }
+        },
+        {
+          "row": 62,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D407",
+            "D": "Asel Mergenova"
+          }
+        },
+        {
+          "row": 63,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D407",
+            "D": "Asel Omirserik"
+          }
+        },
+        {
+          "row": 64,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D406"
+          }
+        },
+        {
+          "row": 65,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D405",
+            "D": "Karim Diana"
+          }
+        },
+        {
+          "row": 66,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D405",
+            "D": "Ordagulova Diana"
+          }
+        },
+        {
+          "row": 67,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D404",
+            "D": "Aigul Kassenova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 68,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D404",
+            "D": "Elshibaeva Kulmash"
+          }
+        },
+        {
+          "row": 69,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D401",
+            "D": "Gulsezer",
+            "E": "Координатор"
+          }
+        },
+        {
+          "row": 70,
+          "values": {
+            "A": "D",
+            "B": "4.0",
+            "C": "D401",
+            "D": "Sultanakhmetov Islam"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Блок E",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Блок",
+            "B": "Этаж",
+            "C": "Кабинет",
+            "D": "Преподаватель",
+            "E": "Степень / должность на табличке",
+            "F": "Примечание"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E206",
+            "D": "Kymbat Smakova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E206",
+            "D": "Aksholpan Rassil",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E206",
+            "D": "Elif Ozdemir"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E206",
+            "D": "Zhanar Duysupova"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E206",
+            "D": "Zhanerke Sabyr"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E206",
+            "D": "Aisulu Saduakassova",
+            "E": "Assistant instructor"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E207",
+            "D": "Zanipa Bekmambetova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E207",
+            "D": "Gulnara Kassymova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E207",
+            "D": "Svetlana Lukashova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 11,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E208"
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E209"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E210",
+            "D": "Halit Satilmis Yilmaz",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 14,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E210",
+            "D": "Ayatola Gabdulin",
+            "E": "Program coordinator"
+          }
+        },
+        {
+          "row": 15,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E210",
+            "D": "Nurbol Aidarbayev",
+            "E": "Senior Lecturer"
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E211",
+            "D": "Utpasbekov Abzalbek"
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E212",
+            "D": "Moldabaeva Dana"
+          }
+        },
+        {
+          "row": 18,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213/2",
+            "D": "Idiyatolla Adikhanov"
+          }
+        },
+        {
+          "row": 19,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213/1",
+            "D": "Nurgul Otaralieva"
+          }
+        },
+        {
+          "row": 20,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213/1",
+            "D": "Kabdollina Shugyla"
+          }
+        },
+        {
+          "row": 21,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213/1",
+            "D": "Dadabaeva Madina"
+          }
+        },
+        {
+          "row": 22,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213/1",
+            "D": "Meruert"
+          }
+        },
+        {
+          "row": 23,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213/1",
+            "D": "Askarova Ayganym"
+          }
+        },
+        {
+          "row": 24,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213/1",
+            "D": "Ayshanur Zhaksylyk"
+          }
+        },
+        {
+          "row": 25,
+          "values": {
+            "A": "E",
+            "B": "2.0",
+            "C": "E213",
+            "D": "Symbat Auelkhanova"
+          }
+        },
+        {
+          "row": 26,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E306",
+            "D": "Umar Adam Ibrahim",
+            "E": "Assistant- Professor"
+          }
+        },
+        {
+          "row": 27,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E306",
+            "D": "Gani Sembay"
+          }
+        },
+        {
+          "row": 28,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E306",
+            "D": "Bauyrzhan Kaziev"
+          }
+        },
+        {
+          "row": 29,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E306",
+            "D": "Alibek Turashev",
+            "E": "Teacher"
+          }
+        },
+        {
+          "row": 30,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E306",
+            "D": "Adilkhan Akhmet"
+          }
+        },
+        {
+          "row": 31,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E306",
+            "D": "Damir Esembekov"
+          }
+        },
+        {
+          "row": 32,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E307",
+            "D": "Zhanar Mukash"
+          }
+        },
+        {
+          "row": 33,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E307",
+            "D": "Zhanagul Turumbetova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 34,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E307",
+            "D": "Madina Ashirimbetova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 35,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E308",
+            "D": "Shattygul Yerkhozhina",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 36,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E308",
+            "D": "Bereke Zhumakayeva",
+            "E": "Professor"
+          }
+        },
+        {
+          "row": 37,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E308",
+            "D": "Maira Zholshayeva",
+            "E": "Professor"
+          }
+        },
+        {
+          "row": 38,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E309",
+            "D": "Leila Mirzoyeva",
+            "E": "Professor"
+          }
+        },
+        {
+          "row": 39,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E309",
+            "D": "Khafiza Ordabekova",
+            "E": "Professor"
+          }
+        },
+        {
+          "row": 40,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E309",
+            "D": "Makhat Gulera"
+          }
+        },
+        {
+          "row": 41,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E310",
+            "D": "Diyar Nurmetov",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 42,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E310",
+            "D": "Arman Argynbayev",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 43,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E310",
+            "D": "Aibek Smagul",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 44,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E311",
+            "D": "Zholdasbek Mambetov"
+          }
+        },
+        {
+          "row": 45,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E311",
+            "D": "Zhanbolat Kayypbaev"
+          }
+        },
+        {
+          "row": 46,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E311",
+            "D": "Sydykhov Bakhyt"
+          }
+        },
+        {
+          "row": 47,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E312",
+            "D": "Asem Kogabaeva"
+          }
+        },
+        {
+          "row": 48,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E312",
+            "D": "Gulnara Nietalieva"
+          }
+        },
+        {
+          "row": 49,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E312",
+            "D": "Guldana Musdybaeva"
+          }
+        },
+        {
+          "row": 50,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E312",
+            "D": "Nazym Shaykhina"
+          }
+        },
+        {
+          "row": 51,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E312",
+            "D": "Anastasiya Nesterova"
+          }
+        },
+        {
+          "row": 52,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E312",
+            "D": "Kumis Zhaiykbay",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 53,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E313",
+            "D": "Gulzhayna Nurmanova"
+          }
+        },
+        {
+          "row": 54,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E314",
+            "D": "Akmarzhan Nogaibayeva",
+            "E": "Head of Department"
+          }
+        },
+        {
+          "row": 55,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E315",
+            "D": "Zhanyl Abilbek"
+          }
+        },
+        {
+          "row": 56,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E316",
+            "D": "Aisulu Gatiat",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 57,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E316",
+            "D": "Kamshat Zholdasbek"
+          }
+        },
+        {
+          "row": 58,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E316",
+            "D": "Meruert Birleskyzy"
+          }
+        },
+        {
+          "row": 59,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E316",
+            "D": "Aisulu Utemuratova",
+            "E": "Assistant"
+          }
+        },
+        {
+          "row": 60,
+          "values": {
+            "A": "E",
+            "B": "3.0",
+            "C": "E317",
+            "D": "Rashidov Babur"
+          }
+        },
+        {
+          "row": 61,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E401",
+            "D": "Bakhytkeldi Rakhymberdiev"
+          }
+        },
+        {
+          "row": 62,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E401",
+            "D": "Amangeldiev Sungat"
+          }
+        },
+        {
+          "row": 63,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E401",
+            "D": "Akniet Isayyn"
+          }
+        },
+        {
+          "row": 64,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E401",
+            "D": "Sagyndyk Nurbek"
+          }
+        },
+        {
+          "row": 65,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E401",
+            "D": "Idris Garba"
+          }
+        },
+        {
+          "row": 66,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E401",
+            "D": "Adlet Aleshenov"
+          }
+        },
+        {
+          "row": 67,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E402",
+            "D": "Gulmira Biteshova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 68,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E402",
+            "D": "Danara Raikhanova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 69,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E402",
+            "D": "Kalzhbergenova Roza"
+          }
+        },
+        {
+          "row": 70,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E402",
+            "D": "Gulmira Bekenova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 71,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E402",
+            "D": "Anzha Khess"
+          }
+        },
+        {
+          "row": 72,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E402",
+            "D": "Kheiriya Delovarova",
+            "E": "Coordinator"
+          }
+        },
+        {
+          "row": 73,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E403",
+            "D": "Aygul Dauletkulova"
+          }
+        },
+        {
+          "row": 74,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E403",
+            "D": "Saltanat Karimsattar",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 75,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E403",
+            "D": "Beysekulova Laura"
+          }
+        },
+        {
+          "row": 76,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E403",
+            "D": "Bota Zhumakayeva",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 77,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E403",
+            "D": "Gulzha Orazgali",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 78,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E403",
+            "D": "Roza Zhilkibayeva",
+            "E": "Chief Expert"
+          }
+        },
+        {
+          "row": 79,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E403",
+            "D": "Ulzhan Urazaliyeva",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 80,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E404",
+            "D": "Edilkhan Anay"
+          }
+        },
+        {
+          "row": 81,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E404",
+            "D": "Azat Kali",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 82,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E404",
+            "D": "Yerkegali Raibek",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 83,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E405",
+            "D": "Aygerim Sagynbaeva"
+          }
+        },
+        {
+          "row": 84,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E405",
+            "D": "Ayazhan Azhigulova"
+          }
+        },
+        {
+          "row": 85,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E405",
+            "D": "Marziya Shaykym"
+          }
+        },
+        {
+          "row": 86,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E405",
+            "D": "Akhmedova Ildys"
+          }
+        },
+        {
+          "row": 87,
+          "values": {
+            "A": "E",
+            "B": "4.0",
+            "C": "E405",
+            "D": "Elmira Ospankulova"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Блок F",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Блок",
+            "B": "Этаж",
+            "C": "Кабинет",
+            "D": "Преподаватель",
+            "E": "Степень / должность на табличке",
+            "F": "Примечание"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F206",
+            "D": "Arailym Serikbay"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F206",
+            "D": "Aliya Askarova"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F206",
+            "D": "Amina Shaikym"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F206",
+            "D": "Dina Kengesbay",
+            "E": "Teaching Assistant"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F206",
+            "D": "Zhaniya Medeuova",
+            "E": "Teaching Assistant"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F206",
+            "D": "Akerke Alseitova",
+            "E": "Senior Lecturer"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F207",
+            "D": "Lyazzat Atymtayeva",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F207",
+            "D": "Gulfarida Tulemisova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F208"
+          }
+        },
+        {
+          "row": 11,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F209"
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F210"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F211"
+          }
+        },
+        {
+          "row": 14,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/3",
+            "D": "Ramis Akhmedov",
+            "E": "Head of Department"
+          }
+        },
+        {
+          "row": 15,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/2",
+            "D": "Dinara Yermekbayeva"
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/2",
+            "D": "Saltanat Suleimenova"
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/2",
+            "D": "Aida Kairoldanova"
+          }
+        },
+        {
+          "row": 18,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/2",
+            "D": "Altynay Mukhamodiyarova",
+            "E": "Specialist"
+          }
+        },
+        {
+          "row": 19,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/2",
+            "D": "Aidana Manap"
+          }
+        },
+        {
+          "row": 20,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/2",
+            "D": "Lazzat Saiyn"
+          }
+        },
+        {
+          "row": 21,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213/1",
+            "D": "Askhat Altimov"
+          }
+        },
+        {
+          "row": 22,
+          "values": {
+            "A": "F",
+            "B": "2.0",
+            "C": "F213",
+            "D": "Aidana Igibay"
+          }
+        },
+        {
+          "row": 23,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F306",
+            "D": "Dilnaz Suleimenova"
+          }
+        },
+        {
+          "row": 24,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F306",
+            "D": "Ingkar Baidaly"
+          }
+        },
+        {
+          "row": 25,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F306",
+            "D": "Narikbayeva Aruzhan"
+          }
+        },
+        {
+          "row": 26,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F306",
+            "D": "Aziza Yussupova"
+          }
+        },
+        {
+          "row": 27,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F306",
+            "D": "Meruyert Seitkan"
+          }
+        },
+        {
+          "row": 28,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F307",
+            "D": "Aleksei Kavokin"
+          }
+        },
+        {
+          "row": 29,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F307",
+            "D": "Sufyan Mustafa",
+            "E": "Red Hat Academy Instructor"
+          }
+        },
+        {
+          "row": 30,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F308",
+            "D": "Askar Jumadildayev"
+          }
+        },
+        {
+          "row": 31,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F308",
+            "D": "Bekzat Zhakhayev",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 32,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F308",
+            "D": "Alikhan Ryskeldin"
+          }
+        },
+        {
+          "row": 33,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F309",
+            "D": "Larissa Bazarbayeva",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 34,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F309",
+            "D": "Aiman Shakulikova"
+          }
+        },
+        {
+          "row": 35,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F309",
+            "D": "Aziza Aipenova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 36,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F310",
+            "D": "Dina Bakranova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 37,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F310",
+            "D": "Binara Imankulova",
+            "E": "Senior Lecturer"
+          }
+        },
+        {
+          "row": 38,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F310",
+            "D": "Bakhyt Atizhanova"
+          }
+        },
+        {
+          "row": 39,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F311",
+            "D": "Kamila Orynbekova"
+          }
+        },
+        {
+          "row": 40,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F311",
+            "D": "Madina Kalaman"
+          }
+        },
+        {
+          "row": 41,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F311",
+            "D": "Gulsim Rysbayeva",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 42,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F312",
+            "D": "Bayan Bekbolat",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 43,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F312",
+            "D": "Nurbek Kakhraman"
+          }
+        },
+        {
+          "row": 44,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F312",
+            "D": "Amine Sbai"
+          }
+        },
+        {
+          "row": 45,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F312",
+            "D": "Dauren Ayazbayev",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 46,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F312",
+            "D": "Meiram Akhymbek"
+          }
+        },
+        {
+          "row": 47,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F313",
+            "D": "Ualikhan Sadyk",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 48,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F314",
+            "D": "Kuralai Apseit"
+          }
+        },
+        {
+          "row": 49,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F314",
+            "D": "Khurshida Patullayeva"
+          }
+        },
+        {
+          "row": 50,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F315",
+            "D": "Duman Telman",
+            "E": "Coordinator"
+          }
+        },
+        {
+          "row": 51,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F316",
+            "D": "Ayaulym Parmash"
+          }
+        },
+        {
+          "row": 52,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F316",
+            "D": "Nuray Dulebkhan"
+          }
+        },
+        {
+          "row": 53,
+          "values": {
+            "A": "F",
+            "B": "3.0",
+            "C": "F317",
+            "D": "Maksat Galiyev",
+            "E": "Instructor"
+          }
+        },
+        {
+          "row": 54,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F401"
+          }
+        },
+        {
+          "row": 55,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F402",
+            "D": "Nurlan Yerkinbayev"
+          }
+        },
+        {
+          "row": 56,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F402",
+            "D": "Zhasdauren Duisebekov"
+          }
+        },
+        {
+          "row": 57,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F402",
+            "D": "Nurbol Sairambay"
+          }
+        },
+        {
+          "row": 58,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F403",
+            "D": "Gaukhar Arepova",
+            "E": "Teacher"
+          }
+        },
+        {
+          "row": 59,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F403",
+            "D": "Nargiza Tazabekova",
+            "E": "Coordinator"
+          }
+        },
+        {
+          "row": 60,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F403",
+            "D": "Assem Kaliyeva",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 61,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F404",
+            "D": "Mukhtar Ismagulov",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 62,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F404",
+            "D": "Alexandr Ivanov",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 63,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F405",
+            "D": "Dana Utebayeva"
+          }
+        },
+        {
+          "row": 64,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F405",
+            "D": "Meruyert Baimukhambetova"
+          }
+        },
+        {
+          "row": 65,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F405",
+            "D": "Madina Sarybay",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 66,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F406",
+            "D": "Kazhymurat Berikbayev"
+          }
+        },
+        {
+          "row": 67,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F406",
+            "D": "Makhambet Yerzhan"
+          }
+        },
+        {
+          "row": 68,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F406",
+            "D": "Nur Amantay"
+          }
+        },
+        {
+          "row": 69,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F407",
+            "D": "Ilybek Amir"
+          }
+        },
+        {
+          "row": 70,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F407",
+            "D": "Nauryzbay Sapargali"
+          }
+        },
+        {
+          "row": 71,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F407",
+            "D": "Yerkin Shaimerdenov"
+          }
+        },
+        {
+          "row": 72,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F407",
+            "D": "Kuanyshbek Mamay"
+          }
+        },
+        {
+          "row": 73,
+          "values": {
+            "A": "F",
+            "B": "4.0",
+            "C": "F407",
+            "D": "Yerbol Palzhanov"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Блок G",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Блок",
+            "B": "Этаж",
+            "C": "Кабинет",
+            "D": "Преподаватель",
+            "E": "Степень / должность на табличке",
+            "F": "Примечание"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G402",
+            "D": "Murakulova Gulaem"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G403",
+            "D": "Otarbaeva Gaziza"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G403",
+            "D": "Akbota Abiyr",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G403",
+            "D": "Kalikulova Akmaral"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G404"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G405",
+            "D": "Samat Maxutov",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G405",
+            "D": "Kurmangazy Sadykbekov",
+            "E": "Professor"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G405",
+            "D": "Zulfya Kavasheev"
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G406",
+            "D": "Ainur Aliyeva",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 11,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G406",
+            "D": "Madina Suleymen"
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G406",
+            "D": "Ertorgynkyzy Dinara"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Elzhanova Perizat"
+          }
+        },
+        {
+          "row": 14,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Zhanar Sadanova",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 15,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Yelnura Autalipova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Akerke Tileubek"
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Ersultanova Gaukhar"
+          }
+        },
+        {
+          "row": 18,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Ardak Artykbayeva",
+            "E": "Teacher"
+          }
+        },
+        {
+          "row": 19,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Asel Maymakova"
+          }
+        },
+        {
+          "row": 20,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Aygerim Belyalova"
+          }
+        },
+        {
+          "row": 21,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Dayana Kadyr"
+          }
+        },
+        {
+          "row": 22,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Nailya Rakhmetova"
+          }
+        },
+        {
+          "row": 23,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G318",
+            "D": "Gaukhar Ersultanova"
+          }
+        },
+        {
+          "row": 24,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Dilnaz Myrzaakhmet"
+          }
+        },
+        {
+          "row": 25,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Saule Eszhanova"
+          }
+        },
+        {
+          "row": 26,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Zhasmin Shomekey"
+          }
+        },
+        {
+          "row": 27,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Lazzat Damiyarkyzy"
+          }
+        },
+        {
+          "row": 28,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Shatekova Gulnur"
+          }
+        },
+        {
+          "row": 29,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Song Dzhe Kho"
+          }
+        },
+        {
+          "row": 30,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Lim Dzhonok"
+          }
+        },
+        {
+          "row": 31,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Seth Kwadwo Antwi"
+          }
+        },
+        {
+          "row": 32,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G319",
+            "D": "Dauren Kasenov"
+          }
+        },
+        {
+          "row": 33,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G320",
+            "D": "Aygerim Dosymbaeva",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 34,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G320",
+            "D": "Elmira Bayarystanova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 35,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G320",
+            "D": "Estapbergenova Gulmira"
+          }
+        },
+        {
+          "row": 36,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G320",
+            "D": "Askhat Alimov",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 37,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G320",
+            "D": "Tazhieva Gulmira"
+          }
+        },
+        {
+          "row": 38,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G320",
+            "D": "Akerke Daulet",
+            "E": "Teacher"
+          }
+        },
+        {
+          "row": 39,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G321",
+            "D": "Dilnaz Rakhmet"
+          }
+        },
+        {
+          "row": 40,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G321",
+            "D": "Nazgul Otegenova",
+            "E": "Head of Laboratory"
+          }
+        },
+        {
+          "row": 41,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G321",
+            "D": "Zhanar Ibraeva"
+          }
+        },
+        {
+          "row": 42,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G322",
+            "D": "Aygerim Belyalova"
+          }
+        },
+        {
+          "row": 43,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G322",
+            "D": "Buldirshin Serzhan"
+          }
+        },
+        {
+          "row": 44,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G206",
+            "D": "Gasanov Nuri"
+          }
+        },
+        {
+          "row": 45,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G206",
+            "D": "Gahwar Bhatti",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 46,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G206",
+            "D": "Nurumov Bakhtiyar"
+          }
+        },
+        {
+          "row": 47,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G206",
+            "D": "Mukhametzhan Seitzhapparuly",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 48,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G206",
+            "D": "Abdullah Almas",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 49,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G207",
+            "D": "Eradiova Banu"
+          }
+        },
+        {
+          "row": 50,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G208"
+          }
+        },
+        {
+          "row": 51,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G209"
+          }
+        },
+        {
+          "row": 52,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G210",
+            "D": "Dr Raj Kumar"
+          }
+        },
+        {
+          "row": 53,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G211",
+            "D": "Dr Mumtazali Memon"
+          }
+        },
+        {
+          "row": 54,
+          "values": {
+            "A": "G",
+            "B": "2.0",
+            "C": "G214",
+            "D": "Erbolat Tulepbayev",
+            "E": "Chief Expert"
+          }
+        },
+        {
+          "row": 55,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G306",
+            "D": "Akim Fariza"
+          }
+        },
+        {
+          "row": 56,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G306",
+            "D": "Nurlybekova Gaukhar"
+          }
+        },
+        {
+          "row": 57,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G306",
+            "D": "Qaswa binte firdous WANI",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 58,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G306",
+            "D": "Bakyt Akhmetzhanova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 59,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G307",
+            "D": "Roza Tulegenova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 60,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G307",
+            "D": "Roza Orazalina",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 61,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G307",
+            "D": "Madina Kenzhegaranova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 62,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G308",
+            "D": "Nurzhan Mukashev",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 63,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G308",
+            "D": "Kerimzhanuly Kaster"
+          }
+        },
+        {
+          "row": 64,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G308",
+            "D": "Kuanyshev Erbolat"
+          }
+        },
+        {
+          "row": 65,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G309",
+            "D": "Altynay Omirzakova",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 66,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G309",
+            "D": "Symbat Moldabekova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 67,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G309",
+            "D": "Alshybay Gaukhar"
+          }
+        },
+        {
+          "row": 68,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G310",
+            "D": "Ryspay Akmaral"
+          }
+        },
+        {
+          "row": 69,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G310",
+            "D": "Saburova Aziza"
+          }
+        },
+        {
+          "row": 70,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G310",
+            "D": "Aytbenbetova Tolkyn"
+          }
+        },
+        {
+          "row": 71,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G311",
+            "D": "Rustem Karimov",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 72,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G311",
+            "D": "Abylay Tursyn",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 73,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G311",
+            "D": "Izbasar Mukhtarkhan"
+          }
+        },
+        {
+          "row": 74,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G311",
+            "D": "Kobadylov Bauyrzhan"
+          }
+        },
+        {
+          "row": 75,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G312",
+            "D": "Gulnura Arzanbekova",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 76,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G312",
+            "D": "Maldybay Balziya"
+          }
+        },
+        {
+          "row": 77,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G312",
+            "D": "Orynbekova Aruzhan"
+          }
+        },
+        {
+          "row": 78,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G312",
+            "D": "Uristembek Aruzhan"
+          }
+        },
+        {
+          "row": 79,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G313",
+            "D": "Ainur Abdrazakova",
+            "E": "Head of Department"
+          }
+        },
+        {
+          "row": 80,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G313",
+            "D": "Aykerim Alimzhanova"
+          }
+        },
+        {
+          "row": 81,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G314",
+            "D": "Bolat L. Tatibekov",
+            "E": "Professor"
+          }
+        },
+        {
+          "row": 82,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G315",
+            "D": "Ismailov Akhliddin"
+          }
+        },
+        {
+          "row": 83,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G315",
+            "D": "Bauyrzhan Yedgenov",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 84,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G316",
+            "D": "Lulu Silas Olan’g",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 85,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G316",
+            "D": "Kuralbaeva Karlygash"
+          }
+        },
+        {
+          "row": 86,
+          "values": {
+            "A": "G",
+            "B": "3.0",
+            "C": "G317",
+            "D": "Esirkepova Madina"
+          }
+        },
+        {
+          "row": 87,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G401"
+          }
+        },
+        {
+          "row": 88,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G407",
+            "D": "Zhumash Esimkhan"
+          }
+        },
+        {
+          "row": 89,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G407",
+            "D": "Takhaui Kamzabek",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 90,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G407",
+            "D": "Darkhan Orynbassarov",
+            "E": "Director"
+          }
+        },
+        {
+          "row": 91,
+          "values": {
+            "A": "G",
+            "B": "4.0",
+            "C": "G407",
+            "D": "Ilyas Imachikov",
+            "E": "Senior lecturer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Блок H",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Блок",
+            "B": "Этаж",
+            "C": "Кабинет",
+            "D": "Преподаватель",
+            "E": "Степень / должность на табличке",
+            "F": "Примечание"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Ansar Murat",
+            "E": "Assistant Instructor"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Kanat Syzdykov",
+            "E": "PhD, Assistant Professor SDU"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Murat Kabiollayev",
+            "E": "Assistant Instructor"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Alisher Uali",
+            "E": "Assistant Instructor"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Nurdos Sarbalin",
+            "E": "Assistant Instructor"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Maksat Musabek",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Bagdaulet Abykhanov",
+            "E": "Assistant Instructor"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H205",
+            "D": "Aidos Shalbayev",
+            "E": "PhD, Assistant Professor of SDU"
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H205",
+            "D": "Kanat Syzdykov",
+            "E": "Candidate of Pedagogic Sciences, Assistant Professor of SDU"
+          }
+        },
+        {
+          "row": 11,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H305",
+            "D": "Nazgul Abdrakhynova",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H305",
+            "D": "Saparova Aksholpan",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H306",
+            "D": "Aida Baigarayeva",
+            "E": "PhD, Assistant Professor of SDU"
+          }
+        },
+        {
+          "row": 14,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H306",
+            "D": "Aliya Zakariya",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 15,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H306",
+            "D": "Gulnar Nurseitova",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H306",
+            "D": "Nurakhunova Guncham",
+            "E": "Candidate of Philological Sciences, Associate Professor"
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H306",
+            "D": "Toty Aitzhan",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 18,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H306",
+            "D": "Anarbekova Aigerim",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 19,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H307",
+            "D": "Sanatkyzy Moldir",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 20,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H307",
+            "D": "Ozkan Emine",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 21,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H307",
+            "D": "Diyarova Renata",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 22,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H307",
+            "D": "Kalzhan Rakish",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 23,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H307",
+            "D": "Yermekova Diana",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 24,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H308",
+            "D": "Kenes Nazym",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 25,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H308",
+            "D": "Yessbossyn Meiramgul",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 26,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H308",
+            "D": "Bagdatqyzy Symbat",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 27,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H308",
+            "D": "Kundyzay Omirzak",
+            "E": "Assistant Instructor"
+          }
+        },
+        {
+          "row": 28,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H308",
+            "D": "Zhanuzak Araitang",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 29,
+          "values": {
+            "A": "H",
+            "B": "3.0",
+            "C": "H308",
+            "D": "Orynbassarova Aigerim",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 30,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H401",
+            "D": "Bazarbay Zhasmin",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 31,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H401",
+            "D": "Uakhitova Assel",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 32,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H401",
+            "D": "Gulsm Arkabayeva",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 33,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H401",
+            "D": "Aida Yergaliyeva",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 34,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H401",
+            "D": "Zharmagambetova Akmaral",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 35,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H402",
+            "D": "Ahmet Yıldıztaş",
+            "E": "PhD, Senior Lecturer"
+          }
+        },
+        {
+          "row": 36,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H402",
+            "D": "Cemal Ozdemir",
+            "E": "Professor of SDU"
+          }
+        },
+        {
+          "row": 37,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H402",
+            "D": "Usame Ozyurt",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 38,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H403",
+            "D": "Bolat Shaimenov",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 39,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H403",
+            "D": "Yerkebulan Akberdiyev",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 40,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H403",
+            "D": "Madi Mrzabay",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 41,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H403",
+            "D": "Abzal Omirzakov",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 42,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H403",
+            "D": "Alisher Uali",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 43,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H403",
+            "D": "Almas Sabitov",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 44,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Akniyet Orazkhan",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 45,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Akbope Aidos",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 46,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Rysbekkyzy Gulzhan",
+            "E": "PhD, Assistant Professor"
+          }
+        },
+        {
+          "row": 47,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Shynar Dumanbek",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 48,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Dayana Kadyr",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 49,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Kuttymuratova Aruzhan",
+            "E": "Jas maman"
+          }
+        },
+        {
+          "row": 50,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H405",
+            "D": "Kaibullayeva Altinay",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 51,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H405",
+            "D": "Barkibayeva Rmkul",
+            "E": "Candidate of Pedagogic Science, Associate Professor"
+          }
+        },
+        {
+          "row": 52,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H405",
+            "D": "Kenzhegarina Aygerim",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 53,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H405",
+            "D": "Sholpan Kuandykova",
+            "E": "MCs, Lecturer"
+          }
+        },
+        {
+          "row": 54,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H405",
+            "D": "Aida Chemerbayeva",
+            "E": "MA, Senior Lecturer"
+          }
+        },
+        {
+          "row": 55,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H405",
+            "D": "Bagdatqyzy Symbat",
+            "E": "MA, Lecturer"
+          }
+        },
+        {
+          "row": 56,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H403",
+            "D": "Sayat Mukhamediyar"
+          }
+        },
+        {
+          "row": 57,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Asel Bizhanova"
+          }
+        },
+        {
+          "row": 58,
+          "values": {
+            "A": "H",
+            "B": "4.0",
+            "C": "H404",
+            "D": "Kasiet Toreeva"
+          }
+        },
+        {
+          "row": 59,
+          "values": {
+            "A": "H",
+            "B": "2.0",
+            "C": "H204",
+            "D": "Yeldos Kariyev"
+          }
+        }
+      ]
+    },
+    {
+      "name": "H блок подвал",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Блок",
+            "B": "Этаж",
+            "C": "Кабинет",
+            "D": "Преподаватель",
+            "E": "Степень / должность на табличке",
+            "F": "Примечание"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "H блок подвал",
+            "B": "Цоколь",
+            "C": "001",
+            "D": "Balnur Aitbala"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "H блок подвал",
+            "B": "Цоколь",
+            "C": "001",
+            "D": "Akmaral Davletova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "H блок подвал",
+            "B": "Цоколь",
+            "C": "002",
+            "D": "Bayan Kerimbekova",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "H блок подвал",
+            "B": "Цоколь",
+            "C": "002",
+            "D": "Saule Tulepova",
+            "E": "Assistant Professor"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "H блок подвал",
+            "B": "Подвал",
+            "C": "003",
+            "D": "Ibraeva Zhanar"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Блок I",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Блок",
+            "B": "Этаж",
+            "C": "Кабинет",
+            "D": "Преподаватель",
+            "E": "Степень / должность на табличке",
+            "F": "Примечание"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I204",
+            "D": "Farikha Nauruzbayeva"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I204",
+            "D": "Gulnara Saimassay",
+            "E": "Assistant instructor"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I204",
+            "D": "Dana Anarbayeva"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I204",
+            "D": "Aliya Zhunis",
+            "E": "Senior Lecturer"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I204",
+            "D": "Arunaz Makhabayeva"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I205",
+            "D": "Cemil Turan",
+            "E": "Associate Professor"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I205",
+            "D": "Mohammed Alaa Fadhil"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I206–I207"
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I208"
+          }
+        },
+        {
+          "row": 11,
+          "values": {
+            "A": "I",
+            "B": "2.0",
+            "C": "I209"
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I304",
+            "D": "Rakhat Zhardemov"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I304",
+            "D": "Nurbol Sabilov"
+          }
+        },
+        {
+          "row": 14,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I304",
+            "D": "Yernar Akhmetbek",
+            "E": "Teaching Assistant"
+          }
+        },
+        {
+          "row": 15,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I304",
+            "D": "Maksat Maratov",
+            "E": "Teaching Assistant"
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I305",
+            "D": "Zhanibek Mukangali"
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I305",
+            "D": "Batyr Sharimbayev",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 18,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I305",
+            "D": "Abzabek Ulasbekov"
+          }
+        },
+        {
+          "row": 19,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I306",
+            "D": "Aziza Assilkhan"
+          }
+        },
+        {
+          "row": 20,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I306",
+            "D": "Nurzhanar Rassayeva"
+          }
+        },
+        {
+          "row": 21,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I306",
+            "D": "Uldana Alibay"
+          }
+        },
+        {
+          "row": 22,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I306",
+            "D": "Madina Ostemirova"
+          }
+        },
+        {
+          "row": 23,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I306",
+            "D": "Aida Mustafanova"
+          }
+        },
+        {
+          "row": 24,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I307",
+            "D": "Akniyet Mussakhan"
+          }
+        },
+        {
+          "row": 25,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I307",
+            "D": "Nurdaulet Tobakhanov"
+          }
+        },
+        {
+          "row": 26,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I307",
+            "D": "Nurislam Assan"
+          }
+        },
+        {
+          "row": 27,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I307",
+            "D": "Adil Akhmetov"
+          }
+        },
+        {
+          "row": 28,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I307",
+            "D": "Abdibek Ydyrys"
+          }
+        },
+        {
+          "row": 29,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I307",
+            "D": "Alikhan Nurtanuly"
+          }
+        },
+        {
+          "row": 30,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I308",
+            "D": "Sultan Kirnatov"
+          }
+        },
+        {
+          "row": 31,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I308",
+            "D": "Ali Baigelenov",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 32,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I308",
+            "D": "Synbat Duisen"
+          }
+        },
+        {
+          "row": 33,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I308",
+            "D": "Alibek Sabit"
+          }
+        },
+        {
+          "row": 34,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I308",
+            "D": "Bereke Absattar"
+          }
+        },
+        {
+          "row": 35,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I313",
+            "D": "Almat Abdrashit",
+            "E": "Assistant instructor"
+          }
+        },
+        {
+          "row": 36,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I314",
+            "D": "Zhumaniyaz Mamatnabiyev",
+            "E": "Senior lecturer"
+          }
+        },
+        {
+          "row": 37,
+          "values": {
+            "A": "I",
+            "B": "3.0",
+            "C": "I314",
+            "D": "Marat Urmanov",
+            "E": "Lecturer"
+          }
+        },
+        {
+          "row": 38,
+          "values": {
+            "A": "I",
+            "B": "4.0",
+            "C": "I401",
+            "D": "Sagynysh Nartaikyzy"
+          }
+        },
+        {
+          "row": 39,
+          "values": {
+            "A": "I",
+            "B": "4.0",
+            "C": "I401",
+            "D": "Kamilla Zhamalbekova"
+          }
+        },
+        {
+          "row": 40,
+          "values": {
+            "A": "I",
+            "B": "4.0",
+            "C": "I401",
+            "D": "Zhibek Dossymova"
+          }
+        },
+        {
+          "row": 41,
+          "values": {
+            "A": "I",
+            "B": "4.0",
+            "C": "I401",
+            "D": "Aziza Nazarbayeva"
+          }
+        },
+        {
+          "row": 42,
+          "values": {
+            "A": "I",
+            "B": "4.0",
+            "C": "I402"
+          }
+        },
+        {
+          "row": 43,
+          "values": {
+            "A": "I",
+            "B": "4.0",
+            "C": "I403",
+            "D": "Magzhan Zhailau"
+          }
+        },
+        {
+          "row": 44,
+          "values": {
+            "A": "I",
+            "B": "4.0",
+            "C": "I403"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Лаб",
+      "rows": [
+        {
+          "row": 1,
+          "values": {
+            "A": "Laboratory / facility",
+            "B": "Type",
+            "C": "Field",
+            "D": "Room",
+            "E": "Head / responsible person"
+          }
+        },
+        {
+          "row": 2,
+          "values": {
+            "A": "Artificial Intelligence Lab",
+            "B": "Research laboratory",
+            "C": "AI / machine learning",
+            "D": "I104",
+            "E": "Aigerim Bogyrbayeva (founder)"
+          }
+        },
+        {
+          "row": 3,
+          "values": {
+            "A": "Distributed Systems and Computing Laboratory",
+            "B": "Research laboratory",
+            "C": "Distributed systems / big data",
+            "D": "G107/1-2"
+          }
+        },
+        {
+          "row": 4,
+          "values": {
+            "A": "Computer Vision Laboratory",
+            "B": "Research laboratory",
+            "C": "Computer vision",
+            "E": "Cemil Turan"
+          }
+        },
+        {
+          "row": 5,
+          "values": {
+            "A": "Internet of Things Laboratory",
+            "B": "Laboratory",
+            "C": "IoT / sensors / embedded systems"
+          }
+        },
+        {
+          "row": 6,
+          "values": {
+            "A": "CHIP Lab",
+            "B": "Teaching laboratory",
+            "C": "Electronics / digital design",
+            "D": "F201",
+            "E": "Binara Imankulova"
+          }
+        },
+        {
+          "row": 7,
+          "values": {
+            "A": "Physics Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Physics",
+            "D": "F202",
+            "E": "Assem Kaliyeva"
+          }
+        },
+        {
+          "row": 8,
+          "values": {
+            "A": "Cisco Netacad Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Computer networks",
+            "D": "F107-108",
+            "E": "Inkar Shoganova"
+          }
+        },
+        {
+          "row": 9,
+          "values": {
+            "A": "Red Hat Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Linux / DevOps",
+            "E": "Shakhnazar Sultan Manbay"
+          }
+        },
+        {
+          "row": 10,
+          "values": {
+            "A": "Fortinet Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Cybersecurity / network protection",
+            "D": "F103",
+            "E": "Shakhnazar Sultan Manbay"
+          }
+        },
+        {
+          "row": 11,
+          "values": {
+            "A": "Cyber Polygon Lab",
+            "B": "Training environment",
+            "C": "SOC / incident response",
+            "E": "Inkar Shoganova"
+          }
+        },
+        {
+          "row": 12,
+          "values": {
+            "A": "3D Modeling Laboratory",
+            "B": "Laboratory",
+            "C": "3D modeling / AR / VR / prototyping"
+          }
+        },
+        {
+          "row": 13,
+          "values": {
+            "A": "Data Science Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Data analysis"
+          }
+        },
+        {
+          "row": 14,
+          "values": {
+            "A": "Simultaneous Translation Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Interpreting",
+            "D": "E105"
+          }
+        },
+        {
+          "row": 15,
+          "values": {
+            "A": "Automated Translation Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Computer-assisted translation",
+            "D": "E305"
+          }
+        },
+        {
+          "row": 16,
+          "values": {
+            "A": "Interpretation Lab",
+            "B": "Teaching laboratory",
+            "C": "Interpreting",
+            "E": "Diyar Nurmetov"
+          }
+        },
+        {
+          "row": 17,
+          "values": {
+            "A": "Apple Lab",
+            "B": "Teaching laboratory",
+            "C": "Computing / research skills"
+          }
+        },
+        {
+          "row": 18,
+          "values": {
+            "A": "Chemistry Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Chemistry"
+          }
+        },
+        {
+          "row": 19,
+          "values": {
+            "A": "Biology Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Biology"
+          }
+        },
+        {
+          "row": 20,
+          "values": {
+            "A": "ICT Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Information and communication technologies"
+          }
+        },
+        {
+          "row": 21,
+          "values": {
+            "A": "LEGO Education and FIRST STEM Laboratory",
+            "B": "Teaching laboratory",
+            "C": "STEM / robotics"
+          }
+        },
+        {
+          "row": 22,
+          "values": {
+            "A": "Media Lab",
+            "B": "Laboratory",
+            "C": "Journalism / media production"
+          }
+        },
+        {
+          "row": 23,
+          "values": {
+            "A": "Design Lab",
+            "B": "Laboratory",
+            "C": "Design / layout / animation"
+          }
+        },
+        {
+          "row": 24,
+          "values": {
+            "A": "Criminalistics Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Forensic science"
+          }
+        },
+        {
+          "row": 25,
+          "values": {
+            "A": "Applied Psychology Laboratory",
+            "B": "Teaching laboratory",
+            "C": "Applied psychology / therapy"
+          }
+        },
+        {
+          "row": 26,
+          "values": {
+            "A": "Media Studio / Multimedia Lab",
+            "B": "Studio / laboratory",
+            "C": "Video / audio / photography"
+          }
+        },
+        {
+          "row": 27,
+          "values": {
+            "A": "Halyk Academy",
+            "B": "Training laboratory / academy",
+            "C": "Finance / IT / networking"
+          }
+        },
+        {
+          "row": 28,
+          "values": {
+            "A": "Technopark",
+            "B": "Innovation centre",
+            "C": "Prototyping / commercialization"
+          }
+        },
+        {
+          "row": 29,
+          "values": {
+            "A": "Courtroom",
+            "B": "Simulation room",
+            "C": "Moot court / legal training"
+          }
+        },
+        {
+          "row": 30,
+          "values": {
+            "A": "Legal Clinic",
+            "B": "Teaching clinic",
+            "C": "Legal aid / practical law",
+            "D": "D210"
+          }
+        }
+      ]
+    }
+  ]
+}

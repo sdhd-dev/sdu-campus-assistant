@@ -11,10 +11,14 @@ export default defineConfig(({ mode }) => {
   }
   return {
     plugins: [react()],
-    test: { exclude: ['e2e/**', 'e2e-live/**', 'node_modules/**'] },
+    test: { exclude: ['e2e/**', 'e2e-live/**', 'e2e-public/**', '.local/**', 'node_modules/**'] },
     server: {
       host: '127.0.0.1', port: 5173, strictPort: true,
-      proxy: { '/api': { target, changeOrigin: true } },
+      proxy: {
+        '/api': { target, changeOrigin: true },
+        '/admin': { target, changeOrigin: true },
+        '/static': { target, changeOrigin: true },
+      },
     },
   };
 });

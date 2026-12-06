@@ -13,7 +13,7 @@ export class ApiError extends Error {
 }
 
 // Session cookies stay in the browser; CSRF tokens live only in component state.
-export async function apiRequest(path, { signal, timeout = 15000, query, ...options } = {}) {
+export async function apiRequest(path, { signal, timeout = 15000, query, allowErrorResponse = false, ...options } = {}) {
   const controller = new AbortController();
   const abort = () => controller.abort(signal.reason);
   if (signal?.aborted) abort();
@@ -27,7 +27,7 @@ export async function apiRequest(path, { signal, timeout = 15000, query, ...opti
       cache: 'no-store',
       signal: controller.signal,
     });
-    if (response.status >= 500) throw new ApiError('unavailable', response.status);
+    if (response.status >= 500 && !allowErrorResponse) throw new ApiError('unavailable', response.status);
     let data = null;
     if (response.status !== 204) {
       try { data = await response.json(); }
