@@ -1,0 +1,16 @@
+{% if original and has_change_permission %}
+  <div class="submit-row">
+    {% if moderation_kind == 'photo' %}
+      {% if original.approved %}
+        <input type="submit" value="Unpublish photo" name="_unpublish">
+      {% else %}
+        <input type="submit" value="Approve and publish photo" class="default" name="_approve">
+      {% endif %}
+    {% elif not original.reviewed %}
+      <input type="submit" value="Approve and publish description" class="default" name="_approve">
+      <input type="submit" value="Reject suggestion" name="_reject">
+    {% else %}
+      <p>This suggestion has already been reviewed. Its decision cannot be changed here.</p>
+    {% endif %}
+  </div>
+{% endif %}

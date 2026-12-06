@@ -116,6 +116,7 @@ export default function TwoFactorStep({ challenge, onLogin, onCancel }) {
       <p className="eyebrow"><span className="eyebrow-rule" aria-hidden="true" />Two-step verification</p>
       <h1 id="two-factor-title">Enter your code</h1>
       <p className="card-description">{description}</p>
+      {email && sent && <p className="form-note">Check Spam or Junk if the email is missing. After resending, use the newest code.</p>}
       <form onSubmit={submit} aria-busy={pending}>
         <div className="form-field">
           <label htmlFor="two-factor-code">

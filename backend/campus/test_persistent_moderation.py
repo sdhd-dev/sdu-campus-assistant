@@ -46,3 +46,65 @@ class PersistentModerationTests(TestCase):
     def test_non_admin_cannot_open_the_moderation_interface(self):
         response=self.viewer.get('/admin/campus/campusphoto/')
         self.assertEqual(response.status_code,302);self.assertIn('/admin/login/',response.url)
+
+    def test_detail_approval_publishes_description_and_cannot_be_replayed(self):
+        suggestion=RoomDescriptionSuggestion.objects.create(room=self.room,submitted_by=self.owner,description='Reviewed fixture room description.')
+        url=f'/admin/campus/roomdescriptionsuggestion/{suggestion.pk}/change/'
+        form=self.moderator.get(url)
+        self.assertContains(form,'Approve and publish description')
+        self.assertContains(form,'Original room description.')
+        self.assertNotContains(form,'type="checkbox" name="approved"')
+        self.assertEqual(self.moderator.get(url+'?_approve=1').status_code,200)
+        self.room.refresh_from_db();self.assertEqual(self.room.description,'Original room description.')
+        self.assertEqual(self.moderator.post(url,{'_approve':'1'},HTTP_X_CSRFTOKEN=self.admin_csrf).status_code,302)
+        self.room.refresh_from_db();self.assertEqual(self.room.description,suggestion.description)
+        suggestion.refresh_from_db();self.assertTrue(suggestion.reviewed);self.assertTrue(suggestion.approved)
+        self.room.description='Later approved content.';self.room.save(update_fields=['description'])
+        self.moderator.post(url,{'_approve':'1'},HTTP_X_CSRFTOKEN=self.admin_csrf)
+        self.room.refresh_from_db();self.assertEqual(self.room.description,'Later approved content.')
+
+    def test_detail_rejection_and_forged_checkbox_do_not_publish(self):
+        suggestion=RoomDescriptionSuggestion.objects.create(room=self.room,submitted_by=self.owner,description='Unapproved fixture room description.')
+        url=f'/admin/campus/roomdescriptionsuggestion/{suggestion.pk}/change/'
+        self.moderator.post(url,{'approved':'on','reviewed':'on','_save':'Save'},HTTP_X_CSRFTOKEN=self.admin_csrf)
+        suggestion.refresh_from_db();self.assertFalse(suggestion.approved);self.assertFalse(suggestion.reviewed)
+        self.assertEqual(self.moderator.post(url,{'_reject':'1'},HTTP_X_CSRFTOKEN=self.admin_csrf).status_code,302)
+        suggestion.refresh_from_db();self.assertTrue(suggestion.reviewed);self.assertFalse(suggestion.approved)
+        self.room.refresh_from_db();self.assertEqual(self.room.description,'Original room description.')
+
+    def test_photo_detail_approval_and_unpublish_preserve_file(self):
+        buffer=BytesIO();Image.new('RGB',(128,96),'#347e91').save(buffer,'PNG')
+        upload=self.uploader.post('/api/campus/photos/',{'type':'room','id':self.room.pk,'image':SimpleUploadedFile('fixture.png',buffer.getvalue(),content_type='image/png')},HTTP_X_CSRFTOKEN=self.csrf)
+        self.assertEqual(upload.status_code,201)
+        photo=CampusPhoto.objects.get();url=f'/admin/campus/campusphoto/{photo.pk}/change/'
+        self.assertContains(self.moderator.get(url),'Approve and publish photo')
+        self.assertEqual(self.moderator.post(url,{'_approve':'1'},HTTP_X_CSRFTOKEN=self.admin_csrf).status_code,302)
+        photo.refresh_from_db();self.assertTrue(photo.approved)
+        self.assertEqual(self.viewer.get(f'/api/campus/photos/{photo.pk}/image/').status_code,200)
+        self.assertEqual(self.moderator.post(url,{'_unpublish':'1'},HTTP_X_CSRFTOKEN=self.admin_csrf).status_code,302)
+        photo.refresh_from_db();self.assertFalse(photo.approved)
+        self.assertTrue(StoredPhotoFile.objects.filter(name=photo.image.name).exists())
+        self.assertEqual(self.viewer.get(f'/api/campus/photos/{photo.pk}/image/').status_code,404)
+
+    def test_moderation_requires_change_permission_and_csrf(self):
+        from django.contrib.auth.models import Permission
+        view_admin=get_user_model().objects.create_user(email='view-admin@example.invalid',password='Fixture-7291!',is_staff=True)
+        view_admin.user_permissions.add(Permission.objects.get(codename='view_roomdescriptionsuggestion'))
+        viewer=Client();viewer.force_login(view_admin)
+        suggestion=RoomDescriptionSuggestion.objects.create(room=self.room,submitted_by=self.owner,description='Permission fixture room description.')
+        url=f'/admin/campus/roomdescriptionsuggestion/{suggestion.pk}/change/'
+        self.assertNotContains(viewer.get(url),'name="_approve"')
+        self.assertEqual(viewer.post(url,{'_approve':'1'}).status_code,403)
+        self.assertEqual(self.moderator.post(url,{'_approve':'1'}).status_code,403)
+        suggestion.refresh_from_db();self.assertFalse(suggestion.reviewed)
+
+    def test_session_moderation_links_follow_actual_admin_permissions(self):
+        from django.contrib.auth.models import Permission
+        self.assertFalse(self.viewer.get('/api/auth/me/').json().get('can_moderate_photos',False))
+        self.assertTrue(self.moderator.get('/api/auth/me/').json()['can_moderate_photos'])
+        self.assertTrue(self.moderator.get('/api/auth/me/').json()['can_moderate_descriptions'])
+        moderator=get_user_model().objects.create_user(email='photo-moderator@example.invalid',password='Fixture-7291!',is_staff=True)
+        moderator.user_permissions.add(Permission.objects.get(codename='change_campusphoto'))
+        client=Client();client.force_login(moderator)
+        state=client.get('/api/auth/me/').json()
+        self.assertTrue(state['can_moderate_photos']);self.assertFalse(state.get('can_moderate_descriptions',False))

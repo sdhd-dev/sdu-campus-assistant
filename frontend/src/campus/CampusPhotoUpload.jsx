@@ -31,6 +31,7 @@ export default function CampusPhotoUpload({type,id}) {
  return <section className="sdu-photo-upload" aria-label="Campus photos">
   <h3>Location photos</h3>
   {!photos.length && <p>No published photos for this location.</p>}
+  {photos.some(p=>!p.approved) && <p role="status">Your pending photos are visible to you and administrators. Other users will see them after approval.</p>}
   {photos.length>0&&<div className="sdu-photo-grid">{photos.map(p=><figure key={p.id}>
    <a href={p.url} target="_blank" rel="noreferrer"><img src={p.url} alt={p.caption||'Campus location photograph'} loading="lazy" /></a>
    <figcaption>{p.caption||'Campus photo'}{!p.approved&&' · Awaiting approval'}</figcaption>

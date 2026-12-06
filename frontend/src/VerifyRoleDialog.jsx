@@ -198,6 +198,7 @@ export default function VerifyRoleDialog({ role, initialEmail = '', onClose, onV
             Enter the 6-digit code sent to <strong>{state.pending_email}</strong>. It expires in
             10 minutes.
           </p>
+          <p className="security-text">No email yet? Check Spam or Junk. Use the newest code if you request another one.</p>
           <div className="form-field">
             <label htmlFor="role-code">Verification code</label>
             <div className="input-wrap">

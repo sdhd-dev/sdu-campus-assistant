@@ -1,0 +1,29 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+
+{% block form_top %}
+  {% if original %}
+    <div class="help" style="margin: 0 0 20px; font-size: 14px; line-height: 1.6;">
+      {% if moderation_kind == 'photo' %}
+        Review the photo and its location below. Approval publishes it to other users.
+        Unpublishing returns it to pending review without deleting the file.
+      {% else %}
+        Compare the published description with the submitted suggestion below.
+        Approve and publish replaces the room description. Reject keeps the published text.
+      {% endif %}
+    </div>
+    <p><strong>Status:</strong>
+      {% if moderation_kind == 'photo' %}
+        {% if original.approved %}Published{% else %}Awaiting review{% endif %}
+      {% elif not original.reviewed %}Awaiting review
+      {% elif original.approved %}Approved and published
+      {% else %}Rejected{% endif %}
+    </p>
+    {% include "admin/campus/moderation_actions.html" %}
+  {% endif %}
+{% endblock %}
+
+{% block submit_buttons_bottom %}
+  {% include "admin/campus/moderation_actions.html" %}
+  {{ block.super }}
+{% endblock %}

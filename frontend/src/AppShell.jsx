@@ -130,6 +130,8 @@ export default function AppShell({ route, hash, session, onSignedOut, children }
             <a href="#profile" onClick={() => setAccountOpen(false)}><AppIcon name="profile" />My profile</a>
             <a href="#profile?section=preferences" onClick={() => setAccountOpen(false)}><AppIcon name="map" />Navigation preferences</a>
             <a href="#profile?section=security" onClick={() => setAccountOpen(false)}><AppIcon name="shield" />Sign-in and security</a>
+            {session.can_moderate_photos && <a href="/admin/campus/campusphoto/?approved__exact=0"><AppIcon name="shield" />Review photos</a>}
+            {session.can_moderate_descriptions && <a href="/admin/campus/roomdescriptionsuggestion/?reviewed__exact=0"><AppIcon name="shield" />Review descriptions</a>}
             <button type="button" disabled={pending} onClick={logout}><AppIcon name="logout" />{pending ? 'Signing out…' : 'Sign out'}</button>
           </div>}
         </div>

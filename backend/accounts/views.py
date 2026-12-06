@@ -50,11 +50,17 @@ class CSRFAuthentication(SessionAuthentication):
 
 
 def session_data(request, user):
-    return {"email": user.email, "csrf_token": get_token(request),
+    data = {"email": user.email, "csrf_token": get_token(request),
             "profile_type": user.profile_type, "directions_preference": user.directions_preference,
             "can_view_directory": university.can_view_directory(user),
             "suggested_role": university.verification_suggestion(user),
             "verification_available": university.enabled()}
+    if user.is_active and user.is_staff:
+        if user.has_perm('campus.change_campusphoto'):
+            data['can_moderate_photos'] = True
+        if user.has_perm('campus.change_roomdescriptionsuggestion'):
+            data['can_moderate_descriptions'] = True
+    return data
 
 
 @sensitive_post_parameters("password", "password_confirmation")
