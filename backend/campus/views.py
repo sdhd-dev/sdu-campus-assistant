@@ -11,6 +11,7 @@ from rest_framework.response import Response
 
 from accounts.views import CSRFAuthentication, UNAUTHENTICATED
 from .models import Block, Room
+from .directory import matching_people, person_data, room_people, room_office_prefetch
 from .numbering import normalize_room_code
 
 MAX_QUERY_LENGTH = 80
@@ -36,27 +37,33 @@ def entrance_data(entrance, block, override=False):
         "name": entrance.name if entrance else None,
         "description": entrance.description if entrance else "",
         "status": "UNKNOWN" if override else block.recommendation_status,
-        "note": "Рекомендация для кабинета; статус пока не уточнён." if override
+        "note": "Room-specific recommendation; confidence not confirmed." if override
                 else block.recommendation_note,
     }
+
+
+def block_details(block):
+    return {"id": block.pk, "code": block.code, "name": block.name,
+            "faculty_name": block.faculty_name, "faculty_source": block.faculty_source}
 
 
 def room_data(room):
     return {
         "id": room.pk, "type": "room", "code": room.code, "name": room.name,
-        "block": {"id": room.block_id, "code": room.block.code, "name": room.block.name},
+        "block": block_details(room.block),
         "floor": room.floor, "kind": room.kind, "description": room.description,
         "entrance": entrance_data(room.effective_entrance, room.block,
                                   override=room.recommended_entrance_id is not None),
         "source": room.source,
-        "provisional": not room.source or room.source.startswith("Сгенерировано"),
+        "provisional": not room.source or room.source.startswith(("Сгенерировано", "Office transcription:")),
+        "people": room_people(room),
     }
 
 
 def block_data(block):
     return {
         "id": block.pk, "type": "block", "code": block.code, "name": block.name,
-        "block": {"id": block.pk, "code": block.code, "name": block.name},
+        "block": block_details(block),
         "description": block.recommendation_note,
         "entrance": entrance_data(block.recommended_entrance, block),
         "source": "", "provisional": True,
@@ -72,7 +79,7 @@ def search(request):
         return Response(UNAUTHENTICATED, status=401)
     raw = request.query_params.get("q", "")
     if len(raw) > MAX_QUERY_LENGTH:
-        return Response({"detail": "Запрос не должен превышать 80 символов."}, status=400)
+        return Response({"detail": "The query must not exceed 80 characters."}, status=400)
     try:
         page = int(request.query_params.get("page", "1"))
         size = int(request.query_params.get("page_size", "20"))
@@ -81,11 +88,17 @@ def search(request):
     except ValueError:
         return Response({"detail": "page: 1–100; page_size: 1–50."}, status=400)
     query = normalized(raw)
+    faculty = request.query_params.get("faculty", "").strip().upper()
+    result_type = request.query_params.get("type", "")
+    if result_type not in {"", "person"}:
+        return Response({"detail": "Choose person or omit the result type."}, status=400)
+    if faculty and faculty not in {"SSBL", "SITAM"}:
+        return Response({"detail": "Choose SSBL or SITAM."}, status=400)
     empty = {"query": query, "count": 0, "page": page, "page_size": size,
              "next_page": None, "results": []}
     if not query:
-        return Response(empty)
-    code = normalize_room_code(re.sub(r"\s+", "", query))
+        return Response({**empty, "faculties": [{"code": "SSBL", "name": "SSBL"}, {"code": "SITAM", "name": "SITAM"}]})
+    code = normalize_room_code(re.sub(r"[\s-]+", "", query))
     block_code = re.sub(r"^(БЛОК|BLOCK)\s+", "", query)
     # JSON aliases are compared individually, not as serialized JSON text.
     # The escaped LIKE argument keeps %, _ and backslashes literal.
@@ -94,9 +107,9 @@ def search(request):
     alias_sql = NORMALIZED_SQL.format("a")
     rooms = Room.objects.select_related("block", "block__recommended_entrance", "recommended_entrance").annotate(
         normalized_name=RawSQL(NORMALIZED_SQL.format("campus_room.name"), [CYRILLIC_LOWER, CYRILLIC_UPPER]),
-        alias_exact=RawSQL("EXISTS (SELECT 1 FROM jsonb_array_elements_text(aliases) a WHERE "
+        alias_exact=RawSQL("EXISTS (SELECT 1 FROM jsonb_array_elements_text(campus_room.aliases) a WHERE "
                            + alias_sql + " = %s)", [CYRILLIC_LOWER, CYRILLIC_UPPER, query]),
-        alias_partial=RawSQL("EXISTS (SELECT 1 FROM jsonb_array_elements_text(aliases) a WHERE "
+        alias_partial=RawSQL("EXISTS (SELECT 1 FROM jsonb_array_elements_text(campus_room.aliases) a WHERE "
                              + alias_sql + " LIKE %s)", [CYRILLIC_LOWER, CYRILLIC_UPPER, pattern]),
     )
     room_filter = Q(block__code=block_code) if is_block else (
@@ -107,19 +120,34 @@ def search(request):
     ).order_by("rank", "code")
     blocks = Block.objects.select_related("recommended_entrance").annotate(
         normalized_name=RawSQL(NORMALIZED_SQL.format("campus_block.name"), [CYRILLIC_LOWER, CYRILLIC_UPPER]),
-    ).filter(Q(code=block_code) if is_block else Q(normalized_name__contains=query)).annotate(
+        normalized_faculty=RawSQL(NORMALIZED_SQL.format("campus_block.faculty_name"), [CYRILLIC_LOWER, CYRILLIC_UPPER]),
+    ).filter(Q(code=block_code) if is_block else (Q(normalized_name__contains=query) | Q(normalized_faculty__contains=query))).annotate(
         rank=Case(When(code=block_code, then=Value(0)),
                   default=Value(1), output_field=IntegerField())).order_by("rank", "code")
     try:
-        count = rooms.count() + blocks.count()
+        from .places import places_queryset, place_data
+        places = places_queryset().annotate(
+            normalized_name=RawSQL(NORMALIZED_SQL.format("campus_campusplace.name"), [CYRILLIC_LOWER, CYRILLIC_UPPER]),
+            alias_exact=RawSQL("EXISTS (SELECT 1 FROM jsonb_array_elements_text(campus_campusplace.aliases) a WHERE " + alias_sql + " = %s)", [CYRILLIC_LOWER, CYRILLIC_UPPER, query]),
+            alias_partial=RawSQL("EXISTS (SELECT 1 FROM jsonb_array_elements_text(campus_campusplace.aliases) a WHERE " + alias_sql + " LIKE %s)", [CYRILLIC_LOWER, CYRILLIC_UPPER, pattern]),
+        ).filter(Q(normalized_name__contains=query) | Q(alias_partial=True) | Q(slug__iexact=raw.strip()) | Q(room__code__iexact=code)).annotate(
+            rank=Case(When(Q(normalized_name=query) | Q(alias_exact=True) | Q(slug__iexact=raw.strip()), then=Value(0)), default=Value(1), output_field=IntegerField())
+        ).order_by("rank", "slug")
+        if faculty or result_type == "person":
+            rooms, blocks, places = rooms.none(), blocks.none(), places.none()
+        rooms = rooms.prefetch_related(room_office_prefetch())
+        people = matching_people(raw, faculty)
+        count = rooms.count() + blocks.count() + places.count() + people.count()
         end = page * size
         # Each independently ordered source only needs its first `end` rows.
         # Sorting that bounded merge yields stable pagination across both types.
         matches = [(r.rank, r.code, "room", room_data(r)) for r in rooms[:end]]
         matches += [(b.rank, b.code, "block", block_data(b)) for b in blocks[:end]]
+        matches += [(p.rank, p.slug, "place", place_data(p)) for p in places[:end]]
+        matches += [(p.rank, p.search_name, "person", person_data(p)) for p in people[:end]]
         matches.sort(key=lambda item: item[:3])
-        return Response({**empty, "count": count,
+        return Response({**empty, "count": count, "faculties": [{"code": "SSBL", "name": "SSBL"}, {"code": "SITAM", "name": "SITAM"}],
                          "next_page": page + 1 if count > end and page < MAX_PAGE else None,
                          "results": [item[3] for item in matches[(page - 1) * size:end]]})
     except DatabaseError:
-        return Response({"detail": "Поиск временно недоступен. Повторите запрос."}, status=503)
+        return Response({"detail": "Search is temporarily unavailable. Please retry."}, status=503)

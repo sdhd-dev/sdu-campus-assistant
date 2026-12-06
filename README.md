@@ -1,15 +1,8 @@
 # SDU Campus Assistant
 
-A university team project for campus navigation, room and faculty search, campus
-services, and student schedules. **US-01 provides the project and database
-foundation; US-02 adds email registration; US-03 adds session-based email login
-and logout; US-04 adds profile type selection; US-05 adds Continue with Google and optional
-two-step verification; US-06 adds Student/Staff status verification by university
-email code; US-07 makes Student and Staff selectable only after that verification;
-US-08 makes an email code the main two-step verification method; US-09 removes the
-authenticator app.** Campus features are not
-implemented. Registration does not sign users in automatically. This is a first
-working version of Sprint 1, not a production-ready release.
+Ready: email/session accounts and profiles, room/block/barrel/facility/staff search, university services, and a schematic 2D campus map. Home highlights search, the map and Services, with shared authenticated navigation. See [staff directory](docs/staff-directory.md) and [service data, photos and schedules](docs/university-services.md).
+
+Planned: additional facilities data. Generated room existence, listed office allocations, some entrances and map annotations still require a campus survey. No routes or floor plans are provided. See [demo, database upgrades, admin, JSON import and survey checklist](docs/campus-demo.md).
 
 ## Structure
 
@@ -215,7 +208,7 @@ source .venv/bin/activate
 python backend/manage.py check
 python backend/manage.py migrate --check
 python backend/manage.py makemigrations --check --dry-run
-python backend/manage.py test accounts core --keepdb
+python backend/manage.py test accounts core campus --keepdb
 npm --prefix frontend run build
 curl --fail http://127.0.0.1:8000/api/health/
 curl --fail http://127.0.0.1:5173/api/health/
@@ -229,7 +222,7 @@ credentials, database names, server versions, or exception details. Registration
 GET request supplies a CSRF token and password instructions. The profile endpoint
 returns only the email, the saved affiliation, and the available options.
 
-All 123 backend tests pass (`accounts` and `core`). Quick manual pass:
+All 175 backend tests pass (`accounts`, `core`, and `campus`). Quick manual pass:
 register → sign in → choose an affiliation → **Save profile** → refresh →
 **Sign out** → sign in again and confirm the selection survived.
 
@@ -271,3 +264,24 @@ starting the project database, run `python backend/manage.py migrate` and
 `python backend/manage.py seed_campus`. Repeating seed preserves manual edits.
 See [search setup, API and validation](docs/room-building-search.md) and
 [prepared inventory](docs/campus-data.md).
+
+## Story 7: 2D campus map
+
+Search results now offer **Show on map**. The approved schematic SVG highlights
+selected buildings, entrances and barrel halls, using the existing campus inventory
+and effective room entrance. Selection persists in a session-protected hash URL.
+Keyboard selection, zoom/reset, mobile layout and retry states are included.
+See [map setup, API, SVG binding and limitations](docs/campus-map.md).
+
+## Updating barrel descriptions and faculty details
+
+For an existing project database, run `python backend/manage.py migrate` followed
+by `python backend/manage.py update_campus_details`. The updater translates only
+legacy/empty seed text and reports conflicts while preserving manual corrections.
+New installations receive the same approved English descriptions through seed.
+Search and map cards show faculty metadata and full descriptions from the backend.
+See [update policy, API and validation](docs/campus-details.md).
+
+## Library and auditoriums
+
+Library, Red Hall and Mini Red Hall are available in search and the interactive map, with shared photo cards and approximate area explanations. Run `python backend/manage.py migrate` then `python backend/manage.py seed_campus_places`. See [facility data, photos and remaining unknowns](docs/campus-facilities.md).
